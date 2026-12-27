@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Burro al galope</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #ffc928; }
+  body { display: grid; place-items: center; overflow: hidden; }
+  canvas { display: block; width: min(100vw, 160vh); touch-action: none; outline: none; }
+</style>
+</head>
+<body>
+<canvas id="juego" width="640" height="400" tabindex="0" aria-label="Juego: salta los cactus y coge zanahorias. Espacio o toque para saltar."></canvas>
+<script>
+// ---------- AJUSTES: cambia estos números y mira qué pasa ----------
+const VIDAS = 3;
+const VELOCIDAD = 5;
+const FUERZA_SALTO = 13;
+const GRAVEDAD = 0.7;
+const SUELO = 330;
+
+// ---------- DIBUJOS: cada letra es un cuadradito de color ----------
+const COLORES = { g: '#7d8494', o: '#565c6b', b: '#f4efe6', n: '#1d1b2c',
+                  z: '#f26a1b', v: '#2e9e4f', d: '#1f7a3a' };
+const BURRO = [
+  '..............oo..oo....',
+  '..............og..og....',
+  '..............og..og....',
+  '..............og..og....',
+  '..............oggggg....',
+  '.............oggggggg...',
+  '............ooggggngg...',
+  '............oogggggggbb.',
+  'o..........ooogggggbbbbb',
+  'oo.ggggggggggggggggbbbnb',
+  '.ogggggggggggggggg.bbbb.',
+  '.oggggggggggggggg.......',
+  '..ggggggggggggggg.......',
+  '..gggggggggggggg........',
+  '..gggbbbbbbbbggg........'];
+const PATAS = [
+  ['..ggg.......ggg.........', '..gg.........gg.........', '.gg...........gg........', '.nn...........nn........'],
+  ['...ggg.....ggg..........', '....gg.....gg...........', '....gg.....gg...........', '....nn.....nn...........']];
+const ZANAHORIA = ['....v.v', '...vvv.', '..zzv..', '.zzzz..', '.zzz...', 'zzz....', 'z......'];
+const CACTUS = ['...vv...', '...vvd..', 'v..vvd.v', 'v..vvd.v', 'vv.vvdvv', '.vvvvdv.', '...vvd..', '...vvd..', '...vvd..', '...vvd..'];
+
+const lienzo = document.getElementById('juego');
+const c = lienzo.getContext('2d');
+let burro, cosas, puntos, vidas, velocidad, tiempo, espera, golpe, estado = 'inicio', record = 0;
+
+function dibujar(filas, x, y, t) {
+  filas.forEach((fila, j) => [...fila].forEach((letra, i) => {
+    if (letra === '.') return;
+    c.fillStyle = COLORES[letra];
+    c.fillRect(Math.round(x + i * t), Math.round(y + j * t), t, t);
+  }));
+}
+
+function empezar() {
+  burro = { x: 70, y: SUELO - 76, v: 0 };
+  cosas = []; puntos = 0; vidas = VIDAS; velocidad = VELOCIDAD;
+  tiempo = 0; espera = 60; golpe = 0; estado = 'jugando';
+}
+
+function saltar() {
+  if (estado !== 'jugando') return empezar();
+  if (burro.y >= SUELO - 76) burro.v = -FUERZA_SALTO;
+}
+
+function chocan(cosa) {
+  const ancho = cosa.tipo === 'cactus' ? 24 : 28, alto = cosa.tipo === 'cactus' ? 50 : 28;
+  return burro.x + 14 < cosa.x + ancho && burro.x + 80 > cosa.x + 6 &&
+         burro.y + 20 < cosa.y + alto && burro.y + 72 > cosa.y + 4;
+}
+
+function mover() {
+  tiempo++;
+  velocidad = VELOCIDAD + puntos / 60;               // cada vez más difícil
+  burro.v += GRAVEDAD;
+  burro.y = Math.min(burro.y + burro.v, SUELO - 76);
+  if (burro.y === SUELO - 76) burro.v = 0;
+  if (golpe > 0) golpe--;
+
+  if (--espera <= 0) {
+    const cactus = Math.random() < 0.5;
+    cosas.push(cactus ? { tipo: 'cactus', x: 660, y: SUELO - 50 }
+                      : { tipo: 'zanahoria', x: 660, y: SUELO - 60 - Math.random() * 90 });
+    espera = 55 + Math.random() * 45;
+  }
+  for (const cosa of cosas) {
+    cosa.x -= velocidad;
+    if (!chocan(cosa)) continue;
+    if (cosa.tipo === 'zanahoria') { puntos += 10; cosa.x = -100; }
+    else if (golpe === 0) {
+      vidas--; golpe = 70;
+      if (vidas === 0) { estado = 'fin'; record = Math.max(record, puntos); }
+    }
+  }
+  cosas = cosas.filter(cosa => cosa.x > -60);
+}
+
+function texto(t, x, y, tam, lado = 'center') {
+  c.font = `800 ${tam}px Rubik, "Trebuchet MS", sans-serif`;
+  c.textAlign = lado; c.fillStyle = '#1d1b2c'; c.fillText(t, x, y);
+}
+
+function pintar() {
+  const paso = estado === 'jugando' ? tiempo : 0;
+  c.fillStyle = '#ffc928'; c.fillRect(0, 0, 640, 400);
+  c.fillStyle = '#fff3c4'; c.beginPath(); c.arc(548, 190, 48, 0, 7); c.fill();
+  c.fillStyle = '#f7a81b';                            // montañas lejanas
+  for (let i = -1; i < 4; i++) {
+    const x = i * 260 - (paso * 0.6) % 260;
+    c.beginPath(); c.moveTo(x, SUELO); c.quadraticCurveTo(x + 130, 130, x + 290, SUELO); c.fill();
+  }
+  c.fillStyle = '#e5542b'; c.fillRect(0, SUELO, 640, 70);
+  c.fillStyle = '#c23f1c';
+  for (let i = 0; i < 9; i++) c.fillRect(i * 90 - (paso * 5) % 90, SUELO + 18 + (i % 2) * 22, 36, 6);
+
+  const quieto = estado === 'inicio';
+  const lista = quieto ? [{ tipo: 'cactus', x: 420, y: SUELO - 50 }, { tipo: 'zanahoria', x: 300, y: 190 }] : cosas;
+  for (const cosa of lista) dibujar(cosa.tipo === 'cactus' ? CACTUS : ZANAHORIA, cosa.x, cosa.y, cosa.tipo === 'cactus' ? 5 : 4);
+  const b = quieto ? { x: 70, y: SUELO - 76 } : burro;
+  if (!golpe || Math.floor(golpe / 6) % 2) dibujar([...BURRO, ...PATAS[Math.floor(paso / 7) % 2]], b.x, b.y, 4);
+
+  if (quieto) { texto('Burro al galope', 320, 62, 38); texto('Pulsa espacio o toca para empezar', 320, 98, 19); }
+  else { texto('Puntos: ' + puntos, 20, 36, 22, 'left'); texto('Vidas: ' + vidas, 620, 36, 22, 'right'); }
+  if (estado === 'fin') { texto('¡Se acabó!', 320, 130, 46); texto(`Récord: ${record}. Pulsa para repetir`, 320, 168, 20); }
+}
+
+let anterior = 0, sobra = 0;
+function bucle(ahora) {
+  sobra += Math.min(ahora - anterior, 100); anterior = ahora;
+  while (sobra >= 16.6) { if (estado === 'jugando') mover(); sobra -= 16.6; }
+  pintar();
+  requestAnimationFrame(bucle);
+}
+addEventListener('keydown', e => {
+  if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); if (!e.repeat) saltar(); }
+});
+lienzo.addEventListener('pointerdown', () => { lienzo.focus(); saltar(); });
+requestAnimationFrame(bucle);
+</script>
+</body>
+</html>

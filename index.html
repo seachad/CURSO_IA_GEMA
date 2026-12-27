@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guiaburros de IA</title>
+<meta name="description" content="Guía práctica de una hora para entender la IA y crear un juego y una página web con ChatGPT gratuito.">
+<link rel="icon" href="img/burro.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sol:#ffc928;--tierra:#c23f1c;--tinta:#1d1b2c;--crema:#fff3c4;--verde:#1f7a3a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:#fff;color:var(--tinta);font:17px/1.6 Rubik,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,60px);font-weight:800}h2{font-size:clamp(30px,4vw,42px);font-weight:800}h3{font-size:21px;font-weight:700;line-height:1.25}
+p{margin:0 0 1em;max-width:66ch}li{max-width:64ch;margin-bottom:.5em}ul,ol{padding-left:1.3em;margin:0 0 1.2em}
+img{max-width:100%}a{color:inherit;text-underline-offset:.2em}
+.b{padding:clamp(40px,6vw,76px) max(16px,calc((100vw - 1160px)/2),4vw)}
+.sol{background:var(--sol)}.crema{background:var(--crema)}.noche{background:var(--tinta);color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--tinta);color:#fff;display:flex;gap:4px;overflow-x:auto;padding:0 max(8px,calc((100vw - 1176px)/2))}
+nav a{flex:none;padding:14px 12px;text-decoration:none;font-weight:500;font-size:15px}nav a:hover{color:var(--sol)}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:center}
+.alto{align-items:start}
+iframe{border:0;display:block;width:100%;background:#fff}
+.hero iframe{aspect-ratio:8/5;border:8px solid var(--tinta);border-radius:18px;background:var(--sol)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border:2px solid var(--tinta);border-radius:12px;background:var(--tinta);color:#fff;font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--tierra);border-color:var(--tierra)}.btn.claro{background:#fff;color:var(--tinta)}.btn.claro:hover{background:var(--crema);border-color:var(--tinta)}
+.fila{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 1.2em}
+:focus-visible{outline:3px solid var(--tierra);outline-offset:3px}
+.plan{display:flex;gap:4px;list-style:none;padding:0;margin:24px 0 0}
+.plan li{flex:var(--m) 1 0;margin:0}.plan a{display:block;height:100%;padding:14px 12px;background:var(--sol);text-decoration:none;border-radius:8px;line-height:1.3}
+.plan a:hover{background:var(--tierra);color:#fff}.plan b{display:block;font-size:24px;font-weight:800}
+.min{font-weight:700;color:var(--tierra)}.sol .min{color:var(--tinta)}.noche .min{color:var(--sol)}
+dl{margin:0}dl div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 28px;padding:18px 0;border-top:2px solid var(--tinta)}
+dt{font-size:24px;font-weight:800;line-height:1.2}dd{margin:0;max-width:66ch}dd b{font-weight:700}
+label{font-weight:700;display:block;margin-bottom:6px}
+input[type=text],textarea{width:100%;padding:12px;border:2px solid var(--tinta);border-radius:10px;font-family:inherit;font-size:16px;line-height:1.5;background:#fff;color:var(--tinta)}
+textarea{font-family:Consolas,Menlo,monospace;font-size:14px;min-height:200px;resize:vertical}
+input[type=range]{width:100%;height:44px;accent-color:var(--tierra);margin:0}
+.barra{height:30px;background:#fff;border:2px solid var(--tinta);border-radius:8px;overflow:hidden;margin:4px 0 8px}.barra i{display:block;height:100%;background:var(--verde)}.barra i.lleno{background:var(--tierra)}
+.precio{display:grid;grid-template-columns:118px minmax(0,1fr) 74px;gap:10px;align-items:center;margin-bottom:8px}.precio .barra{margin:0;height:22px}.precio .barra i{background:var(--tierra)}.precio span:last-child{font-weight:700;text-align:right}
+.nota{font-size:15px}
+.copia{position:relative;margin:0 0 1.4em;background:var(--tinta);color:#fff;border-radius:12px;padding:16px 18px 18px}
+.copia pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 Consolas,Menlo,monospace}
+.copia button{float:right;margin:0 0 8px 12px;min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:var(--sol);color:var(--tinta);font:700 15px Rubik,sans-serif;cursor:pointer}.copia button:hover{background:#fff}
+.noche .copia{background:#fff;color:var(--tinta)}.noche .copia button:hover{background:var(--crema)}
+.pasos{list-style:none;padding:0;counter-reset:p}.pasos>li{counter-increment:p;position:relative;padding-left:58px;max-width:none;margin-bottom:26px}
+.pasos>li::before{content:counter(p);position:absolute;left:0;top:-4px;width:40px;height:40px;border-radius:10px;background:var(--tierra);color:#fff;font-weight:800;font-size:21px;display:grid;place-items:center}
+.truco{display:grid;grid-template-columns:84px minmax(0,1fr);gap:20px;align-items:center;background:var(--crema);border-radius:14px;padding:18px 22px;margin:0 0 1.4em}.truco p{margin:0}.truco img{image-rendering:pixelated}
+.crema .truco{background:#fff}
+#visor{height:440px;border:4px solid var(--tinta);border-radius:12px}
+details{border-top:2px solid var(--tinta);padding:4px 0}details:last-of-type{border-bottom:2px solid var(--tinta)}summary{padding:12px 0;font-weight:700;cursor:pointer}
+footer{background:var(--tierra);color:#fff}
+@media(max-width:820px){.dos{grid-template-columns:minmax(0,1fr)}.plan{flex-direction:column}.plan a{display:flex;gap:14px;align-items:baseline}dl div{grid-template-columns:minmax(0,1fr)}.truco{grid-template-columns:60px minmax(0,1fr);padding:16px}.copia button{float:none;margin:0 0 12px;display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="b sol hero">
+  <div class="dos">
+    <div>
+      <h1>Guiaburros de IA: haz tu primer juego en una hora</h1>
+      <p>Al terminar tendrás un juego como este y una página web para presentarlo, hechos por ti con ChatGPT gratuito. No necesitas saber programar.</p>
+      <div class="fila"><a class="btn" href="#conceptos">Empezar</a><a class="btn claro" href="material/guiaburros-ia.pptx" download>Descargar la presentación</a></div>
+      <p class="nota">Necesitas un portátil, un navegador y tu cuenta de ChatGPT.</p>
+    </div>
+    <iframe src="ejemplos/juego.html" title="Juego de ejemplo: Burro al galope"></iframe>
+  </div>
+</header>
+<nav aria-label="Secciones">
+  <a href="#plan">Plan</a><a href="#conceptos">Conceptos</a><a href="#instrucciones">Instrucciones</a><a href="#juego">Tu juego</a><a href="#probador">Probador</a><a href="#skill">Tu skill</a><a href="#web">Tu web</a><a href="#cierre">Cierre</a><a href="#despues">Después</a>
+</nav>
+<main>
+<section class="b" id="plan">
+  <h2>La hora, de un vistazo</h2>
+  <p>Hay 12 minutos de conceptos y el resto es práctica. Si te pierdes, vuelve aquí y mira qué toca.</p>
+  <ol class="plan" id="tiempos"></ol>
+</section>
+
+<section class="b crema" id="conceptos">
+  <p class="min">Minutos 5 a 17</p>
+  <h2>Ocho palabras y ya entiendes la IA</h2>
+  <dl>
+    <div><dt>Modelo</dt><dd>El cerebro. Ha aprendido de muchísimos textos y escribe la respuesta prediciendo, trocito a trocito, qué viene después. <b>ChatGPT es la aplicación; dentro usa modelos</b>, unos más rápidos y baratos y otros más potentes y caros.</dd></div>
+    <div><dt>Prompt</dt><dd>Lo que le pides. Uno bueno dice qué quieres, con qué reglas y cómo debe darte el resultado.</dd></div>
+    <div><dt>Token</dt><dd>El trocito de texto con el que trabaja el modelo: una palabra corta o parte de una larga. Para hacerte una idea, <b>1 token son unas 4 letras</b>. Se cuentan los que envías y los que te responde.</dd></div>
+    <div><dt>Contexto</dt><dd>Su mesa de trabajo. Ahí tiene que caber todo lo que usa para responderte: tus mensajes, sus respuestas y los archivos. Cuando la mesa se llena, algo se queda fuera y parece que se olvida de cosas.</dd></div>
+    <div><dt>API</dt><dd>La ventanilla para programas. Tú hablas con la IA escribiendo en un chat; una aplicación habla con ella por la API. Así se mete IA dentro de un juego o una web.</dd></div>
+    <div><dt>Coste</dt><dd>El chat gratuito no te cobra, pero tiene límites. La API funciona como un taxímetro: se paga por tokens. <b>Hoy no usamos la API ni gastamos nada.</b></dd></div>
+    <div><dt>Instrucciones</dt><dd>Tus normas fijas. Las escribes una vez y ChatGPT las tiene en cuenta en todas tus conversaciones.</dd></div>
+    <div><dt>Skill</dt><dd>Una receta para una tarea concreta. Solo se usa cuando toca, por ejemplo «cuando pida un juego, sigue estos pasos».</dd></div>
+  </dl>
+</section>
+
+<section class="b sol" id="taximetro">
+  <h2>Mueve la barra y mira cómo se llena la mesa</h2>
+  <p>En cada mensaje se vuelve a enviar la conversación anterior. Por eso un chat largo ocupa más contexto y, si usas la API, cuesta más.</p>
+  <div class="dos alto">
+    <div>
+      <label for="cambios">Veces que le pides el juego o un cambio: <span id="n"></span></label>
+      <input type="range" id="cambios" min="1" max="20" value="4">
+      <label for="texto">Tu mensaje: <span id="tk"></span></label>
+      <textarea id="texto" style="min-height:130px">Haz un juego de un burro que salta cactus y coge zanahorias. Todo en un solo archivo HTML.</textarea>
+    </div>
+    <div aria-live="polite">
+      <h3 id="ctx"></h3>
+      <div class="barra"><i id="cbar"></i></div>
+      <p id="ctxt"></p>
+      <h3>Lo que costaría toda la conversación por la API</h3>
+      <div id="precios"></div>
+    </div>
+  </div>
+  <p class="nota">Es un cálculo aproximado: 4 letras por token y respuestas de 4.000 tokens, sin descuentos por texto repetido. Precios de OpenAI <a href="https://developers.openai.com/api/docs/pricing">consultados el 27 de diciembre de 2026</a>, en dólares. La mesa de 27.000 tokens es la del modo Instant de <a href="https://chatgpt.com/pricing/">ChatGPT gratuito</a>. Todo esto cambia a menudo.</p>
+</section>
+
+<section class="b" id="instrucciones">
+  <p class="min">Minutos 17 a 22</p>
+  <h2>Pon tus normas fijas</h2>
+  <div class="dos alto">
+    <ol class="pasos">
+      <li><h3>Abre los ajustes</h3><p>En ChatGPT, pulsa tu nombre y entra en <b>Configuración</b> y después en <b>Personalización</b>. Activa la personalización si está apagada.</p></li>
+      <li><h3>Pega las instrucciones</h3><p>Busca el cuadro de instrucciones personalizadas, pega el texto de esta página y cámbialo a tu gusto. En la cuenta gratuita caben unos 1.500 caracteres.</p></li>
+      <li><h3>Guarda y comprueba</h3><p>Abre un chat nuevo y pregunta «¿qué es una API?». Debe contestarte corto y con un ejemplo.</p></li>
+    </ol>
+    <div>
+      <div class="copia"><pre>Háblame en español, claro y sin rodeos.
+Estoy empezando a programar: explícame cada palabra técnica con un ejemplo.
+Respuestas cortas, salvo que te pida código.
+Cuando me des código, dame siempre el archivo completo.
+Si te falta un dato importante, pregúntame antes de empezar.
+Si no estás seguro de algo, dilo.</pre></div>
+      <div class="truco"><img src="img/burro.png" alt=""><p><b>No pongas datos privados aquí.</b> Ni tu dirección, ni tu instituto, ni contraseñas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="b crema" id="juego">
+  <p class="min">Minutos 22 a 42</p>
+  <h2>Crea tu juego</h2>
+  <p>La regla de oro: primero algo sencillo que funcione y después <b>un cambio cada vez</b>.</p>
+  <ol class="pasos">
+    <li><h3>Elige tu idea</h3>
+      <p>Rellena los huecos y el prompt se escribe solo.</p>
+      <div class="dos alto" style="grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px;margin-bottom:18px">
+        <div><label for="quien">Personaje</label><input type="text" id="quien" value="un burro" autocomplete="off"></div>
+        <div><label for="esquiva">Tiene que esquivar</label><input type="text" id="esquiva" value="cactus" autocomplete="off"></div>
+        <div><label for="coge">Tiene que coger</label><input type="text" id="coge" value="zanahorias" autocomplete="off"></div>
+      </div>
+      <div class="copia"><pre id="prompt"></pre></div></li>
+    <li><h3>Pégalo en un chat nuevo de ChatGPT</h3><p>Espera a que termine y copia el código con el botón de copiar que sale en el bloque. Si ves un botón de vista previa, también puedes probarlo ahí.</p></li>
+    <li><h3>Pruébalo</h3><p>Pega el código en el <a href="#probador">probador</a> y pulsa <b>Probar</b>. Juega un minuto y piensa qué es lo primero que cambiarías.</p></li>
+    <li><h3>Mejóralo, un cambio cada vez</h3><p>Sigue en el mismo chat. Después de cada cambio, copia el código nuevo y vuelve a probarlo.</p>
+      <div class="copia"><pre>Añade 3 vidas y un marcador de puntos. Cuando me quede sin vidas, muestra "Fin" y deja repetir. No cambies nada más. Dame el archivo completo.</pre></div>
+      <div class="copia"><pre>Haz que la dificultad suba poco a poco cuanto más puntos tenga. Debe ser fácil los primeros 15 segundos. No cambies nada más. Dame el archivo completo.</pre></div>
+      <div class="copia"><pre>Mejora el aspecto: elige 4 colores que peguen con el tema y dibuja mejor al personaje, sin usar imágenes externas. No cambies las reglas. Dame el archivo completo.</pre></div></li>
+    <li><h3>Guárdalo</h3><p>Cuando te guste, pulsa <b>Descargar juego.html</b> en el probador. Ya es tuyo: ábrelo con doble clic.</p></li>
+  </ol>
+  <details open><summary>No funciona, ¿qué hago?</summary>
+    <p>Es normal, la IA se equivoca. Cuéntale qué ves, igual que se lo contarías a un amigo:</p>
+    <div class="copia"><pre>No funciona. Yo esperaba: [qué debería pasar].
+Lo que pasa es: [qué ves en la pantalla].
+Busca la causa, explícamela en una frase y dame el archivo completo corregido.</pre></div></details>
+  <details><summary>Se ha liado y cada vez va peor</summary><p>Probablemente la mesa está llena. Abre un <b>chat nuevo</b>, pega la última versión que funcionaba y pide solo un cambio.</p></details>
+  <details><summary>Me da pistas en vez del código</summary><p>En cuentas de menores, ChatGPT puede tratarlo como deberes. Dile que es un proyecto personal y que quieres el archivo completo.</p></details>
+  <details><summary>Me he quedado sin mensajes</summary><p>Trabaja con un compañero o usa el juego de ejemplo: cárgalo en el probador y cambia los números del principio.</p></details>
+</section>
+
+<section class="b noche" id="probador">
+  <h2>Probador</h2>
+  <p>Pega aquí el código que te da ChatGPT. Se queda en tu navegador y no se envía a ningún sitio.</p>
+  <div class="dos alto">
+    <div>
+      <label for="codigo">Tu código</label>
+      <textarea id="codigo" spellcheck="false" style="min-height:360px" placeholder="Pega aquí el código completo, desde <!doctype html> hasta </html>"></textarea>
+      <div class="fila" style="margin-top:12px"><button class="btn claro" id="probar">Probar</button><button class="btn" style="border-color:#fff" data-baja="juego.html">Descargar juego.html</button><button class="btn" style="border-color:#fff" data-baja="index.html">Descargar index.html</button></div>
+      <p><a href="#probador" id="cargaj">Cargar el juego de ejemplo</a> o <a href="#probador" id="cargaw">la web de ejemplo</a></p>
+      <p id="aviso" role="status"></p>
+    </div>
+    <div><label>Resultado</label><iframe id="visor" title="Resultado de tu código" sandbox="allow-scripts allow-modals allow-pointer-lock"></iframe></div>
+  </div>
+</section>
+
+<section class="b" id="skill">
+  <p class="min">Minutos 42 a 47</p>
+  <h2>Convierte lo aprendido en una skill</h2>
+  <div class="dos alto">
+    <div>
+      <p>Has repetido varias veces «dame el archivo completo» y «no cambies nada más». Si repites una receta, guárdala como skill.</p>
+      <ol class="pasos">
+        <li><h3>Copia la receta</h3><p>Fíjate en sus partes: un nombre, <b>cuándo se usa</b> y los pasos.</p></li>
+        <li><h3>Créala en ChatGPT</h3><p>En la barra lateral, entra en <b>Plugins</b>, abre la pestaña <b>Skills</b> y elige crear una con el editor. Pega la receta y guárdala.</p></li>
+        <li><h3>Úsala</h3><p>En un chat nuevo, escribe <b>@</b> y elígela.</p></li>
+      </ol>
+      <div class="truco"><img src="img/burro.png" alt=""><p><b>¿No te aparece Skills?</b> Guarda la receta en una nota y pégala como primer mensaje de cada chat nuevo. Tendrás que pegarla cada vez, pero la idea es la misma.</p></div>
+    </div>
+    <div class="copia"><pre>---
+name: mi-taller-web
+description: Úsala cuando pida crear o cambiar un juego o una página web.
+---
+
+1. Haz un solo archivo HTML, con el CSS y el JavaScript dentro.
+2. No uses imágenes, librerías ni enlaces externos.
+3. Empieza por la versión más sencilla que funcione.
+4. Debe funcionar con teclado y también tocando la pantalla.
+5. Si pido un cambio, haz solo ese cambio.
+6. Antes de responder, repasa que no falte ninguna parte del código.
+7. Dame siempre el archivo completo en un único bloque.
+8. Termina con una frase que diga qué debo probar.</pre></div>
+  </div>
+  <p><b>¿Instrucciones o skill?</b> Las instrucciones dicen cómo quieres que te trate siempre. La skill dice cómo se hace una tarea concreta.</p>
+</section>
+
+<section class="b sol" id="web">
+  <p class="min">Minutos 47 a 56</p>
+  <h2>Haz la página web de tu juego</h2>
+  <div class="dos alto">
+    <ol class="pasos">
+      <li><h3>Pide la página</h3><p>Abre un chat nuevo, elige tu skill con @ (o pega la receta) y copia este prompt con tus datos.</p></li>
+      <li><h3>Pruébala y cambia una cosa</h3><p>Usa el probador. Cambia, por ejemplo, los colores o el título.</p></li>
+      <li><h3>Descárgala como index.html</h3><p>Guárdala <b>en la misma carpeta</b> que juego.html. Abre index.html con doble clic y pulsa «Jugar». El botón no funciona dentro del probador, porque necesita los dos archivos juntos.</p></li>
+    </ol>
+    <div>
+      <div class="copia"><pre>Crea una página web para presentar mi juego.
+Nombre del juego: [nombre].
+De qué va: [una frase].
+Debe tener:
+- un título grande y un botón "Jugar" que abra juego.html
+- un apartado "Cómo se juega" con 3 puntos
+- un apartado "Cómo lo hice" con 2 frases
+Usa los mismos colores que el juego: [colores].
+Debe verse bien en el móvil. No inventes opiniones ni premios.</pre></div>
+      <p><a href="ejemplos/web.html">Ver la web de ejemplo</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="b" id="cierre">
+  <p class="min">Minutos 56 a 60</p>
+  <h2>Enséñalo y quédate con esto</h2>
+  <div class="dos alto">
+    <div><h3>Cada uno, 30 segundos</h3><ul><li>Enseña tu juego.</li><li>Cuenta qué falló y cómo lo arreglaste.</li><li>Di qué cambiarías después.</li></ul></div>
+    <div><h3>Tres normas para siempre</h3><ul><li><b>Compruébalo.</b> La IA puede sonar muy segura y estar equivocada.</li><li><b>Protege tus datos.</b> No pegues contraseñas, direcciones ni fotos o datos de otras personas.</li><li><b>Sé honesto.</b> Di que has usado IA y respeta las normas de tu instituto.</li></ul></div>
+  </div>
+</section>
+
+<section class="b crema" id="despues">
+  <h2>Para después de la clase</h2>
+  <div class="dos alto">
+    <div><h3>Publica tu juego en internet</h3>
+      <ol><li>Crea una cuenta en <a href="https://github.com">GitHub</a> y un repositorio <b>público</b>.</li><li>Sube index.html y juego.html con <b>Add file</b> y <b>Upload files</b>.</li><li>Entra en <b>Settings</b> y <b>Pages</b>, elige la rama <b>main</b> y guarda.</li><li>Espera unos minutos y abre la dirección que aparece.</li></ol>
+      <p>Lo que publiques lo puede ver cualquiera. Usa un apodo y no pongas tu instituto ni tu ciudad.</p></div>
+    <div><h3>Tres retos</h3><ul><li><b>Fácil:</b> añade sonido y un botón para silenciarlo.</li><li><b>Medio:</b> guarda el récord para que siga ahí al volver a abrir el juego.</li><li><b>Difícil:</b> haz un modo para dos jugadores en el mismo teclado.</li></ul>
+      <p>Pídele a ChatGPT que te explique el código de tu juego parte por parte. Es la mejor forma de empezar a programar.</p></div>
+  </div>
+</section>
+</main>
+<footer class="b"><p>Guiaburros de IA. Las opciones y los límites de ChatGPT cambian a menudo; esta guía se revisó el 27 de diciembre de 2026.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+$('tiempos').innerHTML=[[5,'Arranque','plan'],[12,'Conceptos','conceptos'],[5,'Normas','instrucciones'],[20,'Tu juego','juego'],[5,'Skill','skill'],[9,'Tu web','web'],[4,'Cierre','cierre']]
+  .map(([m,t,h])=>`<li style="--m:${m+4}"><a href="#${h}"><b>${m} min</b>${t}</a></li>`).join('');
+
+// Taxímetro
+const RESP=4000,MESA=27000,MODELOS=[['GPT-6 Luna',.1,.5],['GPT-6.1 Terra',1,5],['GPT-6.2 Sol',2,10],['GPT-6.3 Astra',8,40]];
+const num=x=>Math.round(x).toLocaleString('es-ES',{useGrouping:'always'}),usd=x=>x<.01?'< 0,01 $':x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' $';
+function taxi(){
+  const n=+$('cambios').value,p=Math.ceil($('texto').value.length/4),usado=n*(p+RESP),ent=p*n*(n+1)/2+RESP*n*(n-1)/2,sal=RESP*n;
+  $('n').textContent=n;$('tk').textContent='unos '+num(p)+' tokens';
+  $('ctx').textContent=`Mesa: ${num(usado)} de ${num(MESA)} tokens`;
+  $('cbar').style.width=Math.min(100,usado/MESA*100)+'%';$('cbar').className=usado>MESA?'lleno':'';
+  $('ctxt').textContent=usado>MESA?'Ya no cabe todo. Abre un chat nuevo y pega solo la última versión que funcionaba.':'Todavía cabe toda la conversación.';
+  const c=MODELOS.map(m=>(ent*m[1]+sal*m[2])/1e6),mx=Math.max(...c);
+  $('precios').innerHTML=MODELOS.map((m,i)=>`<div class="precio"><span>${m[0]}</span><div class="barra"><i style="width:${Math.max(1,c[i]/mx*100)}%"></i></div><span>${usd(c[i])}</span></div>`).join('');
+}
+$('cambios').oninput=$('texto').oninput=taxi;taxi();
+
+// Prompt del juego
+function prompt1(){
+  const v=i=>$(i).value.trim()||'['+$(i).labels[0].textContent.toLowerCase()+']';
+  $('prompt').textContent=`Quiero hacer un juego para el navegador. Es un proyecto personal, no son deberes.
+Trata de ${v('quien')} que corre sin parar y salta.
+Tiene que esquivar: ${v('esquiva')}.
+Tiene que coger: ${v('coge')}.
+Se salta con la barra espaciadora o tocando la pantalla.
+
+Reglas:
+- Un solo archivo HTML, con el CSS y el JavaScript dentro.
+- Sin imágenes, librerías ni enlaces externos: dibújalo todo con código.
+- Empieza por la versión más sencilla que funcione.
+- Pon al principio, con comentarios en español, los números que puedo cambiar.
+
+Dame el archivo completo en un único bloque de código.`;
+}
+for(const i of ['quien','esquiva','coge'])$(i).oninput=prompt1;prompt1();
+
+// Botones de copiar
+for(const d of document.querySelectorAll('.copia')){
+  const b=document.createElement('button');b.type='button';b.textContent='Copiar';d.prepend(b);
+  b.onclick=async()=>{const pre=d.querySelector('pre');
+    try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copiado'}
+    catch{getSelection().selectAllChildren(pre);b.textContent='Pulsa Ctrl+C'}
+    setTimeout(()=>b.textContent='Copiar',2000)};
+}
+
+// Probador
+const cod=$('codigo'),aviso=t=>$('aviso').textContent=t;
+try{cod.value=localStorage.getItem('guiaburros-codigo')||''}catch{}
+cod.oninput=()=>{try{localStorage.setItem('guiaburros-codigo',cod.value)}catch{}};
+// Quita las comillas ``` y el texto de alrededor si se copió el mensaje entero
+function limpio(){const t=cod.value,m=t.match(/<!doctype html[\s\S]*<\/html>/i)||t.match(/<html[\s\S]*<\/html>/i);return m?m[0]:t.trim()}
+function probar(){const t=limpio();if(!t)return aviso('Primero pega tu código.');
+  $('visor').srcdoc=t;aviso(/<\/html>/i.test(t)?'Listo. Haz clic en el resultado para jugar.':'Falta el final del código (</html>). Vuelve a copiarlo entero o pide a ChatGPT el archivo completo.')}
+$('probar').onclick=probar;
+for(const b of document.querySelectorAll('[data-baja]'))b.onclick=()=>{const t=limpio();if(!t)return aviso('Primero pega tu código.');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/html;charset=utf-8'}));a.download=b.dataset.baja;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);aviso('Descargado como '+b.dataset.baja+'.')};
+const carga=f=>async e=>{e.preventDefault();if(cod.value.trim()&&!confirm('Esto sustituye el código que tienes pegado. ¿Seguir?'))return;
+  try{const r=await fetch(f);if(!r.ok)throw 0;cod.value=await r.text();cod.oninput();probar()}
+  catch{aviso('Los ejemplos se cargan solo en la web publicada. Aquí puedes abrirlos desde la carpeta ejemplos.')}};
+$('cargaj').onclick=carga('ejemplos/juego.html');$('cargaw').onclick=carga('ejemplos/web.html');
+}
+</script>
+</body>
+</html>

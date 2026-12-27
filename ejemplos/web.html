@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Burro al galope, el juego</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 18px/1.55 Rubik, "Trebuchet MS", sans-serif; color: #1d1b2c; background: #ffc928; }
+  header, section, footer { padding: 48px max(6vw, 20px); }
+  h1 { font-size: clamp(40px, 8vw, 76px); line-height: 1; margin: 0 0 16px; }
+  h2 { font-size: 30px; margin: 0 0 16px; }
+  p, li { max-width: 60ch; }
+  .boton { display: inline-block; margin-top: 12px; padding: 16px 28px; border-radius: 12px;
+           background: #1d1b2c; color: #fff; font-weight: 700; text-decoration: none; }
+  .boton:hover, .boton:focus-visible { background: #c23f1c; }
+  .como { background: #fff; }
+  footer { background: #c23f1c; color: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Burro al galope</h1>
+  <p>Un burro con prisa, un desierto lleno de cactus y muchas zanahorias. ¿Hasta dónde llegas?</p>
+  <a class="boton" href="juego.html">Jugar ahora</a>
+</header>
+<section class="como">
+  <h2>Cómo se juega</h2>
+  <ul>
+    <li>Pulsa la barra espaciadora o toca la pantalla para saltar.</li>
+    <li>Cada zanahoria suma 10 puntos.</li>
+    <li>Tienes tres vidas y el burro corre cada vez más.</li>
+  </ul>
+</section>
+<section>
+  <h2>Cómo lo hice</h2>
+  <p>Le pedí a una IA una primera versión sencilla. Después la probé y fui cambiando una cosa cada vez: las vidas, la velocidad y los dibujos.</p>
+</section>
+<footer>Hecho en el curso de IA de una hora.</footer>
+</body>
+</html>
