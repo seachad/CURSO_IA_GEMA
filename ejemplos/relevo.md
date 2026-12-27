@@ -1,16 +1,16 @@
-# Relevo: Burro al galope
+# Relevo: Vértice
 
 ## Objetivo
-Un juego de navegador en el que un burro corre, salta cactus y coge zanahorias.
+Un juego de navegador en primera persona: una nave vuela por un túnel de líneas, esquiva muros y dispara a drones.
 
 ## Estado actual
-- Funciona: salto, puntos, 3 vidas, récord y dificultad que sube con los puntos.
+- Funciona: movimiento, disparos, puntos, 3 vidas, récord y dificultad que sube con los puntos.
 - La última versión buena es juego.html.
 
 ## Decisiones
 - Un solo archivo HTML, sin nada externo, para poder abrirlo con doble clic.
-- Se juega con un único botón, para que sirva también en el móvil.
-- Tras un golpe, el burro parpadea un momento y no pierde más vidas, porque antes perdía varias de golpe.
+- El 3D se hace dividiendo x e y entre la distancia z, sin librerías.
+- Tras un golpe, la nave no pierde más vidas durante un momento, porque antes perdía varias seguidas.
 
 ## Lo que no funcionó
 - Subir la velocidad con el tiempo: se volvía imposible aunque jugaras bien.
@@ -20,7 +20,7 @@ Un juego de navegador en el que un burro corre, salta cactus y coge zanahorias.
 - El récord se borra al cerrar la página.
 
 ## Siguiente paso
-Añadir un sonido al coger una zanahoria y un botón para silenciarlo.
+Añadir un sonido al disparar y un botón para silenciarlo.
 
 ## Normas
 - Un solo cambio cada vez.

@@ -1,6 +1,8 @@
 # Guion para quien da la clase
 
-## Antes de la clase (20 minutos)
+Son dos sesiones: la primera de 1 hora y la segunda de 45 minutos.
+
+## Antes de la primera sesión (20 minutos)
 
 - [ ] Abre la web del curso en un portátil como los de los alumnos.
 - [ ] Haz el recorrido completo con una cuenta gratuita de ChatGPT, mejor si es la de un alumno: instrucciones, juego, relevo, skill y web.
@@ -9,7 +11,7 @@
 - [ ] Las condiciones de OpenAI para Europa piden permiso de los padres a los menores de 18 años. Confírmalo con las familias.
 - [ ] Prueba la wifi y ten el juego de ejemplo descargado por si falla.
 
-## La hora
+## Sesión 1: tu primer juego (1 hora)
 
 | Minuto | Qué se hace | Diapositivas | Si vas tarde |
 | --- | --- | --- | --- |
@@ -22,8 +24,32 @@
 | 49 a 57 | Práctica 5: la web | 13 | Que lo hagan en casa |
 | 57 a 60 | Cada uno enseña su juego | 14 | Que lo enseñen por parejas |
 
+## Sesión 2: tu equipo de IAs (45 minutos)
+
+Se da con [equipo.html](equipo.html) y las diapositivas 15 a 20.
+
+| Minuto | Qué se hace | Diapositivas | Si vas tarde |
+| --- | --- | --- | --- |
+| 0 a 5 | Por qué repartir el trabajo entre subagentes | 15 y 16 | Un minuto |
+| 5 a 10 | Qué modelo conviene a cada papel | 17 | No lo quites |
+| 10 a 35 | Práctica: planner, planner_critic, programmer y tester | 18 | Quita la vuelta de arreglos |
+| 35 a 42 | Subagentes de verdad en Codex, en el proyector | 19 | Enseña solo un archivo de papel |
+| 42 a 45 | ¿Ha merecido la pena? | 20 | Una pregunta por grupo |
+
+**Qué es real y qué es simulado**
+
+- La práctica con ChatGPT gratuito es una simulación: cuatro chats y los alumnos llevan los archivos de uno a otro. Todos usan GPT-6 Luna; lo que cambia es activar o no Think.
+- La demostración con Codex usa subagentes reales. La cuenta gratuita tiene acceso limitado y solo a GPT-6 Luna. Para un modelo distinto por papel hace falta un plan de pago.
+
+**Antes de la segunda sesión**
+
+- [ ] Descarga [equipo-codex.zip](material/equipo-codex.zip) y prueba la carpeta que corresponda a tu cuenta. No está probado en Codex: comprueba que lanza los cuatro subagentes.
+- [ ] Ten a mano una grabación o capturas por si Codex tarda más de 7 minutos.
+- [ ] Haz grupos de cuatro, o de dos con dos papeles cada uno.
+
 ## Problemas habituales
 
+- **El 3D no sale:** al segundo intento fallido, que pidan la versión plana, vista desde arriba. Las mejoras y el resto de la clase son iguales.
 - **ChatGPT va lento o se acaban los mensajes:** que trabajen por parejas, o que carguen el juego de ejemplo en el Probador y cambien los números del principio.
 - **El juego sale en blanco:** suele faltar parte del código. Que pidan otra vez el archivo completo.
 - **El chat nuevo no entiende el proyecto:** suele faltar el código. El botón «Copiar todo para el chat nuevo» junta el relevo y lo que haya en el Probador.
@@ -34,6 +60,7 @@
 
 - [Precios de la API de OpenAI](https://developers.openai.com/api/docs/pricing)
 - [Planes de ChatGPT](https://chatgpt.com/pricing/): la cuenta gratuita incluye Skills y 27.000 tokens de contexto en el modo Instant
+- [Codex por planes](https://learn.chatgpt.com/docs/pricing) y [subagentes](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 - [Condiciones de uso para Europa](https://openai.com/policies/eu-terms-of-use/)
 
 Los menús y los límites cambian a menudo. Los prompts no se han probado con una cuenta de alumno: hazlo antes de la clase.

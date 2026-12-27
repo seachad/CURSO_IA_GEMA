@@ -1,10 +1,14 @@
 # IA Essentials
 
-Curso práctico de una hora para empezar con la IA usando ChatGPT gratuito. Cada alumno termina con un juego y una página web hechos por él.
+Curso práctico para empezar con la IA usando ChatGPT gratuito.
 
-- **Web del curso:** `index.html`
+1. **Sesión 1, una hora:** cada alumno hace un juego de líneas en 3D y una página web para presentarlo.
+2. **Sesión 2, 45 minutos:** reparte el trabajo entre cuatro IAs: planner, planner_critic, programmer y tester.
+
+- **Web del curso:** `index.html` (sesión 1) y `equipo.html` (sesión 2)
 - **Presentación:** [material/ia-essentials.pptx](material/ia-essentials.pptx), con lo que hay que decir en las notas de cada diapositiva
 - **Guion para quien da la clase:** [GUION.md](GUION.md)
+- **Equipo para Codex:** [material/equipo-codex.zip](material/equipo-codex.zip), con sus archivos en `material/equipo-codex/`
 - **Ejemplos:** [juego](ejemplos/juego.html), [web](ejemplos/web.html) y [relevo entre chats](ejemplos/relevo.md)
 
 ## Publicarlo en GitHub Pages

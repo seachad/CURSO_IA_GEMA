@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IA Essentials: equipo de IAs</title>
+<meta name="description" content="Segunda sesión, de 45 minutos: reparte el trabajo de programar entre planner, planner_critic, programmer y tester.">
+<link rel="icon" href="img/dron.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.equipo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px;margin:36px 0 20px;padding:0;list-style:none}
+.equipo li{position:relative;margin:0;border:2px solid var(--verde);border-radius:8px;padding:18px;background:var(--fondo)}
+.equipo li:not(:last-child)::after{content:"→";position:absolute;right:-36px;top:50%;transform:translateY(-50%);font-size:28px;color:var(--amarillo)}
+.equipo h3{color:var(--verde);overflow-wrap:anywhere}.equipo p{margin:0 0 .6em}.equipo b{color:var(--amarillo)}
+.pasos textarea{min-height:150px}
+@media(max-width:900px){.equipo{grid-template-columns:minmax(0,1fr);gap:38px}.equipo li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-40px;transform:none}}
+</style>
+</head>
+<body>
+<header class="b azul">
+  <p class="min">Sesión 2, 45 minutos</p>
+  <h1>Monta tu equipo de IAs</h1>
+  <p>En los proyectos grandes no lo hace todo una sola IA. Se reparte el trabajo entre <b>subagentes</b>: cada uno tiene un papel, sus propias normas, su mesa limpia y el modelo que mejor le va.</p>
+  <ol class="equipo">
+    <li><h3>planner</h3><p>Piensa los pasos. No programa.</p><b>plan.md</b></li>
+    <li><h3>planner_critic</h3><p>Busca fallos en el plan antes de gastar tiempo.</p><b>critica.md</b></li>
+    <li><h3>programmer</h3><p>Sigue el plan. Es el único que toca el código.</p><b>juego.html</b></li>
+    <li><h3>tester</h3><p>Comprueba si funciona. No arregla nada.</p><b>pruebas.md</b></li>
+  </ol>
+  <p>Si el tester encuentra un fallo, vuelve al programmer. Como mucho dos vueltas: después decides tú.</p>
+</header>
+<nav aria-label="Secciones"><a href="index.html">Sesión 1</a><a href="#plan">Plan</a><a href="#modelos">Modelos</a><a href="#practica">Práctica</a><a href="#codex">Subagentes de verdad</a><a href="#cierre">Cierre</a></nav>
+<main>
+<section class="b" id="plan">
+  <h2>Los 45 minutos, de un vistazo</h2>
+  <p>Trae el juego de la sesión 1. Si no lo tienes, puedes usar el de ejemplo.</p>
+  <ol class="plan" id="tiempos"></ol>
+</section>
+
+<section class="b panel" id="porque">
+  <p class="min">Minutos 0 a 5</p>
+  <h2>Por qué repartir el trabajo</h2>
+  <div class="dos alto">
+    <ul><li><b>Mesa limpia.</b> Cada IA recibe solo lo que necesita y se lía menos.</li><li><b>Otros ojos.</b> Quien ha hecho algo no suele ver sus propios fallos. A la IA le pasa lo mismo.</li><li><b>El modelo justo.</b> Pensar un plan pide un modelo potente. Repasar una lista, no.</li></ul>
+    <ul><li><b>Cuesta más.</b> Cuatro IAs gastan más tokens que una.</li><li><b>Para algo pequeño, no compensa.</b> Cambiar un color se le pide a una sola IA.</li><li><b>Un equipo también falla.</b> Tú apruebas el plan y pruebas el juego.</li></ul>
+  </div>
+</section>
+
+<section class="b" id="modelos">
+  <p class="min">Minutos 5 a 10</p>
+  <h2>A cada papel, su modelo</h2>
+  <div class="tabla"><table class="stack">
+    <thead><tr><th>Papel</th><th>Qué necesita</th><th>En tu ChatGPT gratuito</th><th>En Codex, con plan de pago</th></tr></thead>
+    <tbody>
+      <tr><td>planner</td><td>Pensar bien el orden</td><td>Con Think activado</td><td>GPT-6.2 Sol, razonamiento alto</td></tr>
+      <tr><td>planner_critic</td><td>Ver lo que otro no vio</td><td>Con Think activado, en otro chat</td><td>GPT-6.3 Astra: el más potente, y distinto del planner</td></tr>
+      <tr><td>programmer</td><td>Escribir mucho código sin salirse del plan</td><td>Normal; Think si falla</td><td>GPT-6.2 Sol, razonamiento medio</td></tr>
+      <tr><td>tester</td><td>Repasar una lista concreta</td><td>Normal</td><td>GPT-6 Luna: rápido y barato</td></tr>
+    </tbody></table></div>
+  <p><b>En la cuenta gratuita no eliges entre varios modelos.</b> Usas GPT-6 Luna y puedes pulsar Think para que razone más un mensaje. El reparto de la última columna es una propuesta para empezar: lo bueno es probar y comparar.</p>
+  <details><summary>¿Por qué el modelo caro hace de crítico y no de programmer?</summary><p>Porque se paga por tokens. El crítico escribe media página y evita errores grandes. El programmer escribe miles de tokens de código: ahí un modelo intermedio ahorra mucho.</p></details>
+</section>
+
+<section class="b panel" id="practica">
+  <p class="min">Minutos 10 a 35</p>
+  <h2>Práctica: tú diriges el equipo</h2>
+  <p>Abre <b>cuatro chats nuevos</b>, uno por papel. También podéis ser cuatro personas, cada una con un papel. Esto es una simulación a mano: haces de mensajero entre las IAs, que es justo lo que una herramienta de agentes hace sola.</p>
+  <ol class="pasos">
+    <li><h3>Prepara el encargo y el código</h3>
+      <label for="encargo">Qué quieres añadir a tu juego</label>
+      <textarea id="encargo" style="min-height:90px">Un jefe final: una nave grande hecha con líneas que aparece a los 100 puntos y aguanta 5 disparos. Al destruirla sumo 50 puntos y el juego sigue.</textarea>
+      <label for="codigo" style="margin-top:14px">El código de tu juego</label>
+      <textarea id="codigo" spellcheck="false" placeholder="Pega aquí el código completo"></textarea>
+      <div class="fila" style="margin-top:12px"><button class="btn claro" id="ejemplo">Usar el juego de ejemplo</button></div></li>
+    <li><h3>planner: pide el plan (5 minutos)</h3><p>Primer chat, con Think activado.</p>
+      <div class="fila"><button class="btn" data-papel="planner">Copiar para el planner</button></div>
+      <label for="plan-md">plan.md</label><textarea id="plan-md" spellcheck="false" placeholder="Pega aquí el plan"></textarea></li>
+    <li><h3>planner_critic: busca los fallos del plan (5 minutos)</h3><p>Segundo chat, también con Think.</p>
+      <div class="fila"><button class="btn" data-papel="planner_critic">Copiar para el planner_critic</button></div>
+      <label for="critica-md">critica.md</label><textarea id="critica-md" spellcheck="false" placeholder="Pega aquí la crítica"></textarea>
+      <p style="margin-top:12px"><b>¿Dice CORREGIR?</b> Lleva la crítica al chat del planner y cambia arriba el plan por el nuevo. Solo una vez.</p>
+      <div class="fila"><button class="btn claro" data-papel="replan">Copiar la crítica para el planner</button></div></li>
+    <li><h3>Tú: aprueba el plan</h3><p>Léelo. ¿Es lo que querías? ¿Sobra algo? Cámbialo a mano si hace falta. Desde aquí, el programmer hará lo que ponga.</p></li>
+    <li><h3>programmer: escribe el código (7 minutos)</h3><p>Tercer chat. Recibe el plan aprobado, pero no la discusión.</p>
+      <div class="fila"><button class="btn" data-papel="programmer">Copiar para el programmer</button></div>
+      <p>Cuando te responda, <b>guarda una copia del código anterior</b> y pega el nuevo en el cuadro del paso 1. Pruébalo aquí mismo:</p>
+      <div class="fila"><button class="btn claro" id="copiaant">Descargar la versión anterior</button><button class="btn" id="probar">Probar el código del paso 1</button></div>
+      <iframe id="visor" title="Resultado de tu código" sandbox="allow-scripts allow-modals allow-pointer-lock" hidden></iframe></li>
+    <li><h3>tester: comprueba (8 minutos)</h3><p>Cuarto chat. El tester lee el código, pero en un chat no puede jugar: donde ponga HAY QUE JUGARLO, juega tú y apunta PASA o FALLA.</p>
+      <div class="fila"><button class="btn" data-papel="tester">Copiar para el tester</button></div>
+      <label for="pruebas-md">pruebas.md</label><textarea id="pruebas-md" spellcheck="false" placeholder="Pega aquí las pruebas y completa las que has hecho jugando"></textarea>
+      <p style="margin-top:12px"><b>¿Dice ARREGLAR?</b> Lleva las pruebas al chat del programmer.</p>
+      <div class="fila"><button class="btn claro" data-papel="arregla">Copiar los fallos para el programmer</button></div></li>
+  </ol>
+  <details><summary>Ver las instrucciones de cada papel</summary>
+    <div id="papeles"></div></details>
+</section>
+
+<section class="b" id="codex">
+  <p class="min">Minutos 35 a 42</p>
+  <h2>Subagentes de verdad, con Codex</h2>
+  <p>Codex es la herramienta de OpenAI para programar. Ahí una IA principal reparte el trabajo y pasa las notas sola. Cada papel es un archivo pequeño donde eliges su modelo:</p>
+  <div class="dos alto">
+    <div class="copia"><pre id="toml"></pre></div>
+    <div>
+      <ol class="pasos">
+        <li><h3>Descarga el equipo</h3><p>Hay una carpeta para la cuenta gratuita y otra con un modelo distinto por papel.</p><div class="fila"><a class="btn" href="material/equipo-codex.zip" download>Descargar equipo-codex.zip</a></div></li>
+        <li><h3>Ábrelo en Codex</h3><p>Está en la aplicación de ChatGPT para ordenador. Abre la carpeta <b>gratis</b> o <b>de-pago</b>.</p></li>
+        <li><h3>Haz el encargo</h3><p>Copia este mensaje, lee el plan que te enseñe y apruébalo.</p></li>
+      </ol>
+      <div class="copia"><pre>Sigue AGENTS.md y usa los subagentes planner, planner_critic, programmer y tester para añadir un jefe final que aparezca a los 100 puntos y aguante 5 disparos. Enséñame el plan antes de programar.</pre></div>
+    </div>
+  </div>
+  <p class="nota">La cuenta gratuita incluye Codex de forma limitada, <a href="https://learn.chatgpt.com/docs/pricing">solo con GPT-6 Luna en la aplicación de ordenador</a>, y puede que aún no esté disponible para todos. Para usar un modelo distinto en cada papel hace falta un plan de pago. Puedes leer más en la <a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">guía de subagentes de OpenAI</a>.</p>
+</section>
+
+<section class="b azul" id="cierre">
+  <p class="min">Minutos 42 a 45</p>
+  <h2>¿Ha merecido la pena?</h2>
+  <ul><li>¿Qué fallo encontró el planner_critic que tú no habías visto?</li><li>¿Se equivocó algún papel? ¿Cómo lo descubriste?</li><li>¿Lo habría hecho igual de bien una sola IA?</li></ul>
+  <p><b>Quédate con esto:</b> un papel claro para cada IA, un archivo para pasarse el trabajo y una persona que decide.</p>
+</section>
+</main>
+<footer class="b"><p>IA Essentials, sesión 2. Los modelos y los planes cambian a menudo; esta guía se revisó el 27 de diciembre de 2026.</p></footer>
+<script src="comun.js"></script>
+<script>
+{
+$('tiempos').innerHTML=[[5,'Por qué','porque'],[5,'Modelos','modelos'],[25,'Práctica','practica'],[7,'Codex','codex'],[3,'Cierre','cierre']]
+  .map(([m,t,h])=>`<li style="--m:${m+5}"><a href="#${h}"><b>${m} min</b>${t}</a></li>`).join('');
+
+const cab=[...document.querySelectorAll('.stack th')].map(t=>t.textContent);
+for(const f of document.querySelectorAll('.stack tbody tr'))[...f.cells].forEach((c,i)=>{if(i)c.dataset.l=cab[i]});
+
+const PAPELES={
+ "planner": "Eres el planner. No escribas código ni cambies juego.html.\nLee el encargo y juego.html y devuelve el contenido de plan.md con estos apartados:\n# Plan\n## Qué vamos a conseguir (una frase)\n## Pasos (como mucho 5, pequeños y en orden)\n## Qué no se toca\n## Cómo sabremos que funciona (3 comprobaciones que se puedan ver jugando)\nSi falta un dato importante, dilo en lugar de inventarlo.",
+ "planner_critic": "Eres el planner_critic. No escribas código ni un plan nuevo.\nCompara plan.md con el encargo y con juego.html y devuelve el contenido de critica.md:\n# Crítica\n- Como mucho 3 problemas, del más grave al menos grave. De cada uno: qué falla, por qué importa y qué cambiarías.\n- Última línea: VEREDICTO: ADELANTE o VEREDICTO: CORREGIR.\nSi el plan está bien, di ADELANTE y no inventes problemas.",
+ "programmer": "Eres el programmer. Sigue plan.md tal como está y cambia solo juego.html.\nMantén un único archivo, sin librerías, imágenes ni enlaces externos.\nNo añadas nada que no esté en el plan. Si un paso no se puede hacer, para y explica por qué.\nAl terminar, di en 3 líneas qué has cambiado.",
+ "tester": "Eres el tester. No cambies juego.html.\nRevisa el código paso a paso con las comprobaciones de plan.md y devuelve el contenido de pruebas.md:\n# Pruebas\n- Una línea por comprobación: PASA, FALLA o HAY QUE JUGARLO, con el motivo.\n- Los fallos, con los pasos exactos para repetirlos.\n- Última línea: VEREDICTO: LISTO o VEREDICTO: ARREGLAR.\nNo digas PASA si no lo has podido comprobar."
+};
+// En un chat el programmer devuelve el archivo y el tester lo recibe pegado
+const CHAT={...PAPELES};
+for(const p of ['planner','planner_critic','tester'])CHAT[p]+='\nEscríbelo en Markdown, en un único bloque de código para copiarlo.';
+CHAT.programmer=CHAT.programmer.replace('cambia solo juego.html','cambia solo el código que te paso')+'\nDame el archivo completo en un único bloque de código. Es un proyecto personal, no son deberes.';
+CHAT.replan='Otra IA ha criticado tu plan. Corrige lo que tenga razón, di en una línea lo que no aceptas y dame plan.md completo en un único bloque de código.';
+CHAT.arregla='El tester ha encontrado estos fallos. Arregla solo los que dicen FALLA, sin tocar nada más. Dame el archivo completo en un único bloque de código.';
+const LLEVA={planner:['encargo','codigo'],planner_critic:['encargo','plan-md','codigo'],replan:['critica-md'],programmer:['plan-md','codigo'],tester:['plan-md','codigo'],arregla:['pruebas-md','codigo']};
+const NOMBRE={encargo:'el encargo',codigo:'el código (paso 1)','plan-md':'plan.md','critica-md':'critica.md','pruebas-md':'pruebas.md'};
+for(const id in NOMBRE)recordar($(id),id==='codigo'?'iaessentials-codigo':'iaessentials-'+id);
+
+for(const b of document.querySelectorAll('[data-papel]'))b.onclick=async()=>{
+  const p=b.dataset.papel,valor=id=>id==='codigo'?soloHtml($(id).value):$(id).value.trim(),falta=LLEVA[p].find(id=>!valor(id));
+  if(falta)return avisarEn(b,'Falta '+NOMBRE[falta]);
+  const t=CHAT[p]+LLEVA[p].map(id=>`\n\n--- ${(id==='codigo'?'juego.html':id==='encargo'?'ENCARGO':NOMBRE[id])} ---\n${valor(id)}`).join('');
+  try{await navigator.clipboard.writeText(t);avisarEn(b,'Copiado. Pégalo en su chat')}catch{avisarEn(b,'No se pudo copiar')}
+};
+$('papeles').innerHTML=Object.keys(PAPELES).map(p=>`<h3>${p}</h3><pre style="white-space:pre-wrap;font:15px/1.55 Consolas,Menlo,monospace">${CHAT[p]}</pre>`).join('');
+$('toml').textContent=`name = "planner_critic"
+description = "Busca fallos en plan.md antes de programar."
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Eres el planner_critic. No escribas código.
+Como mucho 3 problemas, del más grave al menos grave.
+Última línea: VEREDICTO: ADELANTE o CORREGIR.
+"""`;
+$('ejemplo').onclick=async()=>{if($('codigo').value.trim()&&!confirm('Esto sustituye el código que tienes pegado. ¿Seguir?'))return;
+  try{const r=await fetch('ejemplos/juego.html');if(!r.ok)throw 0;$('codigo').value=await r.text();$('codigo').oninput();avisarEn($('ejemplo'),'Cargado')}
+  catch{avisarEn($('ejemplo'),'Solo funciona en la web publicada')}};
+$('copiaant').onclick=()=>{const t=soloHtml($('codigo').value);if(!t)return avisarEn($('copiaant'),'Falta el código (paso 1)');bajar(t,'juego-anterior.html','text/html')};
+$('probar').onclick=()=>{const t=soloHtml($('codigo').value);if(!t)return avisarEn($('probar'),'Falta el código (paso 1)');$('visor').hidden=false;$('visor').srcdoc=t};
+}
+</script>
+</body>
+</html>

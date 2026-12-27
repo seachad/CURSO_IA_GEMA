@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vértice</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05070d; }
+  body { display: grid; place-items: center; overflow: hidden; }
+  canvas { display: block; width: min(100vw, 160vh); touch-action: none; outline: none; cursor: crosshair; }
+</style>
+</head>
+<body>
+<canvas id="juego" width="960" height="600" tabindex="0" aria-label="Juego: pilota con el ratón o las flechas, dispara con espacio, esquiva los muros"></canvas>
+<script>
+// ---------- AJUSTES: cambia estos números y mira qué pasa ----------
+const VIDAS = 3;
+const VELOCIDAD = 0.11;       // lo rápido que avanzas
+const MANEJO = 0.12;          // lo rápido que gira la nave
+const DISTANCIA_MUROS = 11;   // más pequeño = más muros
+const PUNTERIA = 0.5;         // más grande = más fácil acertar
+const VERDE = '#3dff8b', AMARILLO = '#ffe14a', ROJO = '#ff5a5f', AZUL = '#5ad7ff';
+
+// El túnel mide 4 de ancho y 2.4 de alto. El centro es el punto 0,0.
+const ANCHO = 2, ALTO = 1.2, LEJOS = 26;
+const lienzo = document.getElementById('juego');
+const c = lienzo.getContext('2d');
+let nave, meta, cosas, puntos, vidas, avance, proximo, golpe, disparo, chispas, estado = 'inicio', record = 0;
+const teclas = {};
+
+// ---------- EL TRUCO DEL 3D: dividir entre la distancia (z) ----------
+function pantalla(x, y, z) {
+  return [480 + (x - nave.x) * 420 / z, 300 + (y - nave.y) * 420 / z];
+}
+
+function linea(a, b, color, grosor = 2) {        // une dos puntos 3D con una línea
+  const cerca = 0.25;
+  if (a[2] < cerca && b[2] < cerca) return;
+  const corta = (p, q) => {                       // recorta lo que queda detrás de ti
+    if (p[2] >= cerca) return p;
+    const t = (cerca - p[2]) / (q[2] - p[2]);
+    return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, cerca];
+  };
+  const p = corta(a, b), q = corta(b, a);
+  c.globalAlpha = Math.max(0.08, 1 - Math.min(p[2], q[2]) / LEJOS);   // lo lejano, más apagado
+  c.strokeStyle = color; c.lineWidth = grosor;
+  c.beginPath(); c.moveTo(...pantalla(...p)); c.lineTo(...pantalla(...q)); c.stroke();
+  c.globalAlpha = 1;
+}
+function figura(puntos3d, uniones, color, grosor) {
+  for (const [i, j] of uniones) linea(puntos3d[i], puntos3d[j], color, grosor);
+}
+
+function empezar() {
+  nave = { x: 0, y: 0 }; meta = { x: 0, y: 0 };
+  cosas = []; chispas = []; puntos = 0; vidas = VIDAS; avance = 0; proximo = 6; golpe = 0; disparo = 0;
+  estado = 'jugando';
+}
+
+function crear() {
+  // Un muro tapa una mitad del túnel: izquierda, derecha, arriba o abajo
+  const lados = [[-ANCHO, 0, -ALTO, ALTO], [0, ANCHO, -ALTO, ALTO], [-ANCHO, ANCHO, -ALTO, 0], [-ANCHO, ANCHO, 0, ALTO]];
+  cosas.push({ tipo: 'muro', z: LEJOS, lado: lados[Math.floor(Math.random() * 4)] });
+  cosas.push({ tipo: 'dron', z: LEJOS + DISTANCIA_MUROS / 2, x: Math.random() * 2.6 - 1.3, y: Math.random() * 1.4 - 0.7 });
+}
+
+function disparar() {
+  if (estado !== 'jugando') return empezar();
+  if (disparo > 0) return;
+  disparo = 14;
+  const blanco = cosas.filter(o => o.tipo === 'dron' && o.z > 0.5 && o.z < 18 &&
+    Math.abs(o.x - nave.x) < PUNTERIA && Math.abs(o.y - nave.y) < PUNTERIA).sort((a, b) => a.z - b.z)[0];
+  const muro = cosas.some(o => o.tipo === 'muro' && blanco && o.z > 0 && o.z < blanco.z && dentro(o.lado));
+  if (blanco && !muro) {
+    puntos += 10; blanco.fuera = true;
+    for (let i = 0; i < 10; i++) chispas.push({ x: blanco.x, y: blanco.y, z: blanco.z, a: i * 0.63, t: 0 });
+  }
+}
+function dentro([x1, x2, y1, y2]) { return nave.x > x1 - 0.12 && nave.x < x2 + 0.12 && nave.y > y1 - 0.12 && nave.y < y2 + 0.12; }
+
+function mover() {
+  const v = VELOCIDAD + puntos / 4000;             // cada vez más difícil
+  if (teclas.ArrowLeft || teclas.KeyA) meta.x -= 0.06;
+  if (teclas.ArrowRight || teclas.KeyD) meta.x += 0.06;
+  if (teclas.ArrowUp || teclas.KeyW) meta.y -= 0.05;
+  if (teclas.ArrowDown || teclas.KeyS) meta.y += 0.05;
+  meta.x = Math.max(-1.6, Math.min(1.6, meta.x)); meta.y = Math.max(-0.85, Math.min(0.85, meta.y));
+  nave.x += (meta.x - nave.x) * MANEJO; nave.y += (meta.y - nave.y) * MANEJO;
+  avance += v; proximo -= v;
+  if (proximo <= 0) { crear(); proximo = DISTANCIA_MUROS; }
+  if (golpe > 0) golpe--;
+  if (disparo > 0) disparo--;
+  for (const o of cosas) {
+    const antes = o.z; o.z -= v;
+    if (o.tipo === 'muro' && antes > 0.3 && o.z <= 0.3) {
+      if (!dentro(o.lado)) puntos += 5;
+      else if (golpe === 0) { vidas--; golpe = 60; if (vidas === 0) { estado = 'fin'; record = Math.max(record, puntos); } }
+    }
+  }
+  cosas = cosas.filter(o => o.z > -0.5 && !o.fuera);
+  for (const s of chispas) { s.t++; s.z -= v; }
+  chispas = chispas.filter(s => s.t < 24);
+}
+
+function pintarMuro(o) {
+  const [x1, x2, y1, y2] = o.lado, z = o.z, g = z + 0.5;
+  const p = [[x1, y1, z], [x2, y1, z], [x2, y2, z], [x1, y2, z], [x1, y1, g], [x2, y1, g], [x2, y2, g], [x1, y2, g]];
+  figura(p, [[4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]], ROJO, 1.5);
+  figura(p, [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 3]], ROJO, 3);
+}
+function pintarDron(o, giro) {                     // un rombo con dos anillas
+  const s = 0.3, a = Math.cos(giro) * s, b = Math.sin(giro) * s, { x, y, z } = o;
+  figura([[x, y - s, z], [x, y + s, z], [x + a, y, z + b], [x - b, y, z + a], [x - a, y, z - b], [x + b, y, z - a]],
+    [[0, 2], [0, 3], [0, 4], [0, 5], [1, 2], [1, 3], [1, 4], [1, 5], [2, 3], [3, 4], [4, 5], [5, 2]], AMARILLO, 2.5);
+  linea([x - 0.55, y, z], [x - s, y, z], AMARILLO); linea([x + s, y, z], [x + 0.55, y, z], AMARILLO);
+}
+
+function texto(t, x, y, tam, color, lado = 'center') {
+  c.font = `700 ${tam}px "Chakra Petch", "Trebuchet MS", sans-serif`;
+  c.textAlign = lado;
+  const w = c.measureText(t).width + 20, x0 = lado === 'left' ? x - 10 : lado === 'right' ? x - w + 10 : x - w / 2;
+  c.fillStyle = '#05070dcc'; c.fillRect(x0, y - tam, w, tam * 1.35);        // fondo para que se lea
+  c.fillStyle = color; c.fillText(t, x, y);
+}
+
+function pintar() {
+  c.fillStyle = estado === 'jugando' && golpe > 50 ? '#4a0d14' : '#05070d'; c.fillRect(0, 0, 960, 600);
+  c.lineCap = 'round'; c.shadowBlur = 0;
+  // Túnel: anillos que se acercan y líneas que van hacia el fondo
+  const paso = 2, resto = avance % paso;
+  for (let z = LEJOS; z > 0; z -= paso) {
+    const d = z - resto;
+    if (d < 0.25) continue;
+    figura([[-ANCHO, -ALTO, d], [ANCHO, -ALTO, d], [ANCHO, ALTO, d], [-ANCHO, ALTO, d]], [[0, 1], [1, 2], [2, 3], [3, 0]], VERDE, 1.5);
+  }
+  for (const x of [-2, -1, 0, 1, 2]) for (const y of [-ALTO, ALTO]) linea([x, y, 0.25], [x, y, LEJOS], VERDE, 1.5);
+  for (const x of [-ANCHO, ANCHO]) linea([x, 0, 0.25], [x, 0, LEJOS], VERDE, 1.5);
+
+  for (const o of [...cosas].sort((a, b) => b.z - a.z)) o.tipo === 'muro' ? pintarMuro(o) : pintarDron(o, avance);
+  for (const s of chispas) {
+    const r = s.t * 0.05, q = r + 0.15;
+    linea([s.x + Math.cos(s.a) * r, s.y + Math.sin(s.a) * r, s.z], [s.x + Math.cos(s.a) * q, s.y + Math.sin(s.a) * q, s.z], AMARILLO, 2.5);
+  }
+
+  // Cabina, mira y láser
+  c.strokeStyle = AZUL; c.lineWidth = 3;
+  c.beginPath(); c.moveTo(0, 520); c.lineTo(250, 556); c.lineTo(350, 600); c.moveTo(960, 520); c.lineTo(710, 556); c.lineTo(610, 600);
+  c.moveTo(452, 300); c.lineTo(470, 300); c.moveTo(490, 300); c.lineTo(508, 300); c.moveTo(480, 272); c.lineTo(480, 290); c.moveTo(480, 310); c.lineTo(480, 328); c.stroke();
+  if (disparo > 7) {
+    c.strokeStyle = '#fff'; c.beginPath();
+    for (const x of [60, 900]) { c.moveTo(x, 528); c.lineTo(480 + (x - 480) * 0.03, 303); } c.stroke();
+  }
+  if (estado === 'inicio') {
+    texto('VÉRTICE', 480, 118, 76, AMARILLO); texto('Pulsa espacio o toca para despegar', 480, 480, 27, '#fff');
+  } else { texto('Puntos: ' + puntos, 28, 46, 28, AMARILLO, 'left'); texto('Vidas: ' + vidas, 932, 46, 28, AMARILLO, 'right'); }
+  if (estado === 'fin') { texto('Nave destruida', 480, 210, 60, ROJO); texto(`Récord: ${record}. Pulsa espacio para repetir`, 480, 420, 27, '#fff'); }
+}
+
+let anterior = 0, sobra = 0;
+function bucle(ahora) {
+  sobra += Math.min(ahora - anterior, 100); anterior = ahora;
+  while (sobra >= 16.6) { if (estado === 'jugando') mover(); sobra -= 16.6; }
+  pintar();
+  requestAnimationFrame(bucle);
+}
+addEventListener('keydown', e => {
+  if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
+  teclas[e.code] = true;
+  if (e.code === 'Space' && !e.repeat) disparar();
+});
+addEventListener('keyup', e => { teclas[e.code] = false; });
+addEventListener('blur', () => { for (const t in teclas) teclas[t] = false; });
+function apuntar(e) {
+  const r = lienzo.getBoundingClientRect();
+  meta.x = ((e.clientX - r.left) / r.width - 0.5) * 4; meta.y = ((e.clientY - r.top) / r.height - 0.5) * 2.4;
+}
+lienzo.addEventListener('pointermove', apuntar);
+lienzo.addEventListener('pointerdown', e => { lienzo.focus(); disparar(); apuntar(e); });
+
+empezar(); estado = 'inicio'; avance = 1;          // escena de portada
+nave.x = 0.35; nave.y = -0.15;
+cosas = [{ tipo: 'muro', z: 9, lado: [-ANCHO, 0, -ALTO, ALTO] }, { tipo: 'dron', z: 4, x: 0.95, y: -0.1 }];
+requestAnimationFrame(bucle);
+</script>
+</body>
+</html>
