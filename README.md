@@ -1,11 +1,11 @@
-# Guiaburros de IA
+# IA Essentials
 
 Curso práctico de una hora para empezar con la IA usando ChatGPT gratuito. Cada alumno termina con un juego y una página web hechos por él.
 
 - **Web del curso:** `index.html`
-- **Presentación:** [material/guiaburros-ia.pptx](material/guiaburros-ia.pptx), con lo que hay que decir en las notas de cada diapositiva
+- **Presentación:** [material/ia-essentials.pptx](material/ia-essentials.pptx), con lo que hay que decir en las notas de cada diapositiva
 - **Guion para quien da la clase:** [GUION.md](GUION.md)
-- **Ejemplos:** [juego](ejemplos/juego.html) y [web](ejemplos/web.html)
+- **Ejemplos:** [juego](ejemplos/juego.html), [web](ejemplos/web.html) y [relevo entre chats](ejemplos/relevo.md)
 
 ## Publicarlo en GitHub Pages
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Guiaburros de IA</title>
+<title>IA Essentials</title>
 <meta name="description" content="Guía práctica de una hora para entender la IA y crear un juego y una página web con ChatGPT gratuito.">
 <link rel="icon" href="img/burro.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@ iframe{border:0;display:block;width:100%;background:#fff}
 :focus-visible{outline:3px solid var(--tierra);outline-offset:3px}
 .plan{display:flex;gap:4px;list-style:none;padding:0;margin:24px 0 0}
 .plan li{flex:var(--m) 1 0;margin:0}.plan a{display:block;height:100%;padding:14px 12px;background:var(--sol);text-decoration:none;border-radius:8px;line-height:1.3}
-.plan a:hover{background:var(--tierra);color:#fff}.plan b{display:block;font-size:24px;font-weight:800}
+.plan a:hover{background:var(--tierra);color:#fff}.plan b{display:block;white-space:nowrap;font-size:24px;font-weight:800}
 .min{font-weight:700;color:var(--tierra)}.sol .min{color:var(--tinta)}.noche .min{color:var(--sol)}
 dl{margin:0}dl div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 28px;padding:18px 0;border-top:2px solid var(--tinta)}
 dt{font-size:24px;font-weight:800;line-height:1.2}dd{margin:0;max-width:66ch}dd b{font-weight:700}
@@ -53,6 +53,9 @@ input[type=range]{width:100%;height:44px;accent-color:var(--tierra);margin:0}
 #visor{height:440px;border:4px solid var(--tinta);border-radius:12px}
 details{border-top:2px solid var(--tinta);padding:4px 0}details:last-of-type{border-bottom:2px solid var(--tinta)}summary{padding:12px 0;font-weight:700;cursor:pointer}
 footer{background:var(--tierra);color:#fff}
+.ida{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:0 0 28px}
+.ida>div{background:var(--sol);border-radius:14px;padding:18px;height:100%}.ida>div.papel{background:var(--tinta);color:#fff}.ida p{margin:0}.ida>span{font-size:34px;font-weight:800;color:var(--tierra);text-align:center}
+@media(max-width:820px){.ida{grid-template-columns:minmax(0,1fr)}.ida>span{transform:rotate(90deg)}}
 @media(max-width:820px){.dos{grid-template-columns:minmax(0,1fr)}.plan{flex-direction:column}.plan a{display:flex;gap:14px;align-items:baseline}dl div{grid-template-columns:minmax(0,1fr)}.truco{grid-template-columns:60px minmax(0,1fr);padding:16px}.copia button{float:none;margin:0 0 12px;display:block}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -61,32 +64,32 @@ footer{background:var(--tierra);color:#fff}
 <header class="b sol hero">
   <div class="dos">
     <div>
-      <h1>Guiaburros de IA: haz tu primer juego en una hora</h1>
+      <h1>IA Essentials: haz tu primer juego en una hora</h1>
       <p>Al terminar tendrás un juego como este y una página web para presentarlo, hechos por ti con ChatGPT gratuito. No necesitas saber programar.</p>
-      <div class="fila"><a class="btn" href="#conceptos">Empezar</a><a class="btn claro" href="material/guiaburros-ia.pptx" download>Descargar la presentación</a></div>
+      <div class="fila"><a class="btn" href="#conceptos">Empezar</a><a class="btn claro" href="material/ia-essentials.pptx" download>Descargar la presentación</a></div>
       <p class="nota">Necesitas un portátil, un navegador y tu cuenta de ChatGPT.</p>
     </div>
     <iframe src="ejemplos/juego.html" title="Juego de ejemplo: Burro al galope"></iframe>
   </div>
 </header>
 <nav aria-label="Secciones">
-  <a href="#plan">Plan</a><a href="#conceptos">Conceptos</a><a href="#instrucciones">Instrucciones</a><a href="#juego">Tu juego</a><a href="#probador">Probador</a><a href="#skill">Tu skill</a><a href="#web">Tu web</a><a href="#cierre">Cierre</a><a href="#despues">Después</a>
+  <a href="#plan">Plan</a><a href="#conceptos">Conceptos</a><a href="#instrucciones">Instrucciones</a><a href="#juego">Tu juego</a><a href="#probador">Probador</a><a href="#relevo">Relevo</a><a href="#skill">Tu skill</a><a href="#web">Tu web</a><a href="#cierre">Cierre</a><a href="#despues">Después</a>
 </nav>
 <main>
 <section class="b" id="plan">
   <h2>La hora, de un vistazo</h2>
-  <p>Hay 12 minutos de conceptos y el resto es práctica. Si te pierdes, vuelve aquí y mira qué toca.</p>
+  <p>Hay 11 minutos de conceptos y el resto es práctica. Si te pierdes, vuelve aquí y mira qué toca.</p>
   <ol class="plan" id="tiempos"></ol>
 </section>
 
 <section class="b crema" id="conceptos">
-  <p class="min">Minutos 5 a 17</p>
+  <p class="min">Minutos 4 a 15</p>
   <h2>Ocho palabras y ya entiendes la IA</h2>
   <dl>
     <div><dt>Modelo</dt><dd>El cerebro. Ha aprendido de muchísimos textos y escribe la respuesta prediciendo, trocito a trocito, qué viene después. <b>ChatGPT es la aplicación; dentro usa modelos</b>, unos más rápidos y baratos y otros más potentes y caros.</dd></div>
     <div><dt>Prompt</dt><dd>Lo que le pides. Uno bueno dice qué quieres, con qué reglas y cómo debe darte el resultado.</dd></div>
     <div><dt>Token</dt><dd>El trocito de texto con el que trabaja el modelo: una palabra corta o parte de una larga. Para hacerte una idea, <b>1 token son unas 4 letras</b>. Se cuentan los que envías y los que te responde.</dd></div>
-    <div><dt>Contexto</dt><dd>Su mesa de trabajo. Ahí tiene que caber todo lo que usa para responderte: tus mensajes, sus respuestas y los archivos. Cuando la mesa se llena, algo se queda fuera y parece que se olvida de cosas.</dd></div>
+    <div><dt>Contexto</dt><dd>Su mesa de trabajo. Ahí tiene que caber todo lo que usa para responderte: tus mensajes, sus respuestas y los archivos. Cuando la mesa se llena, algo se queda fuera y parece que se olvida de cosas. Lo arreglarás con un <a href="#relevo">relevo</a>.</dd></div>
     <div><dt>API</dt><dd>La ventanilla para programas. Tú hablas con la IA escribiendo en un chat; una aplicación habla con ella por la API. Así se mete IA dentro de un juego o una web.</dd></div>
     <div><dt>Coste</dt><dd>El chat gratuito no te cobra, pero tiene límites. La API funciona como un taxímetro: se paga por tokens. <b>Hoy no usamos la API ni gastamos nada.</b></dd></div>
     <div><dt>Instrucciones</dt><dd>Tus normas fijas. Las escribes una vez y ChatGPT las tiene en cuenta en todas tus conversaciones.</dd></div>
@@ -116,7 +119,7 @@ footer{background:var(--tierra);color:#fff}
 </section>
 
 <section class="b" id="instrucciones">
-  <p class="min">Minutos 17 a 22</p>
+  <p class="min">Minutos 15 a 19</p>
   <h2>Pon tus normas fijas</h2>
   <div class="dos alto">
     <ol class="pasos">
@@ -137,7 +140,7 @@ Si no estás seguro de algo, dilo.</pre></div>
 </section>
 
 <section class="b crema" id="juego">
-  <p class="min">Minutos 22 a 42</p>
+  <p class="min">Minutos 19 a 37</p>
   <h2>Crea tu juego</h2>
   <p>La regla de oro: primero algo sencillo que funcione y después <b>un cambio cada vez</b>.</p>
   <ol class="pasos">
@@ -162,7 +165,7 @@ Si no estás seguro de algo, dilo.</pre></div>
     <div class="copia"><pre>No funciona. Yo esperaba: [qué debería pasar].
 Lo que pasa es: [qué ves en la pantalla].
 Busca la causa, explícamela en una frase y dame el archivo completo corregido.</pre></div></details>
-  <details><summary>Se ha liado y cada vez va peor</summary><p>Probablemente la mesa está llena. Abre un <b>chat nuevo</b>, pega la última versión que funcionaba y pide solo un cambio.</p></details>
+  <details><summary>Se ha liado y cada vez va peor</summary><p>Probablemente la mesa está llena. Haz un <a href="#relevo">relevo</a> y sigue en un chat nuevo con la última versión que funcionaba.</p></details>
   <details><summary>Me da pistas en vez del código</summary><p>En cuentas de menores, ChatGPT puede tratarlo como deberes. Dile que es un proyecto personal y que quieres el archivo completo.</p></details>
   <details><summary>Me he quedado sin mensajes</summary><p>Trabaja con un compañero o usa el juego de ejemplo: cárgalo en el probador y cambia los números del principio.</p></details>
 </section>
@@ -182,8 +185,76 @@ Busca la causa, explícamela en una frase y dame el archivo completo corregido.<
   </div>
 </section>
 
+<section class="b" id="relevo">
+  <p class="min">Minutos 37 a 45</p>
+  <h2>Pasa el relevo a otro chat</h2>
+  <p>Un chat muy largo se estropea: la mesa se llena y la IA empieza a perder cosas. No sigas insistiendo. Pídele un resumen en un archivo y continúa en un chat limpio.</p>
+  <div class="ida" role="img" aria-label="El chat 1 escribe relevo.md, tú lo compruebas y se lo pasas al chat 2">
+    <div><h3>Chat 1</h3><p>Lleva mucho rato y ya se lía. Escribe el resumen.</p></div><span aria-hidden="true">→</span>
+    <div class="papel"><h3>relevo.md</h3><p>Objetivo, estado, decisiones y siguiente paso. Tú lo lees y lo corriges.</p></div><span aria-hidden="true">→</span>
+    <div><h3>Chat 2</h3><p>Empieza con la mesa limpia y sabe por dónde vas.</p></div>
+  </div>
+  <div class="dos alto">
+    <div><h3>Señales de que toca cambiar</h3><ul><li>Olvida algo que ya habíais decidido.</li><li>Repite un error que ya estaba arreglado.</li><li>Cambia cosas que no le has pedido.</li><li>Vas a empezar una tarea distinta.</li></ul></div>
+    <div><h3>¿Qué es un archivo .md?</h3><p>Es texto normal con marcas sencillas: <b>#</b> para un título y <b>-</b> para una lista. Se llama Markdown. Lo lees tú y lo lee cualquier IA, por eso sirve para pasar información de una a otra.</p></div>
+  </div>
+  <ol class="pasos">
+    <li><h3>Pide el relevo en el chat largo</h3>
+      <div class="copia"><pre>Este chat ya es largo y voy a seguir en otro. Escribe un relevo en Markdown para una IA que no ha visto nada de esto.
+
+Usa estos apartados:
+# Relevo: [nombre del proyecto]
+## Objetivo
+## Estado actual (qué funciona y cuál es la última versión buena)
+## Decisiones (y por qué)
+## Lo que no funcionó
+## Pendiente
+## Siguiente paso (solo uno)
+## Normas
+
+Máximo 300 palabras. No inventes: si algo no está claro, escribe "sin decidir".
+No incluyas el código ni datos personales.
+Dámelo en un único bloque de código para copiarlo.</pre></div></li>
+    <li><h3>Léelo antes de usarlo</h3><p>Pégalo aquí y corrige lo que esté mal. Si el chat ya se liaba, el resumen también puede tener fallos, y el chat nuevo se los creerá.</p>
+      <label for="nota">Tu relevo</label>
+      <textarea id="nota" spellcheck="false" style="min-height:220px" placeholder="Pega aquí el relevo que te ha escrito ChatGPT"></textarea>
+      <div class="fila" style="margin-top:12px"><button class="btn" id="bajanota">Descargar relevo.md</button><button class="btn claro" id="verej">Ver un ejemplo</button></div></li>
+    <li><h3>Abre un chat nuevo y pásaselo</h3><p>El relevo no lleva el código, así que hay que dar las dos cosas. Este botón copia el mensaje de arranque, tu relevo y el código que tengas en el probador.</p>
+      <div class="fila"><button class="btn" data-lleva="sigue">Copiar todo para el chat nuevo</button></div>
+      <details><summary>Ver el mensaje de arranque</summary><div class="copia"><pre id="sigue">Vas a continuar el trabajo de otra IA. Abajo tienes su relevo y el código actual.
+Antes de cambiar nada:
+1. Resúmeme el proyecto en 3 frases.
+2. Dime si falta algo o si el relevo no coincide con el código.
+3. Espera a que te diga cómo seguir.</pre></div></details></li>
+  </ol>
+  <p id="avisonota" role="status"></p>
+</section>
+
+<section class="b crema" id="dosias">
+  <h2>Pon a dos IAs a trabajar juntas</h2>
+  <p>Dos chats no se ven entre ellos. Se comunican como dos personas que se dejan una nota: una escribe un archivo y la otra lo lee. <b>Tú eres quien lleva la nota y quien decide.</b></p>
+  <p>La segunda IA puede ser otro chat de tu ChatGPT o el de un compañero. Dale a cada una un papel distinto: una construye y la otra revisa.</p>
+  <ol class="pasos">
+    <li><h3>La IA que revisa busca fallos</h3><p>Abre otro chat, o mándale el mensaje a un compañero para que lo pegue en el suyo.</p>
+      <div class="fila"><button class="btn" data-lleva="revisa">Copiar todo para la IA que revisa</button></div>
+      <details><summary>Ver el mensaje para la IA que revisa</summary><div class="copia"><pre id="revisa">Eres la IA que revisa. Otra IA ha hecho este juego. Abajo tienes su relevo y el código.
+No reescribas el código. Dame como mucho 3 problemas, del más importante al menos importante.
+De cada uno di: qué pasa, cómo puedo comprobarlo jugando y qué cambio propones.
+Si algo está bien, no inventes un problema.
+Escríbelo en Markdown, con el título "# Revisión", en un único bloque de código.</pre></div></details></li>
+    <li><h3>Comprueba tú si tiene razón</h3><p>Juega y mira si el problema existe. Las IAs también se equivocan cuando revisan.</p></li>
+    <li><h3>Devuélvele la nota a la IA que construye</h3>
+      <div class="copia"><pre>Otra IA ha revisado el juego y ha escrito la revisión que pego abajo.
+Dime con qué puntos estás de acuerdo y con cuáles no, y por qué.
+Después aplica solo el punto [número] y dame el archivo completo.
+
+[pega aquí la revisión]</pre></div></li>
+  </ol>
+  <div class="truco"><img src="img/burro.png" alt=""><p><b>¿Y sin copiar y pegar?</b> Los programas hacen lo mismo de forma automática: llaman a cada IA por la API y pasan la nota de una a otra. Cada paso gasta tokens.</p></div>
+</section>
+
 <section class="b" id="skill">
-  <p class="min">Minutos 42 a 47</p>
+  <p class="min">Minutos 45 a 49</p>
   <h2>Convierte lo aprendido en una skill</h2>
   <div class="dos alto">
     <div>
@@ -213,11 +284,11 @@ description: Úsala cuando pida crear o cambiar un juego o una página web.
 </section>
 
 <section class="b sol" id="web">
-  <p class="min">Minutos 47 a 56</p>
+  <p class="min">Minutos 49 a 57</p>
   <h2>Haz la página web de tu juego</h2>
   <div class="dos alto">
     <ol class="pasos">
-      <li><h3>Pide la página</h3><p>Abre un chat nuevo, elige tu skill con @ (o pega la receta) y copia este prompt con tus datos.</p></li>
+      <li><h3>Pide la página</h3><p>Una web es otra tarea, así que abre un chat nuevo. Elige tu skill con @ (o pega la receta) y copia este prompt con tus datos.</p></li>
       <li><h3>Pruébala y cambia una cosa</h3><p>Usa el probador. Cambia, por ejemplo, los colores o el título.</p></li>
       <li><h3>Descárgala como index.html</h3><p>Guárdala <b>en la misma carpeta</b> que juego.html. Abre index.html con doble clic y pulsa «Jugar». El botón no funciona dentro del probador, porque necesita los dos archivos juntos.</p></li>
     </ol>
@@ -237,7 +308,7 @@ Debe verse bien en el móvil. No inventes opiniones ni premios.</pre></div>
 </section>
 
 <section class="b" id="cierre">
-  <p class="min">Minutos 56 a 60</p>
+  <p class="min">Minutos 57 a 60</p>
   <h2>Enséñalo y quédate con esto</h2>
   <div class="dos alto">
     <div><h3>Cada uno, 30 segundos</h3><ul><li>Enseña tu juego.</li><li>Cuenta qué falló y cómo lo arreglaste.</li><li>Di qué cambiarías después.</li></ul></div>
@@ -256,12 +327,12 @@ Debe verse bien en el móvil. No inventes opiniones ni premios.</pre></div>
   </div>
 </section>
 </main>
-<footer class="b"><p>Guiaburros de IA. Las opciones y los límites de ChatGPT cambian a menudo; esta guía se revisó el 27 de diciembre de 2026.</p></footer>
+<footer class="b"><p>IA Essentials. Las opciones y los límites de ChatGPT cambian a menudo; esta guía se revisó el 27 de diciembre de 2026.</p></footer>
 <script>
 {
 const $=i=>document.getElementById(i);
-$('tiempos').innerHTML=[[5,'Arranque','plan'],[12,'Conceptos','conceptos'],[5,'Normas','instrucciones'],[20,'Tu juego','juego'],[5,'Skill','skill'],[9,'Tu web','web'],[4,'Cierre','cierre']]
-  .map(([m,t,h])=>`<li style="--m:${m+4}"><a href="#${h}"><b>${m} min</b>${t}</a></li>`).join('');
+$('tiempos').innerHTML=[[4,'Arranque','plan'],[11,'Conceptos','conceptos'],[4,'Normas','instrucciones'],[18,'Tu juego','juego'],[8,'Relevo','relevo'],[4,'Skill','skill'],[8,'Tu web','web'],[3,'Cierre','cierre']]
+  .map(([m,t,h])=>`<li style="--m:${m+6}"><a href="#${h}"><b>${m} min</b>${t}</a></li>`).join('');
 
 // Taxímetro
 const RESP=4000,MESA=27000,MODELOS=[['GPT-6 Luna',.1,.5],['GPT-6.1 Terra',1,5],['GPT-6.2 Sol',2,10],['GPT-6.3 Astra',8,40]];
@@ -271,7 +342,7 @@ function taxi(){
   $('n').textContent=n;$('tk').textContent='unos '+num(p)+' tokens';
   $('ctx').textContent=`Mesa: ${num(usado)} de ${num(MESA)} tokens`;
   $('cbar').style.width=Math.min(100,usado/MESA*100)+'%';$('cbar').className=usado>MESA?'lleno':'';
-  $('ctxt').textContent=usado>MESA?'Ya no cabe todo. Abre un chat nuevo y pega solo la última versión que funcionaba.':'Todavía cabe toda la conversación.';
+  $('ctxt').textContent=usado>MESA?'Ya no cabe todo. Toca hacer un relevo y seguir en un chat nuevo.':'Todavía cabe toda la conversación.';
   const c=MODELOS.map(m=>(ent*m[1]+sal*m[2])/1e6),mx=Math.max(...c);
   $('precios').innerHTML=MODELOS.map((m,i)=>`<div class="precio"><span>${m[0]}</span><div class="barra"><i style="width:${Math.max(1,c[i]/mx*100)}%"></i></div><span>${usd(c[i])}</span></div>`).join('');
 }
@@ -307,19 +378,34 @@ for(const d of document.querySelectorAll('.copia')){
 
 // Probador
 const cod=$('codigo'),aviso=t=>$('aviso').textContent=t;
-try{cod.value=localStorage.getItem('guiaburros-codigo')||''}catch{}
-cod.oninput=()=>{try{localStorage.setItem('guiaburros-codigo',cod.value)}catch{}};
+try{cod.value=localStorage.getItem('iaessentials-codigo')||''}catch{}
+cod.oninput=()=>{try{localStorage.setItem('iaessentials-codigo',cod.value)}catch{}};
 // Quita las comillas ``` y el texto de alrededor si se copió el mensaje entero
 function limpio(){const t=cod.value,m=t.match(/<!doctype html[\s\S]*<\/html>/i)||t.match(/<html[\s\S]*<\/html>/i);return m?m[0]:t.trim()}
 function probar(){const t=limpio();if(!t)return aviso('Primero pega tu código.');
   $('visor').srcdoc=t;aviso(/<\/html>/i.test(t)?'Listo. Haz clic en el resultado para jugar.':'Falta el final del código (</html>). Vuelve a copiarlo entero o pide a ChatGPT el archivo completo.')}
 $('probar').onclick=probar;
 for(const b of document.querySelectorAll('[data-baja]'))b.onclick=()=>{const t=limpio();if(!t)return aviso('Primero pega tu código.');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/html;charset=utf-8'}));a.download=b.dataset.baja;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);aviso('Descargado como '+b.dataset.baja+'.')};
+  bajar(t,b.dataset.baja,'text/html');aviso('Descargado como '+b.dataset.baja+'.')};
+function bajar(t,n,tipo){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:tipo+';charset=utf-8'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 const carga=f=>async e=>{e.preventDefault();if(cod.value.trim()&&!confirm('Esto sustituye el código que tienes pegado. ¿Seguir?'))return;
   try{const r=await fetch(f);if(!r.ok)throw 0;cod.value=await r.text();cod.oninput();probar()}
   catch{aviso('Los ejemplos se cargan solo en la web publicada. Aquí puedes abrirlos desde la carpeta ejemplos.')}};
 $('cargaj').onclick=carga('ejemplos/juego.html');$('cargaw').onclick=carga('ejemplos/web.html');
+// Relevo
+const nota=$('nota'),avisa=t=>$('avisonota').textContent=t;
+try{nota.value=localStorage.getItem('iaessentials-relevo')||''}catch{}
+nota.oninput=()=>{try{localStorage.setItem('iaessentials-relevo',nota.value)}catch{}};
+$('bajanota').onclick=()=>{if(!nota.value.trim())return avisa('Primero pega tu relevo.');bajar(nota.value,'relevo.md','text/markdown');avisa('Descargado como relevo.md.')};
+$('verej').onclick=async()=>{if(nota.value.trim()&&!confirm('Esto sustituye el relevo que tienes pegado. ¿Seguir?'))return;
+  try{const r=await fetch('ejemplos/relevo.md');if(!r.ok)throw 0;nota.value=await r.text();nota.oninput();avisa('Ejemplo cargado.')}
+  catch{avisa('El ejemplo se carga solo en la web publicada. Aquí puedes abrirlo desde la carpeta ejemplos.')}};
+for(const b of document.querySelectorAll('[data-lleva]')){const antes=b.textContent;b.onclick=async()=>{
+  const n=nota.value.trim(),k=limpio(),di=t=>{b.textContent=t;setTimeout(()=>b.textContent=antes,3500)};
+  if(!n)return di('Primero pega tu relevo en el paso 2');
+  if(!k)return di('Falta el código en el probador');
+  try{await navigator.clipboard.writeText($(b.dataset.lleva).textContent+'\n\n--- RELEVO ---\n'+n+'\n\n--- CÓDIGO ---\n'+k);di('Copiado: relevo y código')}
+  catch{di('No se pudo copiar. Hazlo a mano')}}}
 }
 </script>
 </body>
