@@ -26,15 +26,16 @@ Son dos sesiones: la primera de 1 hora y la segunda de 45 minutos.
 
 ## Sesión 2: tu equipo de IAs (45 minutos)
 
-Se da con [equipo.html](equipo.html) y las diapositivas 15 a 20.
+Se da con [equipo.html](equipo.html) y las diapositivas 15 a 22.
 
 | Minuto | Qué se hace | Diapositivas | Si vas tarde |
 | --- | --- | --- | --- |
-| 0 a 5 | Por qué repartir el trabajo entre subagentes | 15 y 16 | Un minuto |
-| 5 a 10 | Qué modelo conviene a cada papel | 17 | No lo quites |
-| 10 a 35 | Práctica: planner, planner_critic, programmer y tester | 18 | Quita la vuelta de arreglos |
-| 35 a 42 | Subagentes de verdad en Codex, en el proyector | 19 | Enseña solo un archivo de papel |
-| 42 a 45 | ¿Ha merecido la pena? | 20 | Una pregunta por grupo |
+| 0 a 4 | Por qué repartir el trabajo entre subagentes | 15 y 16 | Un minuto |
+| 4 a 10 | Varias IAs en el mismo proyecto: la memoria compartida, proyecto.md | 17 y 18 | Enseña el ejemplo y salta el caso de dos IAs a la vez |
+| 10 a 14 | Qué modelo conviene a cada papel | 19 | No lo quites |
+| 14 a 36 | Práctica: planner, planner_critic, programmer, tester y actualizar la memoria | 20 | Quita la vuelta de arreglos |
+| 36 a 42 | Subagentes de verdad en Codex, en el proyector | 21 | Enseña solo un archivo de papel |
+| 42 a 45 | ¿Ha merecido la pena? | 22 | Una pregunta por grupo |
 
 **Qué es real y qué es simulado**
 
@@ -44,7 +45,7 @@ Se da con [equipo.html](equipo.html) y las diapositivas 15 a 20.
 **Antes de la segunda sesión**
 
 - [ ] Descarga [equipo-codex.zip](material/equipo-codex.zip) y prueba la carpeta que corresponda a tu cuenta. No está probado en Codex: comprueba que lanza los cuatro subagentes.
-- [ ] Ten a mano una grabación o capturas por si Codex tarda más de 7 minutos.
+- [ ] Ten a mano una grabación o capturas por si Codex tarda más de 6 minutos.
 - [ ] Haz grupos de cuatro, o de dos con dos papeles cada uno.
 
 ## Problemas habituales
@@ -54,6 +55,7 @@ Se da con [equipo.html](equipo.html) y las diapositivas 15 a 20.
 - **El juego sale en blanco:** suele faltar parte del código. Que pidan otra vez el archivo completo.
 - **El chat nuevo no entiende el proyecto:** suele faltar el código. El botón «Copiar todo para el chat nuevo» junta el relevo y lo que haya en el Probador.
 - **El relevo dice cosas que no son:** es normal en un chat ya liado. Que lo corrijan a mano antes de pasarlo.
+- **Dos IAs dan versiones distintas de proyecto.md:** ninguna de las dos manda. Que junten los cambios con el botón de la web, decidan las contradicciones y suban el número de versión.
 - **El botón «Jugar» no abre nada:** `index.html` y `juego.html` tienen que estar en la misma carpeta y llamarse exactamente así.
 
 ## Comprobado el 27 de diciembre de 2026

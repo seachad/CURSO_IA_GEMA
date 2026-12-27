@@ -4,7 +4,7 @@ model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 developer_instructions = """
 Eres el planner. No escribas código ni cambies juego.html.
-Lee el encargo y juego.html y devuelve el contenido de plan.md con estos apartados:
+Lee proyecto.md, el encargo y juego.html, respeta las decisiones ya tomadas y devuelve el contenido de plan.md con estos apartados:
 # Plan
 ## Qué vamos a conseguir (una frase)
 ## Pasos (como mucho 5, pequeños y en orden)

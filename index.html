@@ -39,7 +39,7 @@
     <div><dt>Modelo</dt><dd>El cerebro. Ha aprendido de muchísimos textos y escribe la respuesta prediciendo, trocito a trocito, qué viene después. <b>ChatGPT es la aplicación; dentro usa modelos</b>, unos más rápidos y baratos y otros más potentes y caros.</dd></div>
     <div><dt>Prompt</dt><dd>Lo que le pides. Uno bueno dice qué quieres, con qué reglas y cómo debe darte el resultado.</dd></div>
     <div><dt>Token</dt><dd>El trocito de texto con el que trabaja el modelo: una palabra corta o parte de una larga. Para hacerte una idea, <b>1 token son unas 4 letras</b>. Se cuentan los que envías y los que te responde.</dd></div>
-    <div><dt>Contexto</dt><dd>Su mesa de trabajo. Ahí tiene que caber todo lo que usa para responderte: tus mensajes, sus respuestas y los archivos. Cuando la mesa se llena, algo se queda fuera y parece que se olvida de cosas. Lo arreglarás con un <a href="#relevo">relevo</a>.</dd></div>
+    <div><dt>Contexto</dt><dd>Todo lo que la IA tiene delante para responderte: tus mensajes, sus respuestas y los archivos. Tiene un límite de tokens. Cuando el contexto se llena, algo se queda fuera y parece que se olvida de cosas. Lo arreglarás con un <a href="#relevo">relevo</a>.</dd></div>
     <div><dt>API</dt><dd>La ventanilla para programas. Tú hablas con la IA escribiendo en un chat; una aplicación habla con ella por la API. Así se mete IA dentro de un juego o una web.</dd></div>
     <div><dt>Coste</dt><dd>El chat gratuito no te cobra, pero tiene límites. La API funciona como un taxímetro: se paga por tokens. <b>Hoy no usamos la API ni gastamos nada.</b></dd></div>
     <div><dt>Instrucciones</dt><dd>Tus normas fijas. Las escribes una vez y ChatGPT las tiene en cuenta en todas tus conversaciones.</dd></div>
@@ -48,7 +48,7 @@
 </section>
 
 <section class="b azul" id="taximetro">
-  <h2>Mueve la barra y mira cómo se llena la mesa</h2>
+  <h2>Mueve la barra y mira cómo se llena el contexto</h2>
   <p>En cada mensaje se vuelve a enviar la conversación anterior. Por eso un chat largo ocupa más contexto y, si usas la API, cuesta más.</p>
   <div class="dos alto">
     <div>
@@ -65,7 +65,7 @@
       <div id="precios"></div>
     </div>
   </div>
-  <p class="nota">Es un cálculo aproximado: 4 letras por token y respuestas de 4.000 tokens, sin descuentos por texto repetido. Precios de OpenAI <a href="https://developers.openai.com/api/docs/pricing">consultados el 27 de diciembre de 2026</a>, en dólares. La mesa de 27.000 tokens es la del modo Instant de <a href="https://chatgpt.com/pricing/">ChatGPT gratuito</a>. Todo esto cambia a menudo.</p>
+  <p class="nota">Es un cálculo aproximado: 4 letras por token y respuestas de 4.000 tokens, sin descuentos por texto repetido. Precios de OpenAI <a href="https://developers.openai.com/api/docs/pricing">consultados el 27 de diciembre de 2026</a>, en dólares. El límite de 27.000 tokens de contexto es el del modo Instant de <a href="https://chatgpt.com/pricing/">ChatGPT gratuito</a>. Todo esto cambia a menudo.</p>
 </section>
 
 <section class="b" id="instrucciones">
@@ -117,7 +117,7 @@ Si no estás seguro de algo, dilo.</pre></div>
     <div class="copia"><pre>No funciona. Yo esperaba: [qué debería pasar].
 Lo que pasa es: [qué ves en la pantalla].
 Busca la causa, explícamela en una frase y dame el archivo completo corregido.</pre></div></details>
-  <details><summary>Se ha liado y cada vez va peor</summary><p>Probablemente la mesa está llena. Haz un <a href="#relevo">relevo</a> y sigue en un chat nuevo con la última versión que funcionaba.</p></details>
+  <details><summary>Se ha liado y cada vez va peor</summary><p>Probablemente el contexto está lleno. Haz un <a href="#relevo">relevo</a> y sigue en un chat nuevo con la última versión que funcionaba.</p></details>
   <details><summary>El 3D no le sale</summary><p>Pide la versión plana y sigue adelante: «Hazlo visto desde arriba, en 2D, con líneas de colores sobre fondo negro. Mantén las mismas reglas». El resto de la clase funciona igual.</p></details>
   <details><summary>Me da pistas en vez del código</summary><p>En cuentas de menores, ChatGPT puede tratarlo como deberes. Dile que es un proyecto personal y que quieres el archivo completo.</p></details>
   <details><summary>Me he quedado sin mensajes</summary><p>Trabaja con un compañero o usa el juego de ejemplo: cárgalo en el probador y cambia los números del principio.</p></details>
@@ -141,11 +141,11 @@ Busca la causa, explícamela en una frase y dame el archivo completo corregido.<
 <section class="b" id="relevo">
   <p class="min">Minutos 37 a 45</p>
   <h2>Pasa el relevo a otro chat</h2>
-  <p>Un chat muy largo se estropea: la mesa se llena y la IA empieza a perder cosas. No sigas insistiendo. Pídele un resumen en un archivo y continúa en un chat limpio.</p>
+  <p>Un chat muy largo se estropea: el contexto se llena y la IA empieza a perder cosas. No sigas insistiendo. Pídele un resumen en un archivo y continúa en un chat limpio.</p>
   <div class="ida" role="img" aria-label="El chat 1 escribe relevo.md, tú lo compruebas y se lo pasas al chat 2">
     <div><h3>Chat 1</h3><p>Lleva mucho rato y ya se lía. Escribe el resumen.</p></div><span aria-hidden="true">→</span>
     <div class="papel"><h3>relevo.md</h3><p>Objetivo, estado, decisiones y siguiente paso. Tú lo lees y lo corriges.</p></div><span aria-hidden="true">→</span>
-    <div><h3>Chat 2</h3><p>Empieza con la mesa limpia y sabe por dónde vas.</p></div>
+    <div><h3>Chat 2</h3><p>Empieza con el contexto casi vacío y sabe por dónde vas.</p></div>
   </div>
   <div class="dos alto">
     <div><h3>Señales de que toca cambiar</h3><ul><li>Olvida algo que ya habíais decidido.</li><li>Repite un error que ya estaba arreglado.</li><li>Cambia cosas que no le has pedido.</li><li>Vas a empezar una tarea distinta.</li></ul></div>
@@ -186,6 +186,7 @@ Antes de cambiar nada:
 <section class="b panel" id="dosias">
   <h2>Pon a dos IAs a trabajar juntas</h2>
   <p>Dos chats no se ven entre ellos. Se comunican como dos personas que se dejan una nota: una escribe un archivo y la otra lo lee. <b>Tú eres quien lleva la nota y quien decide.</b></p>
+  <p>El relevo sirve para pasar el trabajo una vez. Si varias IAs van a seguir en el mismo proyecto durante días, necesitáis una <a href="equipo.html#memoria">memoria compartida</a>: lo verás en la sesión 2.</p>
   <p>La segunda IA puede ser otro chat de tu ChatGPT o el de un compañero. Dale a cada una un papel distinto: una construye y la otra revisa.</p>
   <ol class="pasos">
     <li><h3>La IA que revisa busca fallos</h3><p>Abre otro chat, o mándale el mensaje a un compañero para que lo pegue en el suyo.</p>
@@ -289,14 +290,14 @@ $('tiempos').innerHTML=[[4,'Arranque','plan'],[11,'Conceptos','conceptos'],[4,'N
   .map(([m,t,h])=>`<li style="--m:${m+6}"><a href="#${h}"><b>${m} min</b>${t}</a></li>`).join('');
 
 // Taxímetro
-const RESP=4000,MESA=27000,MODELOS=[['GPT-6 Luna',.1,.5],['GPT-6.1 Terra',1,5],['GPT-6.2 Sol',2,10],['GPT-6.3 Astra',8,40]];
+const RESP=4000,LIMITE=27000,MODELOS=[['GPT-6 Luna',.1,.5],['GPT-6.1 Terra',1,5],['GPT-6.2 Sol',2,10],['GPT-6.3 Astra',8,40]];
 const num=x=>Math.round(x).toLocaleString('es-ES',{useGrouping:'always'}),usd=x=>x<.01?'< 0,01 $':x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' $';
 function taxi(){
   const n=+$('cambios').value,p=Math.ceil($('texto').value.length/4),usado=n*(p+RESP),ent=p*n*(n+1)/2+RESP*n*(n-1)/2,sal=RESP*n;
   $('n').textContent=n;$('tk').textContent='unos '+num(p)+' tokens';
-  $('ctx').textContent=`Mesa: ${num(usado)} de ${num(MESA)} tokens`;
-  $('cbar').style.width=Math.min(100,usado/MESA*100)+'%';$('cbar').className=usado>MESA?'lleno':'';
-  $('ctxt').textContent=usado>MESA?'Ya no cabe todo. Toca hacer un relevo y seguir en un chat nuevo.':'Todavía cabe toda la conversación.';
+  $('ctx').textContent=`Contexto: ${num(usado)} de ${num(LIMITE)} tokens`;
+  $('cbar').style.width=Math.min(100,usado/LIMITE*100)+'%';$('cbar').className=usado>LIMITE?'lleno':'';
+  $('ctxt').textContent=usado>LIMITE?'Ya no cabe todo. Toca hacer un relevo y seguir en un chat nuevo.':'Todavía cabe toda la conversación.';
   const c=MODELOS.map(m=>(ent*m[1]+sal*m[2])/1e6),mx=Math.max(...c);
   $('precios').innerHTML=MODELOS.map((m,i)=>`<div class="precio"><span>${m[0]}</span><div class="barra"><i style="width:${Math.max(1,c[i]/mx*100)}%"></i></div><span>${usd(c[i])}</span></div>`).join('');
 }

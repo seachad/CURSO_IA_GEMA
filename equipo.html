@@ -22,7 +22,7 @@
 <header class="b azul">
   <p class="min">Sesión 2, 45 minutos</p>
   <h1>Monta tu equipo de IAs</h1>
-  <p>En los proyectos grandes no lo hace todo una sola IA. Se reparte el trabajo entre <b>subagentes</b>: cada uno tiene un papel, sus propias normas, su mesa limpia y el modelo que mejor le va.</p>
+  <p>En los proyectos grandes no lo hace todo una sola IA. Se reparte el trabajo entre <b>subagentes</b>: cada uno tiene un papel, sus propias normas, su propio contexto y el modelo que mejor le va.</p>
   <ol class="equipo">
     <li><h3>planner</h3><p>Piensa los pasos. No programa.</p><b>plan.md</b></li>
     <li><h3>planner_critic</h3><p>Busca fallos en el plan antes de gastar tiempo.</p><b>critica.md</b></li>
@@ -31,7 +31,7 @@
   </ol>
   <p>Si el tester encuentra un fallo, vuelve al programmer. Como mucho dos vueltas: después decides tú.</p>
 </header>
-<nav aria-label="Secciones"><a href="index.html">Sesión 1</a><a href="#plan">Plan</a><a href="#modelos">Modelos</a><a href="#practica">Práctica</a><a href="#codex">Subagentes de verdad</a><a href="#cierre">Cierre</a></nav>
+<nav aria-label="Secciones"><a href="index.html">Sesión 1</a><a href="#plan">Plan</a><a href="#memoria">Memoria</a><a href="#modelos">Modelos</a><a href="#practica">Práctica</a><a href="#codex">Subagentes de verdad</a><a href="#cierre">Cierre</a></nav>
 <main>
 <section class="b" id="plan">
   <h2>Los 45 minutos, de un vistazo</h2>
@@ -40,16 +40,56 @@
 </section>
 
 <section class="b panel" id="porque">
-  <p class="min">Minutos 0 a 5</p>
+  <p class="min">Minutos 0 a 4</p>
   <h2>Por qué repartir el trabajo</h2>
   <div class="dos alto">
-    <ul><li><b>Mesa limpia.</b> Cada IA recibe solo lo que necesita y se lía menos.</li><li><b>Otros ojos.</b> Quien ha hecho algo no suele ver sus propios fallos. A la IA le pasa lo mismo.</li><li><b>El modelo justo.</b> Pensar un plan pide un modelo potente. Repasar una lista, no.</li></ul>
+    <ul><li><b>Contexto limpio.</b> Cada IA recibe solo lo que necesita y se lía menos.</li><li><b>Otros ojos.</b> Quien ha hecho algo no suele ver sus propios fallos. A la IA le pasa lo mismo.</li><li><b>El modelo justo.</b> Pensar un plan pide un modelo potente. Repasar una lista, no.</li></ul>
     <ul><li><b>Cuesta más.</b> Cuatro IAs gastan más tokens que una.</li><li><b>Para algo pequeño, no compensa.</b> Cambiar un color se le pide a una sola IA.</li><li><b>Un equipo también falla.</b> Tú apruebas el plan y pruebas el juego.</li></ul>
   </div>
 </section>
 
+<section class="b azul" id="memoria">
+  <p class="min">Minutos 4 a 10</p>
+  <h2>Varias IAs, una sola memoria: proyecto.md</h2>
+  <p>Cada chat tiene su propio contexto y no sabe lo que se ha decidido en los demás. La solución es un archivo que guarda lo importante. <b>Todas las IAs lo leen al empezar y proponen cambios al terminar.</b></p>
+  <div class="ida" role="img" aria-label="Cada IA lee proyecto.md, trabaja y propone cambios; tú actualizas el archivo">
+    <div><h3>1. Leer</h3><p>Cada IA empieza con la última versión de proyecto.md.</p></div><span aria-hidden="true">→</span>
+    <div><h3>2. Trabajar</h3><p>Cada una hace su tarea, distinta de las demás.</p></div><span aria-hidden="true">→</span>
+    <div class="papel"><h3>3. Actualizar</h3><p>Proponen cambios. Tú los apruebas y subes el número de versión.</p></div>
+  </div>
+  <div class="dos alto">
+    <div><h3>¿No es lo mismo que relevo.md?</h3><p><b>relevo.md</b> es una nota de despedida: se escribe una vez para pasar de un chat a otro. <b>proyecto.md</b> está vivo: dura todo el proyecto y siempre hay una sola versión buena.</p></div>
+    <div><h3>Qué se apunta</h3><p>Objetivo, estado, decisiones con su porqué, lo que ya falló, quién hace cada tarea y dónde está la última versión del código. Nada de contraseñas ni datos personales. Si pasa de una página, resúmelo: también ocupa contexto.</p></div>
+  </div>
+  <h3>Tu proyecto.md</h3>
+  <label for="proyecto-md">La única versión buena</label>
+  <textarea id="proyecto-md" spellcheck="false" style="min-height:260px" placeholder="Pega aquí tu proyecto.md o empieza con el ejemplo"></textarea>
+  <div class="fila" style="margin-top:12px"><button class="btn" id="ejproyecto">Empezar con el ejemplo</button><button class="btn claro" id="bajaproyecto">Descargar proyecto.md</button></div>
+  <ol class="pasos" style="margin-top:28px">
+    <li><h3>Al empezar: dale la memoria</h3><p>Pega esto en cada chat nuevo y di qué tarea le toca.</p>
+      <div class="fila"><button class="btn" data-papel="empieza">Copiar mensaje y proyecto.md</button></div></li>
+    <li><h3>Al terminar: pide los cambios</h3><p>La IA no reescribe el archivo entero, porque podría borrar algo de las demás. Solo dice qué añadiría.</p>
+      <div class="copia"><pre>Hemos terminado esta tarea. Dime qué hay que cambiar en proyecto.md.
+Escribe solo los cambios, no el archivo entero:
+- Versión de proyecto.md que has leído: [número]
+- Estado: qué funciona ahora
+- Decisiones nuevas, con su porqué
+- Lo que no funcionó
+- Tareas: cuál se cierra y cuáles aparecen
+No inventes. Si no hay nada nuevo en un apartado, no lo pongas.
+Dámelo en un único bloque de código.</pre></div></li>
+    <li><h3>Actualiza el archivo tú</h3><p>Pega aquí los cambios de una o de varias IAs. Una de ellas los junta y te avisa si se contradicen. Lee el resultado y ponlo arriba.</p>
+      <label for="cambios-md">Cambios propuestos</label>
+      <textarea id="cambios-md" spellcheck="false" placeholder="Pega aquí los cambios. Si vienen de dos IAs, pega unos debajo de otros"></textarea>
+      <div class="fila" style="margin-top:12px"><button class="btn" data-papel="une">Copiar para juntar los cambios</button></div></li>
+  </ol>
+  <details open><summary>¿Y si dos IAs trabajan a la vez?</summary>
+    <ul><li><b>Una tarea para cada una.</b> Apunta en proyecto.md quién hace qué antes de empezar.</li><li><b>Una sola toca el código.</b> Si dos cambian juego.html a la vez, tendrás dos versiones distintas. Mientras una programa, otra puede escribir la página web o buscar fallos.</li><li><b>Mira el número de versión.</b> Si una IA leyó la versión 3 y el archivo ya va por la 4, dale la 4 y pídele que revise sus cambios.</li><li><b>Si se contradicen, decides tú.</b> Apunta la decisión y el porqué, para que no vuelva a salir.</li></ul></details>
+  <details><summary>¿Dónde guardo el archivo?</summary><p>En la carpeta de tu juego. Si usas <b>Proyectos</b> de ChatGPT, puedes subirlo allí para que lo vean todos los chats del proyecto. Cuando lo cambies, borra el antiguo y sube el nuevo. En herramientas como Codex, el archivo está en la carpeta y las IAs lo leen y lo actualizan solas.</p></details>
+</section>
+
 <section class="b" id="modelos">
-  <p class="min">Minutos 5 a 10</p>
+  <p class="min">Minutos 10 a 14</p>
   <h2>A cada papel, su modelo</h2>
   <div class="tabla"><table class="stack">
     <thead><tr><th>Papel</th><th>Qué necesita</th><th>En tu ChatGPT gratuito</th><th>En Codex, con plan de pago</th></tr></thead>
@@ -64,42 +104,44 @@
 </section>
 
 <section class="b panel" id="practica">
-  <p class="min">Minutos 10 a 35</p>
+  <p class="min">Minutos 14 a 36</p>
   <h2>Práctica: tú diriges el equipo</h2>
   <p>Abre <b>cuatro chats nuevos</b>, uno por papel. También podéis ser cuatro personas, cada una con un papel. Esto es una simulación a mano: haces de mensajero entre las IAs, que es justo lo que una herramienta de agentes hace sola.</p>
   <ol class="pasos">
-    <li><h3>Prepara el encargo y el código</h3>
+    <li><h3>Prepara el encargo y el código</h3><p>Si has rellenado proyecto.md, los botones se lo dan también a cada papel.</p>
       <label for="encargo">Qué quieres añadir a tu juego</label>
       <textarea id="encargo" style="min-height:90px">Un jefe final: una nave grande hecha con líneas que aparece a los 100 puntos y aguanta 5 disparos. Al destruirla sumo 50 puntos y el juego sigue.</textarea>
       <label for="codigo" style="margin-top:14px">El código de tu juego</label>
       <textarea id="codigo" spellcheck="false" placeholder="Pega aquí el código completo"></textarea>
       <div class="fila" style="margin-top:12px"><button class="btn claro" id="ejemplo">Usar el juego de ejemplo</button></div></li>
-    <li><h3>planner: pide el plan (5 minutos)</h3><p>Primer chat, con Think activado.</p>
+    <li><h3>planner: pide el plan (4 minutos)</h3><p>Primer chat, con Think activado.</p>
       <div class="fila"><button class="btn" data-papel="planner">Copiar para el planner</button></div>
       <label for="plan-md">plan.md</label><textarea id="plan-md" spellcheck="false" placeholder="Pega aquí el plan"></textarea></li>
-    <li><h3>planner_critic: busca los fallos del plan (5 minutos)</h3><p>Segundo chat, también con Think.</p>
+    <li><h3>planner_critic: busca los fallos del plan (4 minutos)</h3><p>Segundo chat, también con Think.</p>
       <div class="fila"><button class="btn" data-papel="planner_critic">Copiar para el planner_critic</button></div>
       <label for="critica-md">critica.md</label><textarea id="critica-md" spellcheck="false" placeholder="Pega aquí la crítica"></textarea>
       <p style="margin-top:12px"><b>¿Dice CORREGIR?</b> Lleva la crítica al chat del planner y cambia arriba el plan por el nuevo. Solo una vez.</p>
       <div class="fila"><button class="btn claro" data-papel="replan">Copiar la crítica para el planner</button></div></li>
     <li><h3>Tú: aprueba el plan</h3><p>Léelo. ¿Es lo que querías? ¿Sobra algo? Cámbialo a mano si hace falta. Desde aquí, el programmer hará lo que ponga.</p></li>
-    <li><h3>programmer: escribe el código (7 minutos)</h3><p>Tercer chat. Recibe el plan aprobado, pero no la discusión.</p>
+    <li><h3>programmer: escribe el código (6 minutos)</h3><p>Tercer chat. Recibe el plan aprobado, pero no la discusión.</p>
       <div class="fila"><button class="btn" data-papel="programmer">Copiar para el programmer</button></div>
       <p>Cuando te responda, <b>guarda una copia del código anterior</b> y pega el nuevo en el cuadro del paso 1. Pruébalo aquí mismo:</p>
       <div class="fila"><button class="btn claro" id="copiaant">Descargar la versión anterior</button><button class="btn" id="probar">Probar el código del paso 1</button></div>
       <iframe id="visor" title="Resultado de tu código" sandbox="allow-scripts allow-modals allow-pointer-lock" hidden></iframe></li>
-    <li><h3>tester: comprueba (8 minutos)</h3><p>Cuarto chat. El tester lee el código, pero en un chat no puede jugar: donde ponga HAY QUE JUGARLO, juega tú y apunta PASA o FALLA.</p>
+    <li><h3>tester: comprueba (5 minutos)</h3><p>Cuarto chat. El tester lee el código, pero en un chat no puede jugar: donde ponga HAY QUE JUGARLO, juega tú y apunta PASA o FALLA.</p>
       <div class="fila"><button class="btn" data-papel="tester">Copiar para el tester</button></div>
       <label for="pruebas-md">pruebas.md</label><textarea id="pruebas-md" spellcheck="false" placeholder="Pega aquí las pruebas y completa las que has hecho jugando"></textarea>
       <p style="margin-top:12px"><b>¿Dice ARREGLAR?</b> Lleva las pruebas al chat del programmer.</p>
       <div class="fila"><button class="btn claro" data-papel="arregla">Copiar los fallos para el programmer</button></div></li>
+    <li><h3>Tú: actualiza la memoria (3 minutos)</h3><p>Apunta en <a href="#memoria">proyecto.md</a> qué se ha hecho, qué se ha decidido y qué falta. Este botón prepara el mensaje con el plan y las pruebas. Pega la respuesta en «Cambios propuestos».</p>
+      <div class="fila"><button class="btn" data-papel="cierra">Copiar para actualizar proyecto.md</button></div></li>
   </ol>
   <details><summary>Ver las instrucciones de cada papel</summary>
     <div id="papeles"></div></details>
 </section>
 
 <section class="b" id="codex">
-  <p class="min">Minutos 35 a 42</p>
+  <p class="min">Minutos 36 a 42</p>
   <h2>Subagentes de verdad, con Codex</h2>
   <p>Codex es la herramienta de OpenAI para programar. Ahí una IA principal reparte el trabajo y pasa las notas sola. Cada papel es un archivo pequeño donde eliges su modelo:</p>
   <div class="dos alto">
@@ -120,14 +162,14 @@
   <p class="min">Minutos 42 a 45</p>
   <h2>¿Ha merecido la pena?</h2>
   <ul><li>¿Qué fallo encontró el planner_critic que tú no habías visto?</li><li>¿Se equivocó algún papel? ¿Cómo lo descubriste?</li><li>¿Lo habría hecho igual de bien una sola IA?</li></ul>
-  <p><b>Quédate con esto:</b> un papel claro para cada IA, un archivo para pasarse el trabajo y una persona que decide.</p>
+  <p><b>Quédate con esto:</b> un papel claro para cada IA, una memoria compartida y una persona que decide.</p>
 </section>
 </main>
 <footer class="b"><p>IA Essentials, sesión 2. Los modelos y los planes cambian a menudo; esta guía se revisó el 27 de diciembre de 2026.</p></footer>
 <script src="comun.js"></script>
 <script>
 {
-$('tiempos').innerHTML=[[5,'Por qué','porque'],[5,'Modelos','modelos'],[25,'Práctica','practica'],[7,'Codex','codex'],[3,'Cierre','cierre']]
+$('tiempos').innerHTML=[[4,'Por qué','porque'],[6,'Memoria','memoria'],[4,'Modelos','modelos'],[22,'Práctica','practica'],[6,'Codex','codex'],[3,'Cierre','cierre']]
   .map(([m,t,h])=>`<li style="--m:${m+5}"><a href="#${h}"><b>${m} min</b>${t}</a></li>`).join('');
 
 const cab=[...document.querySelectorAll('.stack th')].map(t=>t.textContent);
@@ -145,14 +187,31 @@ for(const p of ['planner','planner_critic','tester'])CHAT[p]+='\nEscríbelo en M
 CHAT.programmer=CHAT.programmer.replace('cambia solo juego.html','cambia solo el código que te paso')+'\nDame el archivo completo en un único bloque de código. Es un proyecto personal, no son deberes.';
 CHAT.replan='Otra IA ha criticado tu plan. Corrige lo que tenga razón, di en una línea lo que no aceptas y dame plan.md completo en un único bloque de código.';
 CHAT.arregla='El tester ha encontrado estos fallos. Arregla solo los que dicen FALLA, sin tocar nada más. Dame el archivo completo en un único bloque de código.';
-const LLEVA={planner:['encargo','codigo'],planner_critic:['encargo','plan-md','codigo'],replan:['critica-md'],programmer:['plan-md','codigo'],tester:['plan-md','codigo'],arregla:['pruebas-md','codigo']};
-const NOMBRE={encargo:'el encargo',codigo:'el código (paso 1)','plan-md':'plan.md','critica-md':'critica.md','pruebas-md':'pruebas.md'};
+CHAT.empieza=`Vas a trabajar en un proyecto con otras IAs que no ves. Abajo tienes proyecto.md, la memoria que compartimos.
+1. Di qué versión has leído y resume el proyecto en 2 frases.
+2. Respeta las decisiones. Si una te parece mala, dilo, pero no la cambies por tu cuenta.
+3. Haz solo tu tarea y no toques las de las demás.
+Tu tarea es: [escribe aquí la tarea]`;
+CHAT.une=`Eres quien cuida la memoria del proyecto. Junta estos cambios con proyecto.md.
+- No borres nada que los cambios no mencionen.
+- Si dos cambios se contradicen, o uno contradice una decisión anterior, no elijas: ponlo en una lista titulada "Tienes que decidir", antes del archivo.
+- Si unos cambios se hicieron con una versión antigua, avísame.
+- Sube en uno el número de versión.
+Dame proyecto.md completo en un único bloque de código.`;
+CHAT.cierra=`Hemos terminado una tarea. Con el plan y las pruebas, dime qué hay que cambiar en proyecto.md.
+Escribe solo los cambios, no el archivo entero: estado, decisiones nuevas con su porqué, lo que no funcionó y tareas que se cierran o aparecen.
+Indica qué versión de proyecto.md has leído. No inventes. Dámelo en un único bloque de código.`;
+const LLEVA={empieza:['proyecto-md'],une:['proyecto-md','cambios-md'],cierra:['proyecto-md','plan-md','pruebas-md'],planner:['encargo','codigo'],planner_critic:['encargo','plan-md','codigo'],replan:['critica-md'],programmer:['plan-md','codigo'],tester:['plan-md','codigo'],arregla:['pruebas-md','codigo']};
+const NOMBRE={encargo:'el encargo',codigo:'el código (paso 1)','plan-md':'plan.md','critica-md':'critica.md','pruebas-md':'pruebas.md','proyecto-md':'proyecto.md','cambios-md':'los cambios propuestos'};
+// Estos papeles reciben también la memoria, si está rellena
+const CON_MEMORIA=['planner','planner_critic','programmer','tester'];
 for(const id in NOMBRE)recordar($(id),id==='codigo'?'iaessentials-codigo':'iaessentials-'+id);
 
 for(const b of document.querySelectorAll('[data-papel]'))b.onclick=async()=>{
-  const p=b.dataset.papel,valor=id=>id==='codigo'?soloHtml($(id).value):$(id).value.trim(),falta=LLEVA[p].find(id=>!valor(id));
+  const p=b.dataset.papel,lleva=[...LLEVA[p]],valor=id=>id==='codigo'?soloHtml($(id).value):$(id).value.trim(),falta=lleva.find(id=>!valor(id));
+  if(CON_MEMORIA.includes(p)&&valor('proyecto-md'))lleva.unshift('proyecto-md');
   if(falta)return avisarEn(b,'Falta '+NOMBRE[falta]);
-  const t=CHAT[p]+LLEVA[p].map(id=>`\n\n--- ${(id==='codigo'?'juego.html':id==='encargo'?'ENCARGO':NOMBRE[id])} ---\n${valor(id)}`).join('');
+  const t=CHAT[p]+lleva.map(id=>`\n\n--- ${(id==='codigo'?'juego.html':id==='encargo'?'ENCARGO':id==='cambios-md'?'CAMBIOS PROPUESTOS':NOMBRE[id])} ---\n${valor(id)}`).join('');
   try{await navigator.clipboard.writeText(t);avisarEn(b,'Copiado. Pégalo en su chat')}catch{avisarEn(b,'No se pudo copiar')}
 };
 $('papeles').innerHTML=Object.keys(PAPELES).map(p=>`<h3>${p}</h3><pre style="white-space:pre-wrap;font:15px/1.55 Consolas,Menlo,monospace">${CHAT[p]}</pre>`).join('');
@@ -168,6 +227,10 @@ Como mucho 3 problemas, del más grave al menos grave.
 $('ejemplo').onclick=async()=>{if($('codigo').value.trim()&&!confirm('Esto sustituye el código que tienes pegado. ¿Seguir?'))return;
   try{const r=await fetch('ejemplos/juego.html');if(!r.ok)throw 0;$('codigo').value=await r.text();$('codigo').oninput();avisarEn($('ejemplo'),'Cargado')}
   catch{avisarEn($('ejemplo'),'Solo funciona en la web publicada')}};
+$('ejproyecto').onclick=async()=>{const c=$('proyecto-md');if(c.value.trim()&&!confirm('Esto sustituye tu proyecto.md. ¿Seguir?'))return;
+  try{const r=await fetch('ejemplos/proyecto.md');if(!r.ok)throw 0;c.value=await r.text();c.oninput();avisarEn($('ejproyecto'),'Cargado')}
+  catch{avisarEn($('ejproyecto'),'Solo funciona en la web publicada')}};
+$('bajaproyecto').onclick=()=>{const t=$('proyecto-md').value;if(!t.trim())return avisarEn($('bajaproyecto'),'Está vacío');bajar(t,'proyecto.md','text/markdown')};
 $('copiaant').onclick=()=>{const t=soloHtml($('codigo').value);if(!t)return avisarEn($('copiaant'),'Falta el código (paso 1)');bajar(t,'juego-anterior.html','text/html')};
 $('probar').onclick=()=>{const t=soloHtml($('codigo').value);if(!t)return avisarEn($('probar'),'Falta el código (paso 1)');$('visor').hidden=false;$('visor').srcdoc=t};
 }
