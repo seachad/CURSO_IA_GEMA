@@ -26,4 +26,4 @@ Taller de 1 hora y 50 minutos por parejas, en la carpeta `mix/`.
 - **Hoja de ensayo para quien da la clase, con soluciones:** [mix/ensayo.html](mix/ensayo.html)
 - **Presentación:** [mix/ia-mix.pptx](mix/ia-mix.pptx)
 - **Datos inventados:** `mix/datos/`
-- **Para cambiar algo:** edita `mix/fuente/textos.py` o `ensayo.py` y ejecuta `python3 build.py` y `python3 ppt.py` en `mix/fuente/`. La PPT necesita `python-pptx` y `qrcode`; la carpeta de prueba, `python-docx`, `reportlab` y `Pillow`.
+- **Para cambiar algo:** edita `mix/fuente/textos.py` o `ensayo.py` y ejecuta `python3 build.py`, `python3 ppt.py` y `python3 dia2.py` (segundas sesiones de `dia-a-dia/`) en `mix/fuente/`. La PPT necesita `python-pptx` y `qrcode`; la carpeta de prueba, `python-docx`, `reportlab` y `Pillow`.

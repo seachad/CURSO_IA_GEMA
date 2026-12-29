@@ -94,6 +94,7 @@ sec('x2', 'Extra: el que sabe corrige a la IA', papeles('ad') + '<p>Elegid un te
  ('El experto da su veredicto', '<p>¿Qué ha explicado bien? ¿Qué falta o no es exacto? Si os da tiempo, cambiad los papeles con otro tema.</p>')) + lleva('sirve para estudiar un examen y para entender un papel. En lo que no dominas no verás los errores, así que compruébalo en otra fuente.')) + \
 sec('llevar', 'Textos para llevar', '<p>Guarda esta página en favoritos. Copia, rellena los huecos y listo.</p>' + ''.join(f'<h3>{t}</h3>{copia(x, "largo")}' for t, x in LLEVAR), 'suave') + \
 '</main><footer class="b nota"><p>IA mix. Los nombres de modelos, los menús y los límites cambian a menudo; esta página se revisó el 29 de diciembre de 2026. Los datos de los retos son inventados.</p></footer>'
+MIX = cuerpo
 casos = json.dumps([{k: c[k] for k in ('id', 'prepara', 'n3', 'ejemplo')} for c in CASOS], ensure_ascii=False)
 ZIP = 'data:application/zip;base64,' + base64.b64encode((RAIZ / 'datos' / 'carpeta-desordenada.zip').read_bytes()).decode()
 enlaza = lambda x: x.replace('href="datos/carpeta-desordenada.zip" download', f'href="{ZIP}" download="carpeta-desordenada.zip"')

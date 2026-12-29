@@ -52,6 +52,21 @@ filas = lambda d: [dict(n=p, k=kind.get(p, ''), a=es(d[2025][p]), b=es(d[2026][p
 tot = {y: sum(cat[y].values()) for y in cat}
 R = dict(nA=len(A), nB=len(B), prov=[x for x in filas(gasto) if x['b'] != '0,00'], cat=[x for x in filas(cat) if x['b'] != '0,00'],
          total=dict(a=es(tot[2025]), b=es(tot[2026]), dif=es(tot[2026] - tot[2025]), pct=str(round((tot[2026] / tot[2025] - 1) * 100)), ma=es(tot[2025]/3), mb=es(tot[2026]/3)))
+
+# Versión para adolescentes: una tarjeta y un monedero, tres meses
+_T, _M = [], []
+for j, m in enumerate(('09', '10', '11')):
+    _T += [(f'01/{m}/2026', 'PAGA', '60.00'), (f'04/{m}/2026', 'MUSICAZO ESTUDIANTE', '-5.99'), (f'10/{m}/2026', 'JUEGOPASS MENSUAL', '-12.99'),
+           (f'14/{m}/2026', 'BURGER PLAZA', ['-9.50', '-11.20', '-10.40'][j]), (f'15/{m}/2026', 'EDITAFOTO PRUEBA' if not j else 'EDITAFOTO PRO', '0.00' if not j else '-8.99'), (f'20/{m}/2026', 'RECARGA MONEDERO', '-15.00')]
+    _M += [(f'20/{m}/2026', 'RECARGA DESDE TARJETA', '15.00'), (f'22/{m}/2026', 'SKIN DRAGON', ['-4.99', '-9.99', '-7.99'][j])]
+_T += [('07/10/2026', 'NUBEAPUNTES PLAN ANUAL', '-19.99'), ('21/11/2026', 'CAMISETA ZETA', '-18.00'), ('27/11/2026', 'DEVOLUCION CAMISETA ZETA', '18.00')]
+_o = lambda r: (r[0][3:5], r[0][:2])
+_T.sort(key=_o); _M.sort(key=_o)
+_f = lambda L: 'Fecha;Concepto;Importe\n' + '\n'.join(f'{a};{b};{"-" if D(c) < 0 else ""}{es(D(c))}' for a, b, c in L)
+junto_joven = 'TARJETA (inventada)\n' + _f(_T) + '\n\nMONEDERO DEL JUEGO (inventado)\n' + _f(_M)
+_g = lambda *k: -sum(D(c) for _, b, c in _T + _M if any(x in b for x in k))
+JOVEN = dict(nT=len(_T), nM=len(_M), subs=es(_g('MUSICAZO', 'JUEGOPASS', 'EDITAFOTO', 'NUBEAPUNTES')), comida=es(_g('BURGER')), skins=es(_g('SKIN')), total=es(_g('MUSICAZO', 'JUEGOPASS', 'EDITAFOTO', 'NUBEAPUNTES', 'BURGER', 'SKIN', 'CAMISETA')),
+             anual=es((D('5.99') + D('12.99') + D('8.99')) * 12 + D('19.99')))
 if __name__ == '__main__':
     import json
     d = Path(__file__).parent.parent / 'datos'
