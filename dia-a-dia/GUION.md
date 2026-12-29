@@ -10,15 +10,20 @@ Dos cursos con la misma estructura. Cambian los problemas, los ejemplos y las no
 | Presentación | [Abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adultos.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adultos.pptx) | [Abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adolescentes.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adolescentes.pptx) |
 | Herramienta | ChatGPT o Claude, cuenta gratuita | ChatGPT, cuenta gratuita. Claude exige 18 años |
 
-Lo que hay que decir en cada momento está en las notas de cada diapositiva.
+**Para dar la clase, abre la hoja de ensayo.** Tiene el horario, qué proyectar, qué decir, los textos para copiar, las trampas y las soluciones de las dos sesiones:
 
-Hay dos partes opcionales:
+- [Hoja de ensayo de adultos](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ensayo-adultos.html)
+- [Hoja de ensayo de adolescentes](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ensayo-adolescentes.html)
+
+Cada práctica es para todos, sin equipos ni parejas. Tú la haces en pantalla y quien tenga ordenador la hace a la vez. Sirve en persona y por videollamada.
+
+Hay tres partes opcionales:
 
 - **Las IA de hoy (8 minutos):** al empezar, con la diapositiva 2 y el [kahoot 1](https://seachad.github.io/CURSO_IA_GEMA/kahoots.html). Con ella, la primera sesión dura 1 h 8 min.
 - **Segunda sesión:** [adultos](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/adultos-2.html), 1 hora ([abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adultos-2.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adultos-2.pptx)); [adolescentes](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/adolescentes-2.html), 45 minutos ([abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adolescentes-2.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adolescentes-2.pptx)).
 - **Repaso con Kahoot (5 minutos más):** al acabar cualquiera de las sesiones, con la diapositiva de Kahoot.
 
-En la [página de los kahoots](https://seachad.github.io/CURSO_IA_GEMA/kahoots.html) están los archivos para importar y las respuestas.
+[Tu carpeta de Kahoot](https://create.kahoot.it/my-library/folder/4f5e7cea-3a53-438d-a359-2b7821555ca2) ya tiene los tres del mix, que valen también aquí. Los que faltan se crean con los PDF de la [página de los kahoots](https://seachad.github.io/CURSO_IA_GEMA/kahoots.html).
 
 ## Antes de la clase (30 minutos)
 
@@ -28,80 +33,13 @@ En la [página de los kahoots](https://seachad.github.io/CURSO_IA_GEMA/kahoots.h
 - [ ] Avisa a todos: que lleguen con la sesión iniciada y, si quieren, con un problema suyo y los datos privados tachados.
 - [ ] Ten los ejemplos descargados por si falla la wifi.
 
-## Primera sesión (1 hora)
-
-| Minuto | Qué se hace | Diapositivas | Si vas tarde |
-| --- | --- | --- | --- |
-| 0 a 5 | Arranque: la misma pregunta con y sin contexto | 1 a 4 | Quita la ronda de preguntas |
-| 5 a 12 | Cinco ideas: contexto, proyecto, encargo, segunda IA y comprobar | 4 y 5 | Solo contexto y proyecto |
-| 12 a 16 | Cada uno elige su problema | 6 | Todos con el primer ejemplo |
-| 16 a 25 | Práctica 1: montar el proyecto | 7 | Pegar los datos en el chat en vez de subirlos |
-| 25 a 35 | Práctica 2: el encargo grande y la entrevista | 8 y 9 | No recortes esta parte |
-| 35 a 43 | Práctica 3: la segunda IA | 10 | Hazla tú en el proyector |
-| 43 a 48 | Práctica 4: comprobar lo que más duele | 11 | Solo destapa la trampa |
-| 48 a 54 | Práctica 5: guardar reglas | 12 | Que lo hagan en casa |
-| 54 a 60 | Tarea que se repite, ronda y normas. Si hay tiempo, Kahoot | 13 y 14 | Quita la tarea |
-
-## Las trampas de los ejemplos
-
-Cada ejemplo lleva un dato que no cuadra, para practicar la comprobación. No lo cuentes hasta el minuto 43.
-
-**Adultos**
-
-- Papeles: 15 días de aviso en una cláusula y 30 en otra.
-- Menú: pesto en la despensa y un niño alérgico a los frutos secos.
-- Reclamaciones: la factura dice 389 € y la petición, 398 €. La garantía legal es de [3 años](https://portal-cec.consumo.gob.es/es/comunicacion/noticias/2022/espana-amplia-la-garantia-legal-minima-de-dos-tres-anos), no de 6 meses.
-- Tarifas: la «más barata» cuesta 306 € el primer año y la otra, 300 €.
-- Viajes: una visita a las 12:00 y el vuelo de vuelta a las 11:40.
-- Agenda: el dentista cae en mitad del fútbol.
-
-**Adolescentes**
-
-- Examen: en la mitosis salen 2 células, no 4.
-- Semana: el entrenamiento y la clase de mates coinciden el jueves a las 19:00.
-- Trabajo: 1.000 palabras como máximo en el enunciado y 1.200 como mínimo en la rúbrica.
-- Planes: el total es 26,20 € y el límite, 25 €. Además, el último autobús llega a las 23:15.
-- Ahorro: los gastos suman 70 €, no 50 €.
-- Futuro: una ingeniería para alguien que no quiere matemáticas.
-
-## Segunda sesión (adultos, 1 hora; adolescentes, 45 minutos)
-
-Las soluciones de timos, banco, análisis y agente, con qué hacer si algo falla, están en la [hoja de ensayo del curso mix](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html).
-
-**Adultos**
-
-| Minuto | Qué se hace | Diapositivas | Si vas tarde |
-| --- | --- | --- | --- |
-| 0 a 11 | ¿Timo o no?, con el kahoot 2 | 1 a 3 | Votad solo los mensajes 1, 3, 5 y 6 |
-| 11 a 30 | Suscripciones y gastos de dos bancos | 4 y 5 | Haz la segunda parte tú en el proyector |
-| 30 a 45 | Entender un análisis de sangre | 6 | Hazlo tú y abrid una sola fuente |
-| 45 a 60 | Un agente ordena una carpeta. Si hay tiempo, el kahoot 3 | 7 y 8 | Quita la prueba con el chat normal |
-
-**Adolescentes**
-
-| Minuto | Qué se hace | Diapositivas | Si vas tarde |
-| --- | --- | --- | --- |
-| 0 a 12 | ¿Timo o no?, con el kahoot 2 | 1 a 3 | Votad solo los mensajes 1, 3, 5 y 6 |
-| 12 a 27 | En qué se va la paga | 4 y 5 | Quita la parte de sus propias suscripciones |
-| 27 a 45 | Un agente ordena una carpeta. Si hay tiempo, el kahoot 5 | 6 y 7 | Quita la prueba con el chat normal |
-
-El curso de adolescentes no lleva el análisis médico: es un tema para ver con la familia.
-
-**Solución de la paga (adolescentes).** La IA debe leer 21 movimientos de la tarjeta y 6 del monedero.
-
-- Suscripciones: Musicazo, 5,99 €; JuegoPass, 12,99 €; EditaFoto, 8,99 €, que era una prueba gratis; NubeApuntes, 19,99 € una vez al año. En un año, 355,63 €.
-- Tres meses: suscripciones, 94,91 €; skins, 22,97 €; comida, 31,10 €. Total, 148,98 €.
-- Las recargas del monedero no son gasto. La camiseta se devolvió y suma cero.
-
-El agente lo enseña quien da la clase. Hace falta Claude para Windows con plan de pago, o ChatGPT para Windows, que con cuenta gratuita tiene un uso limitado.
-
 ## Problemas habituales
 
 - **No deja subir el archivo:** ChatGPT gratuito permite unas 3 subidas al día. Que peguen el texto en el primer mensaje.
 - **La IA empieza sin preguntar:** «Para. Primero las 3 cosas que no he mencionado y después las preguntas».
 - **Pregunta demasiado:** «Con esto basta, empieza».
 - **La segunda IA inventa fallos:** es normal. Que pidan la frase exacta y la busquen en los datos.
-- **Se acaban los mensajes:** que trabajen por parejas. Uno hace de primera IA y el otro de segunda.
+- **Se acaban los mensajes:** que sigan la práctica en tu pantalla.
 
 ## De dónde sale
 

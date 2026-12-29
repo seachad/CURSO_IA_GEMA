@@ -8,7 +8,7 @@ th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:
 .par{white-space:nowrap}.ppt{display:inline-block;margin:3px 2px;padding:5px 12px;border:2px solid var(--tinta);border-radius:6px;color:var(--tinta);font-weight:700;text-decoration:none}.ppt:hover{background:var(--tinta);color:#fff}
 .lista{list-style:none;padding:0}.lista label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.lista input{width:20px;height:20px;margin:4px 0 0;flex:none}
 @media print{nav{display:none}}</style></head><body>
-<!-- version --><div id="ver" data-v="1" data-f="dia-a-dia/guia.html" data-raiz="../" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 1 · 29/12/2026, 17:51 · <span>Comprobando…</span> · <a href="../versiones.html" style="color:#ffd166">Ver todas</a></div>
+<!-- version --><div id="ver" data-v="2" data-f="dia-a-dia/guia.html" data-raiz="../" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 2 · 29/12/2026, 19:22 · <span>Comprobando…</span> · <a href="../versiones.html" style="color:#ffd166">Ver todas</a></div>
 <div id="ver-aviso" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:auto;background:#ffd166;color:#1c2340;border:3px solid #c2341d;border-radius:8px;padding:14px 18px;font:16px/1.4 Verdana,sans-serif"><b></b> <button type="button" style="min-height:44px;margin-top:8px;padding:8px 18px;border:0;border-radius:6px;background:#1c2340;color:#fff;font:700 16px Verdana,sans-serif;cursor:pointer">Abrir la última</button></div>
 <script>(function(){var c=document.getElementById('ver'),e=c.querySelector('span'),a=document.getElementById('ver-aviso'),mia=+c.dataset.v;
 function mira(){fetch(c.dataset.raiz+'versiones.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
@@ -17,7 +17,7 @@ var u=j[c.dataset.f];if(!u)return;var vieja=u.v>mia;e.textContent=vieja?'Hay una
 if(vieja){a.querySelector('b').textContent='Esta página es antigua: tienes la versión '+mia+' y ya está la '+u.v+'.';a.querySelector('button').onclick=function(){location.replace(location.pathname+'?v='+u.v+location.hash)}}
 }).catch(function(){e.textContent='No se ha podido comprobar'})}
 mira();setInterval(mira,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)mira()})})();</script><!-- /version -->
-<nav aria-label="Guías"><a href="../">Todos los cursos</a><a href="../guia.html">Guía de todos los cursos</a><a href="../mix/ensayo.html">Hoja de ensayo del mix</a><a href="../kahoots.html">Kahoots</a></nav>
+<nav aria-label="Guías"><a href="../">Todos los cursos</a><a href="../guia.html">Guía de todos los cursos</a><a href="../mix/ensayo.html">Ensayo: mix</a><a href="../dia-a-dia/ensayo-adultos.html">Ensayo: adultos</a><a href="../dia-a-dia/ensayo-adolescentes.html">Ensayo: adolescentes</a><a href="../ensayo-essentials.html">Ensayo: IA Essentials</a><a href="../kahoots.html">Kahoots</a></nav>
 <main class="b">
 <h1 id="guía-para-dar-los-cursos-de-adultos-y-de-adolescentes">Guía para dar los cursos de adultos y de adolescentes</h1>
 <p>Dos cursos con la misma estructura. Cambian los problemas, los ejemplos y las normas. Cada uno tiene una primera sesión de 1 hora y una segunda opcional.</p>
@@ -48,14 +48,19 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
 </tr>
 </tbody>
 </table></div>
-<p>Lo que hay que decir en cada momento está en las notas de cada diapositiva.</p>
-<p>Hay dos partes opcionales:</p>
+<p><strong>Para dar la clase, abre la hoja de ensayo.</strong> Tiene el horario, qué proyectar, qué decir, los textos para copiar, las trampas y las soluciones de las dos sesiones:</p>
+<ul>
+<li><a href="../dia-a-dia/ensayo-adultos.html">Hoja de ensayo de adultos</a></li>
+<li><a href="../dia-a-dia/ensayo-adolescentes.html">Hoja de ensayo de adolescentes</a></li>
+</ul>
+<p>Cada práctica es para todos, sin equipos ni parejas. Tú la haces en pantalla y quien tenga ordenador la hace a la vez. Sirve en persona y por videollamada.</p>
+<p>Hay tres partes opcionales:</p>
 <ul>
 <li><strong>Las IA de hoy (8 minutos):</strong> al empezar, con la diapositiva 2 y el <a href="../kahoots.html">kahoot 1</a>. Con ella, la primera sesión dura 1 h 8 min.</li>
 <li><strong>Segunda sesión:</strong> <a href="../dia-a-dia/adultos-2.html">adultos</a>, 1 hora (<span class="par"><a class="ppt" target="_blank" rel="noopener" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adultos-2.pptx">Abrir</a><a class="ppt" download href="../dia-a-dia/ia-dia-a-dia-adultos-2.pptx">Descargar</a></span>); <a href="../dia-a-dia/adolescentes-2.html">adolescentes</a>, 45 minutos (<span class="par"><a class="ppt" target="_blank" rel="noopener" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adolescentes-2.pptx">Abrir</a><a class="ppt" download href="../dia-a-dia/ia-dia-a-dia-adolescentes-2.pptx">Descargar</a></span>).</li>
 <li><strong>Repaso con Kahoot (5 minutos más):</strong> al acabar cualquiera de las sesiones, con la diapositiva de Kahoot.</li>
 </ul>
-<p>En la <a href="../kahoots.html">página de los kahoots</a> están los archivos para importar y las respuestas.</p>
+<p><a href="https://create.kahoot.it/my-library/folder/4f5e7cea-3a53-438d-a359-2b7821555ca2">Tu carpeta de Kahoot</a> ya tiene los tres del mix, que valen también aquí. Los que faltan se crean con los PDF de la <a href="../kahoots.html">página de los kahoots</a>.</p>
 <h2 id="antes-de-la-clase-30-minutos">Antes de la clase (30 minutos)</h2>
 <ul class="lista">
 <li><label><input type="checkbox"><span>Haz el recorrido completo con una cuenta gratuita y uno de los ejemplos. Los textos no se han probado con cuentas gratuitas reales.</span></label></li>
@@ -64,178 +69,13 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
 <li><label><input type="checkbox"><span>Avisa a todos: que lleguen con la sesión iniciada y, si quieren, con un problema suyo y los datos privados tachados.</span></label></li>
 <li><label><input type="checkbox"><span>Ten los ejemplos descargados por si falla la wifi.</span></label></li>
 </ul>
-<h2 id="primera-sesión-1-hora">Primera sesión (1 hora)</h2>
-<div class="tabla"><table>
-<thead>
-<tr>
-<th>Minuto</th>
-<th>Qué se hace</th>
-<th>Diapositivas</th>
-<th>Si vas tarde</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0 a 5</td>
-<td>Arranque: la misma pregunta con y sin contexto</td>
-<td>1 a 4</td>
-<td>Quita la ronda de preguntas</td>
-</tr>
-<tr>
-<td>5 a 12</td>
-<td>Cinco ideas: contexto, proyecto, encargo, segunda IA y comprobar</td>
-<td>4 y 5</td>
-<td>Solo contexto y proyecto</td>
-</tr>
-<tr>
-<td>12 a 16</td>
-<td>Cada uno elige su problema</td>
-<td>6</td>
-<td>Todos con el primer ejemplo</td>
-</tr>
-<tr>
-<td>16 a 25</td>
-<td>Práctica 1: montar el proyecto</td>
-<td>7</td>
-<td>Pegar los datos en el chat en vez de subirlos</td>
-</tr>
-<tr>
-<td>25 a 35</td>
-<td>Práctica 2: el encargo grande y la entrevista</td>
-<td>8 y 9</td>
-<td>No recortes esta parte</td>
-</tr>
-<tr>
-<td>35 a 43</td>
-<td>Práctica 3: la segunda IA</td>
-<td>10</td>
-<td>Hazla tú en el proyector</td>
-</tr>
-<tr>
-<td>43 a 48</td>
-<td>Práctica 4: comprobar lo que más duele</td>
-<td>11</td>
-<td>Solo destapa la trampa</td>
-</tr>
-<tr>
-<td>48 a 54</td>
-<td>Práctica 5: guardar reglas</td>
-<td>12</td>
-<td>Que lo hagan en casa</td>
-</tr>
-<tr>
-<td>54 a 60</td>
-<td>Tarea que se repite, ronda y normas. Si hay tiempo, Kahoot</td>
-<td>13 y 14</td>
-<td>Quita la tarea</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="las-trampas-de-los-ejemplos">Las trampas de los ejemplos</h2>
-<p>Cada ejemplo lleva un dato que no cuadra, para practicar la comprobación. No lo cuentes hasta el minuto 43.</p>
-<p><strong>Adultos</strong></p>
-<ul>
-<li>Papeles: 15 días de aviso en una cláusula y 30 en otra.</li>
-<li>Menú: pesto en la despensa y un niño alérgico a los frutos secos.</li>
-<li>Reclamaciones: la factura dice 389 € y la petición, 398 €. La garantía legal es de <a href="https://portal-cec.consumo.gob.es/es/comunicacion/noticias/2022/espana-amplia-la-garantia-legal-minima-de-dos-tres-anos">3 años</a>, no de 6 meses.</li>
-<li>Tarifas: la «más barata» cuesta 306 € el primer año y la otra, 300 €.</li>
-<li>Viajes: una visita a las 12:00 y el vuelo de vuelta a las 11:40.</li>
-<li>Agenda: el dentista cae en mitad del fútbol.</li>
-</ul>
-<p><strong>Adolescentes</strong></p>
-<ul>
-<li>Examen: en la mitosis salen 2 células, no 4.</li>
-<li>Semana: el entrenamiento y la clase de mates coinciden el jueves a las 19:00.</li>
-<li>Trabajo: 1.000 palabras como máximo en el enunciado y 1.200 como mínimo en la rúbrica.</li>
-<li>Planes: el total es 26,20 € y el límite, 25 €. Además, el último autobús llega a las 23:15.</li>
-<li>Ahorro: los gastos suman 70 €, no 50 €.</li>
-<li>Futuro: una ingeniería para alguien que no quiere matemáticas.</li>
-</ul>
-<h2 id="segunda-sesión-adultos-1-hora-adolescentes-45-minutos">Segunda sesión (adultos, 1 hora; adolescentes, 45 minutos)</h2>
-<p>Las soluciones de timos, banco, análisis y agente, con qué hacer si algo falla, están en la <a href="../mix/ensayo.html">hoja de ensayo del curso mix</a>.</p>
-<p><strong>Adultos</strong></p>
-<div class="tabla"><table>
-<thead>
-<tr>
-<th>Minuto</th>
-<th>Qué se hace</th>
-<th>Diapositivas</th>
-<th>Si vas tarde</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0 a 11</td>
-<td>¿Timo o no?, con el kahoot 2</td>
-<td>1 a 3</td>
-<td>Votad solo los mensajes 1, 3, 5 y 6</td>
-</tr>
-<tr>
-<td>11 a 30</td>
-<td>Suscripciones y gastos de dos bancos</td>
-<td>4 y 5</td>
-<td>Haz la segunda parte tú en el proyector</td>
-</tr>
-<tr>
-<td>30 a 45</td>
-<td>Entender un análisis de sangre</td>
-<td>6</td>
-<td>Hazlo tú y abrid una sola fuente</td>
-</tr>
-<tr>
-<td>45 a 60</td>
-<td>Un agente ordena una carpeta. Si hay tiempo, el kahoot 3</td>
-<td>7 y 8</td>
-<td>Quita la prueba con el chat normal</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Adolescentes</strong></p>
-<div class="tabla"><table>
-<thead>
-<tr>
-<th>Minuto</th>
-<th>Qué se hace</th>
-<th>Diapositivas</th>
-<th>Si vas tarde</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0 a 12</td>
-<td>¿Timo o no?, con el kahoot 2</td>
-<td>1 a 3</td>
-<td>Votad solo los mensajes 1, 3, 5 y 6</td>
-</tr>
-<tr>
-<td>12 a 27</td>
-<td>En qué se va la paga</td>
-<td>4 y 5</td>
-<td>Quita la parte de sus propias suscripciones</td>
-</tr>
-<tr>
-<td>27 a 45</td>
-<td>Un agente ordena una carpeta. Si hay tiempo, el kahoot 5</td>
-<td>6 y 7</td>
-<td>Quita la prueba con el chat normal</td>
-</tr>
-</tbody>
-</table></div>
-<p>El curso de adolescentes no lleva el análisis médico: es un tema para ver con la familia.</p>
-<p><strong>Solución de la paga (adolescentes).</strong> La IA debe leer 21 movimientos de la tarjeta y 6 del monedero.</p>
-<ul>
-<li>Suscripciones: Musicazo, 5,99 €; JuegoPass, 12,99 €; EditaFoto, 8,99 €, que era una prueba gratis; NubeApuntes, 19,99 € una vez al año. En un año, 355,63 €.</li>
-<li>Tres meses: suscripciones, 94,91 €; skins, 22,97 €; comida, 31,10 €. Total, 148,98 €.</li>
-<li>Las recargas del monedero no son gasto. La camiseta se devolvió y suma cero.</li>
-</ul>
-<p>El agente lo enseña quien da la clase. Hace falta Claude para Windows con plan de pago, o ChatGPT para Windows, que con cuenta gratuita tiene un uso limitado.</p>
 <h2 id="problemas-habituales">Problemas habituales</h2>
 <ul>
 <li><strong>No deja subir el archivo:</strong> ChatGPT gratuito permite unas 3 subidas al día. Que peguen el texto en el primer mensaje.</li>
 <li><strong>La IA empieza sin preguntar:</strong> «Para. Primero las 3 cosas que no he mencionado y después las preguntas».</li>
 <li><strong>Pregunta demasiado:</strong> «Con esto basta, empieza».</li>
 <li><strong>La segunda IA inventa fallos:</strong> es normal. Que pidan la frase exacta y la busquen en los datos.</li>
-<li><strong>Se acaban los mensajes:</strong> que trabajen por parejas. Uno hace de primera IA y el otro de segunda.</li>
+<li><strong>Se acaban los mensajes:</strong> que sigan la práctica en tu pantalla.</li>
 </ul>
 <h2 id="de-dónde-sale">De dónde sale</h2>
 <p>Las ideas de subir la petición de nivel, dejarse entrevistar, usar una segunda IA sin contexto, comprobar lo más difícil de deshacer y convertir correcciones en reglas se inspiran en el boletín «Claude, but Projects.» de Ruben Hassid (29 de diciembre de 2026), adaptadas a la vida diaria y a cuentas gratuitas.</p>
