@@ -4,10 +4,10 @@ Hay cuatro cursos. Todos están en la [página de entrada](https://seachad.githu
 
 | Curso | Para quién | Duración | Presentación | Cómo darlo |
 | --- | --- | --- | --- | --- |
-| **Mix** | Adultos y adolescentes juntos, por videollamada | 1 h 50 min, con pausa | [PPT](mix/ia-mix.pptx) | [Más abajo](#mix-adultos-y-adolescentes-juntos) y [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html) |
-| **Adultos** | Solo adultos | 1 h y, si quieres, otra de 1 h | [Sesión 1](dia-a-dia/ia-dia-a-dia-adultos.pptx) y [sesión 2](dia-a-dia/ia-dia-a-dia-adultos-2.pptx) | [Guía del día a día](dia-a-dia/GUION.md) |
-| **Adolescentes** | Solo adolescentes | 1 h y, si quieres, otra de 45 min | [Sesión 1](dia-a-dia/ia-dia-a-dia-adolescentes.pptx) y [sesión 2](dia-a-dia/ia-dia-a-dia-adolescentes-2.pptx) | [Guía del día a día](dia-a-dia/GUION.md) |
-| **IA Essentials** | Quien quiere hacer juegos y webs | 1 h y otra de 45 min | [PPT](material/ia-essentials.pptx) | [Más abajo](#ia-essentials) |
+| **Mix** | Adultos y adolescentes juntos, por videollamada | 1 h 50 min, con pausa | [Abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fmix%2Fia-mix.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/mix/ia-mix.pptx) | [Más abajo](#mix-adultos-y-adolescentes-juntos) y [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html) |
+| **Adultos** | Solo adultos | 1 h y, si quieres, otra de 1 h | Sesión 1: [abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adultos.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adultos.pptx)<br>Sesión 2: [abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adultos-2.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adultos-2.pptx) | [Guía del día a día](dia-a-dia/GUION.md) |
+| **Adolescentes** | Solo adolescentes | 1 h y, si quieres, otra de 45 min | Sesión 1: [abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adolescentes.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adolescentes.pptx)<br>Sesión 2: [abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adolescentes-2.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adolescentes-2.pptx) | [Guía del día a día](dia-a-dia/GUION.md) |
+| **IA Essentials** | Quien quiere hacer juegos y webs | 1 h y otra de 45 min | [Abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fmaterial%2Fia-essentials.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/material/ia-essentials.pptx) | [Más abajo](#ia-essentials) |
 
 El mix ya incluye los ejercicios de las segundas sesiones de adultos y adolescentes. Quien haya hecho el mix no necesita repetirlos: puede seguir con la primera sesión de su curso.
 
@@ -29,7 +29,7 @@ La [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html) es 
 - [ ] Ten a mano el enlace del mix para pegarlo en el chat al empezar y después de la pausa.
 - [ ] Haz una prueba de pantalla compartida con alguien: letra grande, sin avisos y sin tus conversaciones a la vista.
 - [ ] Instala el agente del reto 5 en tu ordenador: Claude para Windows con plan de pago, o ChatGPT para Windows, que con cuenta gratuita tiene un uso limitado.
-- [ ] Descarga la [carpeta de prueba](mix/datos/carpeta-desordenada.zip), extráela y ensaya el reto. Vuelve a extraerla antes de la clase.
+- [ ] Descarga la [carpeta de prueba](https://seachad.github.io/CURSO_IA_GEMA/mix/datos/carpeta-desordenada.zip), extráela y ensaya el reto. Vuelve a extraerla antes de la clase.
 - [ ] Guarda una captura de cada resultado bueno, por si algo falla.
 
 | Minuto | Qué se hace | Diapositivas | Si vas tarde |
@@ -53,7 +53,7 @@ En el reto 4, repite al empezar y al acabar que la IA no sustituye al médico.
 
 ## IA Essentials
 
-Son dos sesiones: la primera de 1 hora, con [essentials.html](essentials.html), y la segunda de 45 minutos, con [equipo.html](equipo.html).
+Son dos sesiones: la primera de 1 hora, con [essentials.html](https://seachad.github.io/CURSO_IA_GEMA/essentials.html), y la segunda de 45 minutos, con [equipo.html](https://seachad.github.io/CURSO_IA_GEMA/equipo.html).
 
 ### Antes de la primera sesión (20 minutos)
 
@@ -79,7 +79,7 @@ Son dos sesiones: la primera de 1 hora, con [essentials.html](essentials.html), 
 
 ### Sesión 2: tu equipo de IAs (45 minutos)
 
-Se da con [equipo.html](equipo.html) y las diapositivas 15 a 22.
+Se da con [equipo.html](https://seachad.github.io/CURSO_IA_GEMA/equipo.html) y las diapositivas 15 a 22.
 
 | Minuto | Qué se hace | Diapositivas | Si vas tarde |
 | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ Se da con [equipo.html](equipo.html) y las diapositivas 15 a 22.
 
 **Antes de la segunda sesión**
 
-- [ ] Descarga [equipo-codex.zip](material/equipo-codex.zip) y prueba la carpeta que corresponda a tu cuenta. No está probado en Codex: comprueba que lanza los cuatro subagentes.
+- [ ] Descarga [equipo-codex.zip](https://seachad.github.io/CURSO_IA_GEMA/material/equipo-codex.zip) y prueba la carpeta que corresponda a tu cuenta. No está probado en Codex: comprueba que lanza los cuatro subagentes.
 - [ ] Ten a mano una grabación o capturas por si Codex tarda más de 6 minutos.
 - [ ] Haz grupos de cuatro, o de dos con dos papeles cada uno.
 
