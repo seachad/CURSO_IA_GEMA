@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IA Essentials</title>
+<meta name="description" content="Guía práctica de una hora para entender la IA y crear un juego y una página web con ChatGPT gratuito.">
+<link rel="icon" href="img/dron.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="b hero">
+  <div class="dos">
+    <div>
+      <h1>IA Essentials: haz tu primer juego en una hora</h1>
+      <p>Pilota: esto son solo líneas y parece 3D. Hoy harás tu propio juego y una página web para presentarlo, con ChatGPT gratuito y sin saber programar.</p>
+      <div class="fila"><a class="btn" href="#conceptos">Empezar</a><a class="btn claro" href="material/ia-essentials.pptx" download>Descargar la presentación</a></div>
+      <p class="nota">Necesitas un portátil, un navegador y tu cuenta de ChatGPT.</p>
+    </div>
+    <iframe src="ejemplos/juego.html" title="Juego de ejemplo: Vértice"></iframe>
+  </div>
+</header>
+<nav aria-label="Secciones">
+  <a href="index.html">Todos los cursos</a><a href="#plan">Plan</a><a href="#conceptos">Conceptos</a><a href="#instrucciones">Instrucciones</a><a href="#juego">Tu juego</a><a href="#probador">Probador</a><a href="#relevo">Relevo</a><a href="#skill">Tu skill</a><a href="#web">Tu web</a><a href="#cierre">Cierre</a><a href="#despues">Después</a><a href="equipo.html">Sesión 2</a>
+</nav>
+<main>
+<section class="b" id="plan">
+  <h2>La hora, de un vistazo</h2>
+  <p>Hay 11 minutos de conceptos y el resto es práctica. Si te pierdes, vuelve aquí y mira qué toca.</p>
+  <ol class="plan" id="tiempos"></ol>
+</section>
+
+<section class="b panel" id="conceptos">
+  <p class="min">Minutos 4 a 15</p>
+  <h2>Ocho palabras y ya entiendes la IA</h2>
+  <dl>
+    <div><dt>Modelo</dt><dd>El cerebro. Ha aprendido de muchísimos textos y escribe la respuesta prediciendo, trocito a trocito, qué viene después. <b>ChatGPT es la aplicación; dentro usa modelos</b>, unos más rápidos y baratos y otros más potentes y caros.</dd></div>
+    <div><dt>Prompt</dt><dd>Lo que le pides. Uno bueno dice qué quieres, con qué reglas y cómo debe darte el resultado.</dd></div>
+    <div><dt>Token</dt><dd>El trocito de texto con el que trabaja el modelo: una palabra corta o parte de una larga. Para hacerte una idea, <b>1 token son unas 4 letras</b>. Se cuentan los que envías y los que te responde.</dd></div>
+    <div><dt>Contexto</dt><dd>Todo lo que la IA tiene delante para responderte: tus mensajes, sus respuestas y los archivos. Tiene un límite de tokens. Cuando el contexto se llena, algo se queda fuera y parece que se olvida de cosas. Lo arreglarás con un <a href="#relevo">relevo</a>.</dd></div>
+    <div><dt>API</dt><dd>La ventanilla para programas. Tú hablas con la IA escribiendo en un chat; una aplicación habla con ella por la API. Así se mete IA dentro de un juego o una web.</dd></div>
+    <div><dt>Coste</dt><dd>El chat gratuito no te cobra, pero tiene límites. La API funciona como un taxímetro: se paga por tokens. <b>Hoy no usamos la API ni gastamos nada.</b></dd></div>
+    <div><dt>Instrucciones</dt><dd>Tus normas fijas. Las escribes una vez y ChatGPT las tiene en cuenta en todas tus conversaciones.</dd></div>
+    <div><dt>Skill</dt><dd>Una receta para una tarea concreta. Solo se usa cuando toca, por ejemplo «cuando pida un juego, sigue estos pasos».</dd></div>
+  </dl>
+</section>
+
+<section class="b azul" id="taximetro">
+  <h2>Mueve la barra y mira cómo se llena el contexto</h2>
+  <p>En cada mensaje se vuelve a enviar la conversación anterior. Por eso un chat largo ocupa más contexto y, si usas la API, cuesta más.</p>
+  <div class="dos alto">
+    <div>
+      <label for="cambios">Veces que le pides el juego o un cambio: <span id="n"></span></label>
+      <input type="range" id="cambios" min="1" max="20" value="4">
+      <label for="texto">Tu mensaje: <span id="tk"></span></label>
+      <textarea id="texto" style="min-height:130px">Haz un juego de una nave que vuela por un túnel de líneas y esquiva muros. Todo en un solo archivo HTML.</textarea>
+    </div>
+    <div aria-live="polite">
+      <h3 id="ctx"></h3>
+      <div class="barra"><i id="cbar"></i></div>
+      <p id="ctxt"></p>
+      <h3>Lo que costaría toda la conversación por la API</h3>
+      <div id="precios"></div>
+    </div>
+  </div>
+  <p class="nota">Es un cálculo aproximado: 4 letras por token y respuestas de 4.000 tokens, sin descuentos por texto repetido. Precios de OpenAI <a href="https://developers.openai.com/api/docs/pricing">consultados el 27 de diciembre de 2026</a>, en dólares. El límite de 27.000 tokens de contexto es el del modo Instant de <a href="https://chatgpt.com/pricing/">ChatGPT gratuito</a>. Todo esto cambia a menudo.</p>
+</section>
+
+<section class="b" id="instrucciones">
+  <p class="min">Minutos 15 a 19</p>
+  <h2>Pon tus normas fijas</h2>
+  <div class="dos alto">
+    <ol class="pasos">
+      <li><h3>Abre los ajustes</h3><p>En ChatGPT, pulsa tu nombre y entra en <b>Configuración</b> y después en <b>Personalización</b>. Activa la personalización si está apagada.</p></li>
+      <li><h3>Pega las instrucciones</h3><p>Busca el cuadro de instrucciones personalizadas, pega el texto de esta página y cámbialo a tu gusto. En la cuenta gratuita caben unos 1.500 caracteres.</p></li>
+      <li><h3>Guarda y comprueba</h3><p>Abre un chat nuevo y pregunta «¿qué es una API?». Debe contestarte corto y con un ejemplo.</p></li>
+    </ol>
+    <div>
+      <div class="copia"><pre>Háblame en español, claro y sin rodeos.
+Estoy empezando a programar: explícame cada palabra técnica con un ejemplo.
+Respuestas cortas, salvo que te pida código.
+Cuando me des código, dame siempre el archivo completo.
+Si te falta un dato importante, pregúntame antes de empezar.
+Si no estás seguro de algo, dilo.</pre></div>
+      <div class="truco"><img src="img/dron.svg" alt=""><p><b>No pongas datos privados aquí.</b> Ni tu dirección, ni tu instituto, ni contraseñas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="b panel" id="juego">
+  <p class="min">Minutos 19 a 37</p>
+  <h2>Crea tu juego</h2>
+  <p>La regla de oro: primero algo sencillo que funcione y después <b>un cambio cada vez</b>.</p>
+  <ol class="pasos">
+    <li><h3>Elige tu idea</h3>
+      <p>Rellena los huecos y el prompt se escribe solo. Puede ser un submarino, una abeja o un tren fantasma: el túnel sirve para todo.</p>
+      <div class="dos alto" style="grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px;margin-bottom:18px">
+        <div><label for="quien">Pilotas</label><input type="text" id="quien" value="una nave espacial" autocomplete="off"></div>
+        <div><label for="esquiva">Esquivas</label><input type="text" id="esquiva" value="muros que tapan medio túnel" autocomplete="off"></div>
+        <div><label for="coge">Disparas a</label><input type="text" id="coge" value="drones con forma de rombo" autocomplete="off"></div>
+      </div>
+      <div class="copia"><pre id="prompt"></pre></div>
+      <div class="truco"><img src="img/dron.svg" alt=""><p><b>El truco del falso 3D es una división.</b> Cada punto se divide entre su distancia. Lo que está al doble de lejos se dibuja a la mitad de tamaño y más cerca del centro. Así lo hacían las recreativas de los años 80.</p></div></li>
+    <li><h3>Pégalo en un chat nuevo de ChatGPT</h3><p>Espera a que termine y copia el código con el botón de copiar que sale en el bloque. Si ves un botón de vista previa, también puedes probarlo ahí.</p></li>
+    <li><h3>Pruébalo</h3><p>Pega el código en el <a href="#probador">probador</a> y pulsa <b>Probar</b>. Juega un minuto y piensa qué es lo primero que cambiarías.</p></li>
+    <li><h3>Mejóralo, un cambio cada vez</h3><p>Sigue en el mismo chat. Después de cada cambio, copia el código nuevo y vuelve a probarlo.</p>
+      <div class="copia"><pre id="mejora1"></pre></div>
+      <div class="copia"><pre>Añade 3 vidas y un marcador de puntos. Cuando me quede sin vidas, muestra "Fin" y deja repetir. No cambies nada más. Dame el archivo completo.</pre></div>
+      <div class="copia"><pre>Haz que la dificultad suba poco a poco cuantos más puntos tenga. Debe ser fácil los primeros 15 segundos. No cambies nada más. Dame el archivo completo.</pre></div>
+      <div class="copia"><pre>Mejora el aspecto: usa 4 colores que peguen con el tema, dibuja la cabina con líneas y haz que lo lejano se vea más apagado. No uses imágenes. No cambies las reglas. Dame el archivo completo.</pre></div></li>
+    <li><h3>Guárdalo</h3><p>Cuando te guste, pulsa <b>Descargar juego.html</b> en el probador. Ya es tuyo: ábrelo con doble clic.</p></li>
+  </ol>
+  <details open><summary>No funciona, ¿qué hago?</summary>
+    <p>Es normal, la IA se equivoca. Cuéntale qué ves, igual que se lo contarías a un amigo:</p>
+    <div class="copia"><pre>No funciona. Yo esperaba: [qué debería pasar].
+Lo que pasa es: [qué ves en la pantalla].
+Busca la causa, explícamela en una frase y dame el archivo completo corregido.</pre></div></details>
+  <details><summary>Se ha liado y cada vez va peor</summary><p>Probablemente el contexto está lleno. Haz un <a href="#relevo">relevo</a> y sigue en un chat nuevo con la última versión que funcionaba.</p></details>
+  <details><summary>El 3D no le sale</summary><p>Pide la versión plana y sigue adelante: «Hazlo visto desde arriba, en 2D, con líneas de colores sobre fondo negro. Mantén las mismas reglas». El resto de la clase funciona igual.</p></details>
+  <details><summary>Me da pistas en vez del código</summary><p>En cuentas de menores, ChatGPT puede tratarlo como deberes. Dile que es un proyecto personal y que quieres el archivo completo.</p></details>
+  <details><summary>Me he quedado sin mensajes</summary><p>Trabaja con un compañero o usa el juego de ejemplo: cárgalo en el probador y cambia los números del principio.</p></details>
+</section>
+
+<section class="b" id="probador">
+  <h2>Probador</h2>
+  <p>Pega aquí el código que te da ChatGPT. Se queda en tu navegador y no se envía a ningún sitio.</p>
+  <div class="dos alto">
+    <div>
+      <label for="codigo">Tu código</label>
+      <textarea id="codigo" spellcheck="false" style="min-height:360px" placeholder="Pega aquí el código completo, desde <!doctype html> hasta </html>"></textarea>
+      <div class="fila" style="margin-top:12px"><button class="btn" id="probar">Probar</button><button class="btn claro" data-baja="juego.html">Descargar juego.html</button><button class="btn claro" data-baja="index.html">Descargar index.html</button></div>
+      <p><a href="#probador" id="cargaj">Cargar el juego de ejemplo</a> o <a href="#probador" id="cargaw">la web de ejemplo</a></p>
+      <p id="aviso" role="status"></p>
+    </div>
+    <div><span class="et">Resultado</span><iframe id="visor" title="Resultado de tu código" sandbox="allow-scripts allow-modals allow-pointer-lock"></iframe></div>
+  </div>
+</section>
+
+<section class="b" id="relevo">
+  <p class="min">Minutos 37 a 45</p>
+  <h2>Pasa el relevo a otro chat</h2>
+  <p>Un chat muy largo se estropea: el contexto se llena y la IA empieza a perder cosas. No sigas insistiendo. Pídele un resumen en un archivo y continúa en un chat limpio.</p>
+  <div class="ida" role="img" aria-label="El chat 1 escribe relevo.md, tú lo compruebas y se lo pasas al chat 2">
+    <div><h3>Chat 1</h3><p>Lleva mucho rato y ya se lía. Escribe el resumen.</p></div><span aria-hidden="true">→</span>
+    <div class="papel"><h3>relevo.md</h3><p>Objetivo, estado, decisiones y siguiente paso. Tú lo lees y lo corriges.</p></div><span aria-hidden="true">→</span>
+    <div><h3>Chat 2</h3><p>Empieza con el contexto casi vacío y sabe por dónde vas.</p></div>
+  </div>
+  <div class="dos alto">
+    <div><h3>Señales de que toca cambiar</h3><ul><li>Olvida algo que ya habíais decidido.</li><li>Repite un error que ya estaba arreglado.</li><li>Cambia cosas que no le has pedido.</li><li>Vas a empezar una tarea distinta.</li></ul></div>
+    <div><h3>¿Qué es un archivo .md?</h3><p>Es texto normal con marcas sencillas: <b>#</b> para un título y <b>-</b> para una lista. Se llama Markdown. Lo lees tú y lo lee cualquier IA, por eso sirve para pasar información de una a otra.</p></div>
+  </div>
+  <ol class="pasos">
+    <li><h3>Pide el relevo en el chat largo</h3>
+      <div class="copia"><pre>Este chat ya es largo y voy a seguir en otro. Escribe un relevo en Markdown para una IA que no ha visto nada de esto.
+
+Usa estos apartados:
+# Relevo: [nombre del proyecto]
+## Objetivo
+## Estado actual (qué funciona y cuál es la última versión buena)
+## Decisiones (y por qué)
+## Lo que no funcionó
+## Pendiente
+## Siguiente paso (solo uno)
+## Normas
+
+Máximo 300 palabras. No inventes: si algo no está claro, escribe "sin decidir".
+No incluyas el código ni datos personales.
+Dámelo en un único bloque de código para copiarlo.</pre></div></li>
+    <li><h3>Léelo antes de usarlo</h3><p>Pégalo aquí y corrige lo que esté mal. Si el chat ya se liaba, el resumen también puede tener fallos, y el chat nuevo se los creerá.</p>
+      <label for="nota">Tu relevo</label>
+      <textarea id="nota" spellcheck="false" style="min-height:220px" placeholder="Pega aquí el relevo que te ha escrito ChatGPT"></textarea>
+      <div class="fila" style="margin-top:12px"><button class="btn" id="bajanota">Descargar relevo.md</button><button class="btn claro" id="verej">Ver un ejemplo</button></div></li>
+    <li><h3>Abre un chat nuevo y pásaselo</h3><p>El relevo no lleva el código, así que hay que dar las dos cosas. Este botón copia el mensaje de arranque, tu relevo y el código que tengas en el probador.</p>
+      <div class="fila"><button class="btn" data-lleva="sigue">Copiar todo para el chat nuevo</button></div>
+      <details><summary>Ver el mensaje de arranque</summary><div class="copia"><pre id="sigue">Vas a continuar el trabajo de otra IA. Abajo tienes su relevo y el código actual.
+Antes de cambiar nada:
+1. Resúmeme el proyecto en 3 frases.
+2. Dime si falta algo o si el relevo no coincide con el código.
+3. Espera a que te diga cómo seguir.</pre></div></details></li>
+  </ol>
+  <p id="avisonota" role="status"></p>
+</section>
+
+<section class="b panel" id="dosias">
+  <h2>Pon a dos IAs a trabajar juntas</h2>
+  <p>Dos chats no se ven entre ellos. Se comunican como dos personas que se dejan una nota: una escribe un archivo y la otra lo lee. <b>Tú eres quien lleva la nota y quien decide.</b></p>
+  <p>El relevo sirve para pasar el trabajo una vez. Si varias IAs van a seguir en el mismo proyecto durante días, necesitáis una <a href="equipo.html#memoria">memoria compartida</a>: lo verás en la sesión 2.</p>
+  <p>La segunda IA puede ser otro chat de tu ChatGPT o el de un compañero. Dale a cada una un papel distinto: una construye y la otra revisa.</p>
+  <ol class="pasos">
+    <li><h3>La IA que revisa busca fallos</h3><p>Abre otro chat, o mándale el mensaje a un compañero para que lo pegue en el suyo.</p>
+      <div class="fila"><button class="btn" data-lleva="revisa">Copiar todo para la IA que revisa</button></div>
+      <details><summary>Ver el mensaje para la IA que revisa</summary><div class="copia"><pre id="revisa">Eres la IA que revisa. Otra IA ha hecho este juego. Abajo tienes su relevo y el código.
+No reescribas el código. Dame como mucho 3 problemas, del más importante al menos importante.
+De cada uno di: qué pasa, cómo puedo comprobarlo jugando y qué cambio propones.
+Si algo está bien, no inventes un problema.
+Escríbelo en Markdown, con el título "# Revisión", en un único bloque de código.</pre></div></details></li>
+    <li><h3>Comprueba tú si tiene razón</h3><p>Juega y mira si el problema existe. Las IAs también se equivocan cuando revisan.</p></li>
+    <li><h3>Devuélvele la nota a la IA que construye</h3>
+      <div class="copia"><pre>Otra IA ha revisado el juego y ha escrito la revisión que pego abajo.
+Dime con qué puntos estás de acuerdo y con cuáles no, y por qué.
+Después aplica solo el punto [número] y dame el archivo completo.
+
+[pega aquí la revisión]</pre></div></li>
+  </ol>
+  <div class="truco"><img src="img/dron.svg" alt=""><p><b>¿Y sin copiar y pegar?</b> Los programas hacen lo mismo de forma automática: llaman a cada IA por la API y pasan la nota de una a otra. Cada paso gasta tokens.</p></div>
+</section>
+
+<section class="b" id="skill">
+  <p class="min">Minutos 45 a 49</p>
+  <h2>Convierte lo aprendido en una skill</h2>
+  <div class="dos alto">
+    <div>
+      <p>Has repetido varias veces «dame el archivo completo» y «no cambies nada más». Si repites una receta, guárdala como skill.</p>
+      <ol class="pasos">
+        <li><h3>Copia la receta</h3><p>Fíjate en sus partes: un nombre, <b>cuándo se usa</b> y los pasos.</p></li>
+        <li><h3>Créala en ChatGPT</h3><p>En la barra lateral, entra en <b>Plugins</b>, abre la pestaña <b>Skills</b> y elige crear una con el editor. Pega la receta y guárdala.</p></li>
+        <li><h3>Úsala</h3><p>En un chat nuevo, escribe <b>@</b> y elígela.</p></li>
+      </ol>
+      <div class="truco"><img src="img/dron.svg" alt=""><p><b>¿No te aparece Skills?</b> Guarda la receta en una nota y pégala como primer mensaje de cada chat nuevo. Tendrás que pegarla cada vez, pero la idea es la misma.</p></div>
+    </div>
+    <div class="copia"><pre>---
+name: mi-taller-web
+description: Úsala cuando pida crear o cambiar un juego o una página web.
+---
+
+1. Haz un solo archivo HTML, con el CSS y el JavaScript dentro.
+2. No uses imágenes, librerías ni enlaces externos.
+3. Empieza por la versión más sencilla que funcione.
+4. Debe funcionar con teclado y también tocando la pantalla.
+5. Si pido un cambio, haz solo ese cambio.
+6. Antes de responder, repasa que no falte ninguna parte del código.
+7. Dame siempre el archivo completo en un único bloque.
+8. Termina con una frase que diga qué debo probar.</pre></div>
+  </div>
+  <p><b>¿Instrucciones o skill?</b> Las instrucciones dicen cómo quieres que te trate siempre. La skill dice cómo se hace una tarea concreta.</p>
+</section>
+
+<section class="b azul" id="web">
+  <p class="min">Minutos 49 a 57</p>
+  <h2>Haz la página web de tu juego</h2>
+  <div class="dos alto">
+    <ol class="pasos">
+      <li><h3>Pide la página</h3><p>Una web es otra tarea, así que abre un chat nuevo. Elige tu skill con @ (o pega la receta) y copia este prompt con tus datos.</p></li>
+      <li><h3>Pruébala y cambia una cosa</h3><p>Usa el probador. Cambia, por ejemplo, los colores o el título.</p></li>
+      <li><h3>Descárgala como index.html</h3><p>Guárdala <b>en la misma carpeta</b> que juego.html. Abre index.html con doble clic y pulsa «Jugar». El botón no funciona dentro del probador, porque necesita los dos archivos juntos.</p></li>
+    </ol>
+    <div>
+      <div class="copia"><pre>Crea una página web para presentar mi juego.
+Nombre del juego: [nombre].
+De qué va: [una frase].
+Debe tener:
+- un título grande y un botón "Jugar" que abra juego.html
+- un apartado "Cómo se juega" con 3 puntos
+- un apartado "Cómo lo hice" con 2 frases
+Usa los mismos colores que el juego: [colores].
+Debe verse bien en el móvil. No inventes opiniones ni premios.</pre></div>
+      <p><a href="ejemplos/web.html">Ver la web de ejemplo</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="b" id="cierre">
+  <p class="min">Minutos 57 a 60</p>
+  <h2>Enséñalo y quédate con esto</h2>
+  <div class="dos alto">
+    <div><h3>Cada uno, 30 segundos</h3><ul><li>Enseña tu juego.</li><li>Cuenta qué falló y cómo lo arreglaste.</li><li>Di qué cambiarías después.</li></ul></div>
+    <div><h3>Tres normas para siempre</h3><ul><li><b>Compruébalo.</b> La IA puede sonar muy segura y estar equivocada.</li><li><b>Protege tus datos.</b> No pegues contraseñas, direcciones ni fotos o datos de otras personas.</li><li><b>Sé honesto.</b> Di que has usado IA y respeta las normas de tu instituto.</li></ul></div>
+  </div>
+</section>
+
+<section class="b panel" id="despues">
+  <h2>Para después de la clase</h2>
+  <p><b>Siguiente nivel:</b> en la <a href="equipo.html">sesión 2</a> montas un equipo de IAs: una planifica, otra critica, otra programa y otra prueba.</p>
+  <div class="dos alto">
+    <div><h3>Publica tu juego en internet</h3>
+      <ol><li>Crea una cuenta en <a href="https://github.com">GitHub</a> y un repositorio <b>público</b>.</li><li>Sube index.html y juego.html con <b>Add file</b> y <b>Upload files</b>.</li><li>Entra en <b>Settings</b> y <b>Pages</b>, elige la rama <b>main</b> y guarda.</li><li>Espera unos minutos y abre la dirección que aparece.</li></ol>
+      <p>Lo que publiques lo puede ver cualquiera. Usa un apodo y no pongas tu instituto ni tu ciudad.</p></div>
+    <div><h3>Tres retos</h3><ul><li><b>Fácil:</b> añade sonido y un botón para silenciarlo.</li><li><b>Medio:</b> guarda el récord para que siga ahí al volver a abrir el juego.</li><li><b>Difícil:</b> añade un jefe final que aguante cinco disparos.</li></ul>
+      <p>Pídele a ChatGPT que te explique el código de tu juego parte por parte. Es la mejor forma de empezar a programar.</p></div>
+  </div>
+</section>
+</main>
+<footer class="b"><p>IA Essentials. Las opciones y los límites de ChatGPT cambian a menudo; esta guía se revisó el 27 de diciembre de 2026.</p></footer>
+<script src="comun.js"></script>
+<script>
+{
+$('tiempos').innerHTML=[[4,'Arranque','plan'],[11,'Conceptos','conceptos'],[4,'Normas','instrucciones'],[18,'Tu juego','juego'],[8,'Relevo','relevo'],[4,'Skill','skill'],[8,'Tu web','web'],[3,'Cierre','cierre']]
+  .map(([m,t,h])=>`<li style="--m:${m+6}"><a href="#${h}"><b>${m} min</b>${t}</a></li>`).join('');
+
+// Taxímetro
+const RESP=4000,LIMITE=27000,MODELOS=[['GPT-6 Luna',.1,.5],['GPT-6.1 Terra',1,5],['GPT-6.2 Sol',2,10],['GPT-6.3 Astra',8,40]];
+const num=x=>Math.round(x).toLocaleString('es-ES',{useGrouping:'always'}),usd=x=>x<.01?'< 0,01 $':x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' $';
+function taxi(){
+  const n=+$('cambios').value,p=Math.ceil($('texto').value.length/4),usado=n*(p+RESP),ent=p*n*(n+1)/2+RESP*n*(n-1)/2,sal=RESP*n;
+  $('n').textContent=n;$('tk').textContent='unos '+num(p)+' tokens';
+  $('ctx').textContent=`Contexto: ${num(usado)} de ${num(LIMITE)} tokens`;
+  $('cbar').style.width=Math.min(100,usado/LIMITE*100)+'%';$('cbar').className=usado>LIMITE?'lleno':'';
+  $('ctxt').textContent=usado>LIMITE?'Ya no cabe todo. Toca hacer un relevo y seguir en un chat nuevo.':'Todavía cabe toda la conversación.';
+  const c=MODELOS.map(m=>(ent*m[1]+sal*m[2])/1e6),mx=Math.max(...c);
+  $('precios').innerHTML=MODELOS.map((m,i)=>`<div class="precio"><span>${m[0]}</span><div class="barra"><i style="width:${Math.max(1,c[i]/mx*100)}%"></i></div><span>${usd(c[i])}</span></div>`).join('');
+}
+$('cambios').oninput=$('texto').oninput=taxi;taxi();
+
+// Prompt del juego
+function prompt1(){
+  const v=i=>$(i).value.trim()||'['+$(i).labels[0].textContent.toLowerCase()+']';
+  $('prompt').textContent=`Quiero hacer un juego para el navegador. Es un proyecto personal, no son deberes.
+Vista en primera persona: piloto ${v('quien')} por un túnel dibujado solo con líneas de colores sobre fondo negro, como una recreativa antigua.
+Tengo que esquivar: ${v('esquiva')}.
+Me muevo con el ratón, el dedo o las flechas.
+
+Cómo hacer el 3D, sin librerías:
+- Cada punto tiene x, y, z. La z es la distancia.
+- En pantalla va en: centroX + x * 400 / z, centroY + y * 400 / z.
+- Todo se acerca restando a z. No dibujes nada con z menor que 0.2.
+
+Reglas:
+- Un solo archivo HTML, con el CSS y el JavaScript dentro.
+- Sin imágenes, librerías ni enlaces externos.
+- Primera versión sencilla: el túnel, el movimiento y lo que esquivo. Los disparos los añadiremos después.
+- Pon al principio, con comentarios en español, los números que puedo cambiar.
+
+Dame el archivo completo en un único bloque de código.`;
+  $('mejora1').textContent=`Añade ${v('coge')} que vienen de frente, hechos con líneas. Disparo con la barra espaciadora o tocando la pantalla, hacia el centro. Cada acierto suma 10 puntos. No cambies nada más. Dame el archivo completo.`;
+}
+for(const i of ['quien','esquiva','coge'])$(i).oninput=prompt1;prompt1();
+
+// Probador
+const cod=$('codigo'),aviso=t=>$('aviso').textContent=t;
+recordar(cod,'iaessentials-codigo');
+const limpio=()=>soloHtml(cod.value);
+function probar(){const t=limpio();if(!t)return aviso('Primero pega tu código.');
+  $('visor').srcdoc=t;aviso(/<\/html>/i.test(t)?'Listo. Haz clic en el resultado para jugar.':'Falta el final del código (</html>). Vuelve a copiarlo entero o pide a ChatGPT el archivo completo.')}
+$('probar').onclick=probar;
+for(const b of document.querySelectorAll('[data-baja]'))b.onclick=()=>{const t=limpio();if(!t)return aviso('Primero pega tu código.');
+  bajar(t,b.dataset.baja,'text/html');aviso('Descargado como '+b.dataset.baja+'.')};
+const carga=f=>async e=>{e.preventDefault();if(cod.value.trim()&&!confirm('Esto sustituye el código que tienes pegado. ¿Seguir?'))return;
+  try{const r=await fetch(f);if(!r.ok)throw 0;cod.value=await r.text();cod.oninput();probar()}
+  catch{aviso('Los ejemplos se cargan solo en la web publicada. Aquí puedes abrirlos desde la carpeta ejemplos.')}};
+$('cargaj').onclick=carga('ejemplos/juego.html');$('cargaw').onclick=carga('ejemplos/web.html');
+// Relevo
+const nota=$('nota'),avisa=t=>$('avisonota').textContent=t;
+recordar(nota,'iaessentials-relevo');
+$('bajanota').onclick=()=>{if(!nota.value.trim())return avisa('Primero pega tu relevo.');bajar(nota.value,'relevo.md','text/markdown');avisa('Descargado como relevo.md.')};
+$('verej').onclick=async()=>{if(nota.value.trim()&&!confirm('Esto sustituye el relevo que tienes pegado. ¿Seguir?'))return;
+  try{const r=await fetch('ejemplos/relevo.md');if(!r.ok)throw 0;nota.value=await r.text();nota.oninput();avisa('Ejemplo cargado.')}
+  catch{avisa('El ejemplo se carga solo en la web publicada. Aquí puedes abrirlo desde la carpeta ejemplos.')}};
+for(const b of document.querySelectorAll('[data-lleva]'))b.onclick=async()=>{
+  const n=nota.value.trim(),k=limpio();
+  if(!n)return avisarEn(b,'Primero pega tu relevo en el paso 2');
+  if(!k)return avisarEn(b,'Falta el código en el probador');
+  try{await navigator.clipboard.writeText($(b.dataset.lleva).textContent+'\n\n--- RELEVO ---\n'+n+'\n\n--- CÓDIGO ---\n'+k);avisarEn(b,'Copiado: relevo y código')}
+  catch{avisarEn(b,'No se pudo copiar. Hazlo a mano')}};
+}
+</script>
+</body>
+</html>

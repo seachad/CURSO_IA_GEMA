@@ -10,6 +10,11 @@ Dos cursos de una hora con la misma estructura. Cambian los problemas, los ejemp
 
 Lo que hay que decir en cada momento está en las notas de cada diapositiva.
 
+Cada curso tiene ahora dos añadidos opcionales. La hora original no cambia.
+
+- **Las IA de hoy (8 minutos):** al empezar, con la diapositiva 2. Con ella, la primera sesión dura 1 h 8 min.
+- **Segunda sesión:** [adultos](adultos-2.html), 1 hora ([PPT](ia-dia-a-dia-adultos-2.pptx)); [adolescentes](adolescentes-2.html), 45 minutos ([PPT](ia-dia-a-dia-adolescentes-2.pptx)).
+
 ## Antes de la clase (30 minutos)
 
 - [ ] Haz el recorrido completo con una cuenta gratuita y uno de los ejemplos. Los textos no se han probado con cuentas gratuitas reales.
@@ -22,15 +27,15 @@ Lo que hay que decir en cada momento está en las notas de cada diapositiva.
 
 | Minuto | Qué se hace | Diapositivas | Si vas tarde |
 | --- | --- | --- | --- |
-| 0 a 5 | Arranque: la misma pregunta con y sin contexto | 1 a 3 | Quita la ronda de preguntas |
-| 5 a 12 | Cinco ideas: contexto, proyecto, encargo, segunda IA y comprobar | 3 y 4 | Solo contexto y proyecto |
-| 12 a 16 | Cada uno elige su problema | 5 | Todos con el primer ejemplo |
-| 16 a 25 | Práctica 1: montar el proyecto | 6 | Pegar los datos en el chat en vez de subirlos |
-| 25 a 35 | Práctica 2: el encargo grande y la entrevista | 7 y 8 | No recortes esta parte |
-| 35 a 43 | Práctica 3: la segunda IA | 9 | Hazla tú en el proyector |
-| 43 a 48 | Práctica 4: comprobar lo que más duele | 10 | Solo destapa la trampa |
-| 48 a 54 | Práctica 5: guardar reglas | 11 | Que lo hagan en casa |
-| 54 a 60 | Tarea que se repite, ronda y normas | 12 | Quita la tarea |
+| 0 a 5 | Arranque: la misma pregunta con y sin contexto | 1 a 4 | Quita la ronda de preguntas |
+| 5 a 12 | Cinco ideas: contexto, proyecto, encargo, segunda IA y comprobar | 4 y 5 | Solo contexto y proyecto |
+| 12 a 16 | Cada uno elige su problema | 6 | Todos con el primer ejemplo |
+| 16 a 25 | Práctica 1: montar el proyecto | 7 | Pegar los datos en el chat en vez de subirlos |
+| 25 a 35 | Práctica 2: el encargo grande y la entrevista | 8 y 9 | No recortes esta parte |
+| 35 a 43 | Práctica 3: la segunda IA | 10 | Hazla tú en el proyector |
+| 43 a 48 | Práctica 4: comprobar lo que más duele | 11 | Solo destapa la trampa |
+| 48 a 54 | Práctica 5: guardar reglas | 12 | Que lo hagan en casa |
+| 54 a 60 | Tarea que se repite, ronda y normas | 13 | Quita la tarea |
 
 ## Las trampas de los ejemplos
 
@@ -53,6 +58,25 @@ Cada ejemplo lleva un dato que no cuadra, para practicar la comprobación. No lo
 - Planes: el total es 26,20 € y el límite, 25 €. Además, el último autobús llega a las 23:15.
 - Ahorro: los gastos suman 70 €, no 50 €.
 - Futuro: una ingeniería para alguien que no quiere matemáticas.
+
+## Segunda sesión
+
+Las soluciones de timos, banco, análisis y agente, con qué hacer si algo falla, están en la [hoja de ensayo del curso mix](../mix/ensayo.html).
+
+| Adultos | Adolescentes |
+| --- | --- |
+| 0 a 11: timos | 0 a 12: timos |
+| 11 a 30: suscripciones y gastos de dos bancos | 12 a 27: en qué se va la paga |
+| 30 a 45: entender un análisis de sangre | No lleva análisis: es un tema para ver con la familia |
+| 45 a 60: un agente ordena una carpeta | 27 a 45: un agente ordena una carpeta |
+
+**Solución de la paga (adolescentes).** La IA debe leer 21 movimientos de la tarjeta y 6 del monedero.
+
+- Suscripciones: Musicazo, 5,99 €; JuegoPass, 12,99 €; EditaFoto, 8,99 €, que era una prueba gratis; NubeApuntes, 19,99 € una vez al año. En un año, 355,63 €.
+- Tres meses: suscripciones, 94,91 €; skins, 22,97 €; comida, 31,10 €. Total, 148,98 €.
+- Las recargas del monedero no son gasto. La camiseta se devolvió y suma cero.
+
+El agente lo enseña quien da la clase. Hace falta Claude para Windows con plan de pago, o ChatGPT para Windows, que con cuenta gratuita tiene un uso limitado.
 
 ## Problemas habituales
 

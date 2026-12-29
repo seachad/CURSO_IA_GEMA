@@ -1,15 +1,33 @@
-# IA Essentials
+# Cursos de IA
+
+Portada con todos los cursos: https://seachad.github.io/CURSO_IA_GEMA/ (`index.html`)
+
+## IA Essentials
 
 Curso práctico para empezar con la IA usando ChatGPT gratuito.
 
 1. **Sesión 1, una hora:** cada alumno hace un juego de líneas en 3D y una página web para presentarlo.
 2. **Sesión 2, 45 minutos:** reparte el trabajo entre cuatro IAs: planner, planner_critic, programmer y tester. Todas comparten una memoria, `proyecto.md`.
 
-- **Web del curso:** `index.html` (sesión 1) y `equipo.html` (sesión 2)
+- **Web del curso:** `essentials.html` (sesión 1) y `equipo.html` (sesión 2)
 - **Presentación:** [material/ia-essentials.pptx](material/ia-essentials.pptx), con lo que hay que decir en las notas de cada diapositiva
 - **Guion para quien da la clase:** [GUION.md](GUION.md)
 - **Equipo para Codex:** [material/equipo-codex.zip](material/equipo-codex.zip), con sus archivos en `material/equipo-codex/`
 - **Ejemplos:** [juego](ejemplos/juego.html), [web](ejemplos/web.html), [relevo entre chats](ejemplos/relevo.md) y [memoria compartida](ejemplos/proyecto.md)
+
+## IA para el día a día
+
+Cursos para adultos y para adolescentes, con dos sesiones cada uno, en `dia-a-dia/`. Guion: [dia-a-dia/GUION.md](dia-a-dia/GUION.md)
+
+## IA mix: adultos y adolescentes juntos
+
+Taller de 1 hora y 50 minutos por parejas, en la carpeta `mix/`.
+
+- **Web:** [mix/index.html](mix/index.html)
+- **Hoja de ensayo para quien da la clase, con soluciones:** [mix/ensayo.html](mix/ensayo.html)
+- **Presentación:** [mix/ia-mix.pptx](mix/ia-mix.pptx)
+- **Datos inventados:** `mix/datos/`
+- **Para cambiar algo:** edita `mix/fuente/textos.py` o `ensayo.py` y ejecuta `python3 build.py`, `python3 ppt.py` y `python3 dia2.py` (segundas sesiones de `dia-a-dia/`) en `mix/fuente/`. La PPT necesita `python-pptx` y `qrcode`; la carpeta de prueba, `python-docx`, `reportlab` y `Pillow`.
 
 ## Publicarlo en GitHub Pages
 
