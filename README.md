@@ -2,6 +2,8 @@
 
 Portada con todos los cursos: https://seachad.github.io/CURSO_IA_GEMA/ (`index.html`)
 
+**Entrada del profesor:** `index_teacher.html`. Ninguna página de alumnos puede enlazar a ella ni a guías, hojas de ensayo, presentaciones o kahoots; `version.py` se detiene si encuentra un enlace.
+
 **Guía para dar los cursos:** [como página web](https://seachad.github.io/CURSO_IA_GEMA/guia.html), con las presentaciones para abrir o descargar. Su texto está en [GUION.md](GUION.md) y [dia-a-dia/GUION.md](dia-a-dia/GUION.md); después de cambiarlo, ejecuta `python3 mix/fuente/guia.py`.
 
 ## IA Essentials

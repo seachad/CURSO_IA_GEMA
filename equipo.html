@@ -19,7 +19,7 @@
 </style>
 </head>
 <body>
-<!-- version --><div id="ver" data-v="2" data-f="equipo.html" data-raiz="" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 2 · 29/12/2026, 19:22 · <span>Comprobando…</span> · <a href="versiones.html" style="color:#ffd166">Ver todas</a></div>
+<!-- version --><div id="ver" data-v="3" data-f="equipo.html" data-raiz="" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 3 · 29/12/2026, 19:29 · <span>Comprobando…</span></div>
 <div id="ver-aviso" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:auto;background:#ffd166;color:#1c2340;border:3px solid #c2341d;border-radius:8px;padding:14px 18px;font:16px/1.4 Verdana,sans-serif"><b></b> <button type="button" style="min-height:44px;margin-top:8px;padding:8px 18px;border:0;border-radius:6px;background:#1c2340;color:#fff;font:700 16px Verdana,sans-serif;cursor:pointer">Abrir la última</button></div>
 <script>(function(){var c=document.getElementById('ver'),e=c.querySelector('span'),a=document.getElementById('ver-aviso'),mia=+c.dataset.v;
 function mira(){fetch(c.dataset.raiz+'versiones.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
@@ -32,7 +32,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
   <p class="min">Sesión 2, 45 minutos</p>
   <h1>Monta tu equipo de IAs</h1>
   <p>En los proyectos grandes no lo hace todo una sola IA. Se reparte el trabajo entre <b>subagentes</b>: cada uno tiene un papel, sus propias normas, su propio contexto y el modelo que mejor le va.</p>
-  <div class="fila"><a class="btn claro" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fmaterial%2Fia-essentials.pptx" target="_blank" rel="noopener">Abrir la presentación</a><a class="btn claro" href="material/ia-essentials.pptx" download>Descargar la presentación</a></div>
+  <div class="fila"></div>
   <ol class="equipo">
     <li><h3>planner</h3><p>Piensa los pasos. No programa.</p><b>plan.md</b></li>
     <li><h3>planner_critic</h3><p>Busca fallos en el plan antes de gastar tiempo.</p><b>critica.md</b></li>
