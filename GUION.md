@@ -25,7 +25,7 @@ La [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html) es 
 
 **Prepara además**
 
-- [ ] Haz dos equipos: adultos y adolescentes. En cada reto uno manda y el otro vigila, por el chat de la llamada. Las votaciones van con Kahoot y, si falla, por el chat.
+- [ ] Haz dos equipos: adultos y adolescentes. En cada reto uno manda y el otro vigila, de viva voz. Las votaciones van con Kahoot; si falla, a mano alzada.
 - [ ] Ten a mano el enlace del mix para pegarlo en el chat al empezar y después de la pausa.
 - [ ] Crea los tres kahoots con los archivos de la [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html#kahoot). Con la cuenta personal gratuita entran 10 jugadores; si sois más, un móvil por familia.
 - [ ] Haz una prueba de pantalla compartida con alguien: letra grande, sin avisos y sin tus conversaciones a la vista.
@@ -35,8 +35,8 @@ La [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html) es 
 
 | Minuto | Qué se hace | Diapositivas | Si vas tarde |
 | --- | --- | --- | --- |
-| 0 a 7 | ¿Puede o no puede?, con el kahoot 1 | 1 a 4 (la 3, solo si Kahoot falla) | Solo cuatro frases |
-| 7 a 14 | Quién es quién: aplicaciones y modelos. Acaba el kahoot 1 | 5 (la 6, solo si Kahoot falla) | Quita el juego de los nombres |
+| 0 a 7 | ¿Puede o no puede?, con el kahoot 1 | 1 a 4 | Solo cuatro frases |
+| 7 a 14 | Quién es quién: aplicaciones y modelos. Acaba el kahoot 1 | 5 y 6 | Quita el juego de los nombres |
 | 14 a 23 | Reto 1: el regalo, con y sin contexto | 7 | Hazlo solo tú, sin esperar a los demás |
 | 23 a 34 | Reto 2: ¿timo o no?, con el kahoot 2 | 8 y 9 | Votad solo los mensajes 1, 3, 5 y 6 |
 | 34 a 54 | Reto 3: suscripciones y gastos del banco | 10 y 11 | Haz la segunda parte solo tú |
@@ -44,7 +44,7 @@ La [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html) es 
 | 59 a 74 | Reto 4: entender un análisis médico | 13 y 14 | Hazlo solo tú y abre una sola fuente |
 | 74 a 89 | Reto 5: el agente que ordena la carpeta | 15 y 16 | Quita la prueba con el chat normal |
 | 89 a 104 | Reto 6: un problema de cada uno, o el más votado en pantalla | 17 | No lo recortes |
-| 104 a 110 | Una frase cada uno. Antes, si hay tiempo, el kahoot 3 (5 minutos del margen) | 18 y 19 | Solo por el chat |
+| 104 a 110 | Una frase cada uno. Antes, si hay tiempo, el kahoot 3 (5 minutos del margen) | 18 y 19 | Que hablen solo tres personas |
 
 Vale igual si los asistentes hacen los retos a la vez o si solo miran: tú haces cada uno en pantalla con lo que decidan.
 
