@@ -114,3 +114,4 @@ for c, v in CURSOS.items():
     reserva()
     K.P.core_properties.author = ''; K.P.core_properties.title = v['t']; K.P.save(DIA / f'ia-dia-a-dia-{c}-2.pptx')
 print('dia2 hecho')
+if __name__ == '__main__': import version; version.sellar()

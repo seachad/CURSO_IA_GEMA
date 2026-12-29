@@ -44,3 +44,4 @@ def pagina(carpeta):
 
 
 pagina(''); pagina('dia-a-dia')
+if __name__ == '__main__': import version; version.sellar()

@@ -22,6 +22,15 @@ if (/^#(plan|conceptos|instrucciones|juego|probador|relevo|skill|web|cierre|desp
 </style>
 </head>
 <body>
+<!-- version --><div id="ver" data-v="1" data-f="index.html" data-raiz="" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 1 · 29/12/2026, 17:51 · <span>Comprobando…</span> · <a href="versiones.html" style="color:#ffd166">Ver todas</a></div>
+<div id="ver-aviso" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:auto;background:#ffd166;color:#1c2340;border:3px solid #c2341d;border-radius:8px;padding:14px 18px;font:16px/1.4 Verdana,sans-serif"><b></b> <button type="button" style="min-height:44px;margin-top:8px;padding:8px 18px;border:0;border-radius:6px;background:#1c2340;color:#fff;font:700 16px Verdana,sans-serif;cursor:pointer">Abrir la última</button></div>
+<script>(function(){var c=document.getElementById('ver'),e=c.querySelector('span'),a=document.getElementById('ver-aviso'),mia=+c.dataset.v;
+function mira(){fetch(c.dataset.raiz+'versiones.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+document.querySelectorAll('[data-ver]').forEach(function(x){var y=j[x.dataset.ver];if(y)x.textContent='versión '+y.v+' · '+y.fecha});
+var u=j[c.dataset.f];if(!u)return;var vieja=u.v>mia;e.textContent=vieja?'Hay una más nueva':'Es la última';c.style.background=vieja?'#c2341d':'#1c2340';a.hidden=!vieja;
+if(vieja){a.querySelector('b').textContent='Esta página es antigua: tienes la versión '+mia+' y ya está la '+u.v+'.';a.querySelector('button').onclick=function(){location.replace(location.pathname+'?v='+u.v+location.hash)}}
+}).catch(function(){e.textContent='No se ha podido comprobar'})}
+mira();setInterval(mira,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)mira()})})();</script><!-- /version -->
 <main class="b">
   <h1>Cursos de IA</h1>
   <p style="margin-bottom:36px">Cuatro cursos prácticos para aprender haciendo. Elige el tuyo.</p>
@@ -41,7 +50,7 @@ if (/^#(plan|conceptos|instrucciones|juego|probador|relevo|skill|web|cierre|desp
     <div><h2><span style="background:#dfe3f5">IA Essentials</span></h2><p>Para quien quiere crear: haz un juego de líneas en 3D y una página web, sin saber programar.</p></div>
     <ul><li><a href="essentials.html">Primera sesión</a><small>1 hora: tu juego y tu web</small></li><li><a href="equipo.html">Segunda sesión</a><small>45 minutos: un equipo de cuatro IAs</small></li></ul>
   </section>
-  <p style="margin-top:32px">¿Vas a dar tú el curso? <a href="guia.html">Abre la guía, con todas las presentaciones</a></p>
+  <p style="margin-top:32px">¿Vas a dar tú el curso? <a href="guia.html">Abre la guía, con todas las presentaciones</a> · <a href="versiones.html">Última versión de cada cosa</a></p>
 </main>
 </body>
 </html>
