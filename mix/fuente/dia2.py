@@ -26,7 +26,7 @@ def bloque(i, n, titulo, a, z):
     return re.sub(r'<h2>.*?</h2>', f'<h2>{n}. {titulo}</h2>', t, count=1)
 joven = lambda n, a, z: f'<section class="b suave" id="r3"><p class="min">Minutos {a} a {z}</p><h2>{n}. ¿En qué se te va la paga?</h2><p>Una persona inventada tiene una tarjeta y el monedero de un juego. Apostad antes cuánto gasta al año en suscripciones.</p>' + pasos(
   ('Pide el análisis', copia(BANCO_JOVEN, 'largo')), ('Comprueba una cuenta', '<p>Suma con la calculadora las tres compras de skins. ¿Le sale lo mismo a la IA?</p>'),
-  ('Haz la prueba con lo tuyo', '<p>Escribe tus suscripciones de memoria, con el precio, y pregúntale cuánto pagas en un año. No hace falta que subas nada del banco.</p>')) + '<div class="ojo"><p><b>Si un día usas tus movimientos reales,</b> hazlo con tus padres. Deja solo fecha, concepto e importe, y no des nunca claves ni números de tarjeta.</p></div>' + lleva('apunta en el móvil el día en que acaba cada prueba gratis.') + '</section>'
+  ('Haz la prueba con lo tuyo', '<p>Escribe tus suscripciones de memoria, con el precio, y pregúntale cuánto pagas en un año. No hace falta que subas nada del banco.</p>')) + '<div class="ojo"><p><b>Si un día usas tus movimientos reales,</b> hazlo con tus padres. Deja solo fecha, concepto e importe, y no des nunca claves ni números de tarjeta.</p></div>' + '</section>'
 
 CURSOS = {
  'adultos': dict(t='IA para el día a día, segunda sesión: dinero, salud y ordenador', d='En una hora vais a cazar timos y suscripciones, entender un análisis de sangre y ver a un agente ordenar una carpeta.',
@@ -40,7 +40,7 @@ for c, v in CURSOS.items():
         secs += joven(n, m, m + d) if c == 'adolescentes' and k == 'r3' else bloque(k, n, TIT2[k], m, m + d)
         barra += f'<li class="reto" style="--m:{d}"><a href="#{k}"><b>{m}</b>{nom}</a></li>'; nav += f'<a href="#{k}">{n}. {nom}</a>'; m += d
     textos = ''.join(f'<h3>{t}</h3>{copia(x, "largo")}' for t, x in LLEVAR if any(p in t for p in v['llevar']))
-    cuerpo = f'''<header class="b"><h1>{v["t"]}</h1><p>{v["d"]}</p><div class="fila"><a class="btn" href="#r2">Empezar</a><a class="btn claro" href="{c}.html">Ir a la primera sesión</a><a class="btn claro" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-{c}-2.pptx" target="_blank" rel="noopener">Abrir la presentación</a><a class="btn claro" href="ia-dia-a-dia-{c}-2.pptx" download>Descargar la presentación</a></div><p class="nota">{v["nota"]} Si no tienes ordenador, síguelo en la pantalla compartida: cada ejercicio se resuelve entre todos.</p>{barra}</ol></header>
+    cuerpo = f'''<header class="b"><h1>{v["t"]}</h1><p>{v["d"]}</p><div class="fila"><a class="btn" href="#r2">Empezar</a><a class="btn claro" href="{c}.html">Ir a la primera sesión</a></div><p class="nota">{v["nota"]} Si no tienes ordenador, síguelo en la pantalla compartida: cada ejercicio se resuelve entre todos.</p>{barra}</ol></header>
 <nav aria-label="Secciones"><a href="../">Todos los cursos</a>{nav}<a href="#llevar">Para llevar</a></nav><main>{secs}<section class="b" id="final"><h2>La final, con Kahoot</h2>{KJ}<p>Son 5 minutos más: ocho preguntas sobre lo que habéis visto hoy.</p></section><section class="b suave" id="llevar"><h2>Textos para llevar</h2>{textos}</section></main>
 <footer class="b nota"><p>IA para el día a día, curso para {c}. Los datos son inventados. Página revisada el 29 de diciembre de 2026.</p></footer>'''
     cuerpo = cuerpo.replace('El que vigila', 'Quien vigila')
@@ -55,10 +55,8 @@ for c, v in CURSOS.items():
   <p class="min">Antes de empezar: 8 minutos</p>
   <h2>Las IA de hoy</h2>
   {KJ}
-  <div class="dos"><div><h3>Ya pueden</h3><ul>{"".join(f"<li>{t}.</li>" for t, s, _ in PUEDE if s)}</ul><p class="nota">Casi todo esto pide un plan de pago.</p></div><div><h3>Todavía no pueden</h3><ul>{"".join(f"<li>{t}.</li>" for t, s, _ in PUEDE if not s)}</ul></div></div>
   <p><b>La aplicación</b> es donde escribes. <b>El modelo</b> es la IA que te contesta por dentro. Estos modelos se llaman LLM, «grandes modelos de lenguaje».</p>
-  <dl>{"".join(f"<div><dt>{a}</dt><dd>De {b}. Modelo gratis: <b>{g}</b>. Más capaces, de pago: <b>{x}</b>. {e}</dd></div>" for a, b, g, x, e in [(q[0], q[1], q[2] if q[0] != "Gemini" else "lo elige la aplicación, por ejemplo Helium", q[3], q[4].replace(" La usan hoy los adolescentes.", "")) for q in MODELOS])}<div><dt>Otras</dt><dd>{"; ".join(f"{a} ({b}), {x}" for a, b, x in OTROS)}.</dd></div></dl>
-  <p class="nota" style="margin-top:18px">Comprobado el 29 de diciembre de 2026. Los nombres cambian a menudo.</p>
+  <p class="nota">Las respuestas se comentan en pantalla.</p>
 </section>
 <!-- /hoy -->
 '''

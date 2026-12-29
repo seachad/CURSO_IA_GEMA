@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Guía para dar los cursos</title><link rel="icon" href="img/dron.svg">
+<meta name="robots" content="noindex,nofollow"><title>Guía para dar los cursos</title><link rel="icon" href="img/dron.svg">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="dia-a-dia/dia.css"><style>main{padding-top:28px!important}main h1{font-size:clamp(34px,4.4vw,52px)}main h2{margin-top:1.5em}main p,main li{max-width:78ch}
 .tabla{overflow-x:auto;margin:0 0 1.6em}table{border-collapse:collapse;width:100%;min-width:640px;font-size:17px;line-height:1.45}
@@ -8,7 +8,7 @@ th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:
 .par{white-space:nowrap}.ppt{display:inline-block;margin:3px 2px;padding:5px 12px;border:2px solid var(--tinta);border-radius:6px;color:var(--tinta);font-weight:700;text-decoration:none}.ppt:hover{background:var(--tinta);color:#fff}
 .lista{list-style:none;padding:0}.lista label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.lista input{width:20px;height:20px;margin:4px 0 0;flex:none}
 @media print{nav{display:none}}</style></head><body>
-<!-- version --><div id="ver" data-v="2" data-f="guia.html" data-raiz="" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 2 · 29/12/2026, 19:22 · <span>Comprobando…</span> · <a href="versiones.html" style="color:#ffd166">Ver todas</a></div>
+<!-- version --><div id="ver" data-v="3" data-f="guia.html" data-raiz="" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 3 · 29/12/2026, 19:29 · <span>Comprobando…</span> · <a href="index_teacher.html" style="color:#ffd166">Entrada del profesor</a> · <a href="versiones.html" style="color:#ffd166">Ver todas las versiones</a></div>
 <div id="ver-aviso" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:auto;background:#ffd166;color:#1c2340;border:3px solid #c2341d;border-radius:8px;padding:14px 18px;font:16px/1.4 Verdana,sans-serif"><b></b> <button type="button" style="min-height:44px;margin-top:8px;padding:8px 18px;border:0;border-radius:6px;background:#1c2340;color:#fff;font:700 16px Verdana,sans-serif;cursor:pointer">Abrir la última</button></div>
 <script>(function(){var c=document.getElementById('ver'),e=c.querySelector('span'),a=document.getElementById('ver-aviso'),mia=+c.dataset.v;
 function mira(){fetch(c.dataset.raiz+'versiones.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
@@ -17,10 +17,10 @@ var u=j[c.dataset.f];if(!u)return;var vieja=u.v>mia;e.textContent=vieja?'Hay una
 if(vieja){a.querySelector('b').textContent='Esta página es antigua: tienes la versión '+mia+' y ya está la '+u.v+'.';a.querySelector('button').onclick=function(){location.replace(location.pathname+'?v='+u.v+location.hash)}}
 }).catch(function(){e.textContent='No se ha podido comprobar'})}
 mira();setInterval(mira,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)mira()})})();</script><!-- /version -->
-<nav aria-label="Guías"><a href="./">Todos los cursos</a><a href="dia-a-dia/guia.html">Guía de adultos y adolescentes</a><a href="mix/ensayo.html">Ensayo: mix</a><a href="dia-a-dia/ensayo-adultos.html">Ensayo: adultos</a><a href="dia-a-dia/ensayo-adolescentes.html">Ensayo: adolescentes</a><a href="ensayo-essentials.html">Ensayo: IA Essentials</a><a href="kahoots.html">Kahoots</a></nav>
+<nav aria-label="Guías"><a href="index_teacher.html">Entrada del profesor</a><a href="dia-a-dia/guia.html">Guía de adultos y adolescentes</a><a href="mix/ensayo.html">Ensayo: mix</a><a href="dia-a-dia/ensayo-adultos.html">Ensayo: adultos</a><a href="dia-a-dia/ensayo-adolescentes.html">Ensayo: adolescentes</a><a href="ensayo-essentials.html">Ensayo: IA Essentials</a><a href="kahoots.html">Kahoots</a></nav>
 <main class="b">
 <h1 id="guía-para-dar-los-cursos">Guía para dar los cursos</h1>
-<p>Hay cuatro cursos. Todos están en la <a href="./">página de entrada</a>.</p>
+<p>Hay cuatro cursos. Tu entrada es <a href="./index_teacher.html">index_teacher.html</a>: reúne todo lo tuyo y ninguna página de alumnos enlaza a ella. A los alumnos dales la <a href="./">página de los cursos</a> o la del suyo.</p>
 <div class="tabla"><table>
 <thead>
 <tr>

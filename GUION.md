@@ -1,6 +1,6 @@
 # Guía para dar los cursos
 
-Hay cuatro cursos. Todos están en la [página de entrada](https://seachad.github.io/CURSO_IA_GEMA/).
+Hay cuatro cursos. Tu entrada es [index_teacher.html](https://seachad.github.io/CURSO_IA_GEMA/index_teacher.html): reúne todo lo tuyo y ninguna página de alumnos enlaza a ella. A los alumnos dales la [página de los cursos](https://seachad.github.io/CURSO_IA_GEMA/) o la del suyo.
 
 | Curso | Para quién | Duración | Presentación | Cómo darlo |
 | --- | --- | --- | --- | --- |

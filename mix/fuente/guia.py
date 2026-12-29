@@ -35,7 +35,7 @@ def pagina(carpeta):
 <title>{tit}</title><link rel="icon" href="{raiz}img/dron.svg">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{css}"><style>{CSS}</style></head><body>
-<nav aria-label="Guías"><a href="{raiz or "./"}">Todos los cursos</a>{otra}<a href="{raiz}mix/ensayo.html">Ensayo: mix</a><a href="{raiz}dia-a-dia/ensayo-adultos.html">Ensayo: adultos</a><a href="{raiz}dia-a-dia/ensayo-adolescentes.html">Ensayo: adolescentes</a><a href="{raiz}ensayo-essentials.html">Ensayo: IA Essentials</a><a href="{raiz}kahoots.html">Kahoots</a></nav>
+<nav aria-label="Guías"><a href="{raiz}index_teacher.html">Entrada del profesor</a>{otra}<a href="{raiz}mix/ensayo.html">Ensayo: mix</a><a href="{raiz}dia-a-dia/ensayo-adultos.html">Ensayo: adultos</a><a href="{raiz}dia-a-dia/ensayo-adolescentes.html">Ensayo: adolescentes</a><a href="{raiz}ensayo-essentials.html">Ensayo: IA Essentials</a><a href="{raiz}kahoots.html">Kahoots</a></nav>
 <main class="b">
 {h}
 </main></body></html>

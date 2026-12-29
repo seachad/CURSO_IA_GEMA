@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="dia.css">
 </head>
 <body class="mayor">
-<!-- version --><div id="ver" data-v="1" data-f="dia-a-dia/adultos.html" data-raiz="../" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 1 · 29/12/2026, 17:51 · <span>Comprobando…</span> · <a href="../versiones.html" style="color:#ffd166">Ver todas</a></div>
+<!-- version --><div id="ver" data-v="2" data-f="dia-a-dia/adultos.html" data-raiz="../" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 2 · 29/12/2026, 19:29 · <span>Comprobando…</span></div>
 <div id="ver-aviso" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:auto;background:#ffd166;color:#1c2340;border:3px solid #c2341d;border-radius:8px;padding:14px 18px;font:16px/1.4 Verdana,sans-serif"><b></b> <button type="button" style="min-height:44px;margin-top:8px;padding:8px 18px;border:0;border-radius:6px;background:#1c2340;color:#fff;font:700 16px Verdana,sans-serif;cursor:pointer">Abrir la última</button></div>
 <script>(function(){var c=document.getElementById('ver'),e=c.querySelector('span'),a=document.getElementById('ver-aviso'),mia=+c.dataset.v;
 function mira(){fetch(c.dataset.raiz+'versiones.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
@@ -25,7 +25,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
     <div>
       <h1>IA para el día a día: quítate un lío de encima en una hora</h1>
       <p>Papeles, compra, reclamaciones, tarifas, viajes o agenda. Elige uno y sal de aquí con una IA que ya conoce tu caso y te ayuda con él.</p>
-      <div class="fila"><a class="btn" href="#ideas">Empezar</a><a class="btn claro" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adultos.pptx" target="_blank" rel="noopener">Abrir la presentación</a><a class="btn claro" href="ia-dia-a-dia-adultos.pptx" download>Descargar la presentación</a></div>
+      <div class="fila"><a class="btn" href="#ideas">Empezar</a></div>
       <p class="nota">Necesitas un portátil y una cuenta gratuita de ChatGPT o de Claude. No hace falta saber de informática.</p>
     </div>
     <div class="demo">
@@ -50,10 +50,8 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
   <p class="min">Antes de empezar: 8 minutos</p>
   <h2>Las IA de hoy</h2>
   <p><b>Se juega con Kahoot:</b> abre <a href="https://kahoot.it">kahoot.it</a> en el móvil, escribe el PIN que verás en pantalla y ponte un mote. No hace falta cuenta.</p>
-  <div class="dos"><div><h3>Ya pueden</h3><ul><li>Crear un vídeo con sonido a partir de una descripción.</li><li>Escuchar un audio y notar el tono de quien habla.</li><li>Manejar un ordenador: abrir programas y hacer clic.</li><li>Trabajar varias horas seguidas en un solo encargo.</li></ul><p class="nota">Casi todo esto pide un plan de pago.</p></div><div><h3>Todavía no pueden</h3><ul><li>Saber qué hay en tu nevera sin que se lo digas.</li><li>Avisarte siempre que se equivoca.</li></ul></div></div>
   <p><b>La aplicación</b> es donde escribes. <b>El modelo</b> es la IA que te contesta por dentro. Estos modelos se llaman LLM, «grandes modelos de lenguaje».</p>
-  <dl><div><dt>ChatGPT</dt><dd>De OpenAI. Modelo gratis: <b>Luna</b>. Más capaces, de pago: <b>GPT-6.2 Sol y GPT-6.3 Astra</b>. La más conocida.</dd></div><div><dt>Claude</dt><dd>De Anthropic. Modelo gratis: <b>Sonnet 5.6</b>. Más capaces, de pago: <b>Opus 5.6 y Fable 5.2</b>. Escribir, programar y encargos largos. Solo para mayores de 18.</dd></div><div><dt>Gemini</dt><dd>De Google. Modelo gratis: <b>lo elige la aplicación, por ejemplo Helium</b>. Más capaces, de pago: <b>Gemini 4 Neon y Gemini 4 Carbon</b>. Conectada con el buscador, Gmail y Android.</dd></div><div><dt>Otras</dt><dd>Copilot (Microsoft), dentro de Windows y Office, con modelos de varias empresas; Meta AI (Meta), modelo Muse Spark; Grok (xAI), modelo Grok 4.7; Mistral (Francia), modelos Large 4 y Mistral 5; DeepSeek (China), modelos V4 Pro y V4.1 Flash.</dd></div></dl>
-  <p class="nota" style="margin-top:18px">Comprobado el 29 de diciembre de 2026. Los nombres cambian a menudo.</p>
+  <p class="nota">Las respuestas se comentan en pantalla.</p>
 </section>
 <!-- /hoy -->
 <section class="b" id="ideas">
