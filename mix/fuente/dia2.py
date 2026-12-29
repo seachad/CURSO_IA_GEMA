@@ -41,7 +41,7 @@ for c, v in CURSOS.items():
         barra += f'<li class="reto" style="--m:{d}"><a href="#{k}"><b>{m}</b>{nom}</a></li>'; nav += f'<a href="#{k}">{n}. {nom}</a>'; m += d
     textos = ''.join(f'<h3>{t}</h3>{copia(x, "largo")}' for t, x in LLEVAR if any(p in t for p in v['llevar']))
     cuerpo = f'''<header class="b"><h1>{v["t"]}</h1><p>{v["d"]}</p><div class="fila"><a class="btn" href="#r2">Empezar</a><a class="btn claro" href="{c}.html">Ir a la primera sesión</a><a class="btn claro" href="ia-dia-a-dia-{c}-2.pptx" download>Descargar la presentación</a></div><p class="nota">{v["nota"]} Uno teclea y el otro vigila; cambiad en cada ejercicio.</p>{barra}</ol></header>
-<nav aria-label="Secciones">{nav}<a href="#llevar">Para llevar</a></nav><main>{secs}<section class="b suave" id="llevar"><h2>Textos para llevar</h2>{textos}</section></main>
+<nav aria-label="Secciones"><a href="../">Todos los cursos</a>{nav}<a href="#llevar">Para llevar</a></nav><main>{secs}<section class="b suave" id="llevar"><h2>Textos para llevar</h2>{textos}</section></main>
 <footer class="b nota"><p>IA para el día a día, curso para {c}. Los datos son inventados. Página revisada el 29 de diciembre de 2026.</p></footer>'''
     cuerpo = cuerpo.replace('El que vigila', 'Quien vigila')
     (DIA / f'{c}-2.html').write_text(pagina(v['t'], v['d'], B.enlaza(cuerpo)), encoding='utf-8')

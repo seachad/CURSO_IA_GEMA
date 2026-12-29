@@ -47,7 +47,7 @@ cuerpo = f'''<header class="b" id="arranque"><div class="dos"><div>
 <p class="nota">Hace falta un ordenador o un móvil por equipo y una cuenta gratuita de ChatGPT. Los adultos también pueden usar Claude o Gemini.</p></div>
 <div><div class="equipo"><div class="ad"><b>Adulto</b><p>Sabe de facturas, contratos y timos con solera.</p></div><div class="jo"><b>Adolescente</b><p>Sabe de pantallas, juegos y timos recién salidos.</p></div></div>
 <p style="margin-top:20px"><b>En cada reto uno teclea y el otro vigila.</b> Después cambiáis. El que vigila manda: si algo no le cuadra, se para y se comprueba.</p></div></div></header>
-<nav aria-label="Secciones"><a href="#puede">¿Puede?</a><a href="#quien">Quién es quién</a><a href="#r1">1. Regalo</a><a href="#r2">2. Timos</a><a href="#r3">3. Banco</a><a href="#r4">4. Análisis</a><a href="#r5">5. Agente</a><a href="#r6">6. Lo tuyo</a><a href="#cierre">Cierre</a><a href="#x1">Extras</a><a href="#llevar">Para llevar</a></nav>
+<nav aria-label="Secciones"><a href="../">Todos los cursos</a><a href="#puede">¿Puede?</a><a href="#quien">Quién es quién</a><a href="#r1">1. Regalo</a><a href="#r2">2. Timos</a><a href="#r3">3. Banco</a><a href="#r4">4. Análisis</a><a href="#r5">5. Agente</a><a href="#r6">6. Lo tuyo</a><a href="#cierre">Cierre</a><a href="#x1">Extras</a><a href="#llevar">Para llevar</a></nav>
 <main>
 <section class="b suave"><h2>El plan</h2><p>El número es el minuto en que empieza cada parte. Los retos van en amarillo. Abre un chat nuevo en cada uno.</p>{plan}</section>
 ''' + sec('puede', '¿Puede o no puede?', '<p>En pie quien crea que la IA ya puede hacerlo. Sentado quien crea que no. Después se abre la respuesta.</p><ul class="puede">' +
