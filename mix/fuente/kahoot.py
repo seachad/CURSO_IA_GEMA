@@ -1,4 +1,4 @@
-"""python3 kahoot.py: genera ../kahoot/*.xlsx con el formato de la plantilla de Kahoot (pip install openpyxl)"""
+"""python3 kahoot.py: genera ../kahoot/: un PDF por kahoot, para «PDF to kahoot», y un .xlsx con la plantilla de Kahoot (pip install openpyxl reportlab)"""
 from pathlib import Path
 from textos import PUEDE, QUIZ, MENSAJES
 SN, TFD, IAS = ['Sí', 'No'], ['Timo', 'Fiable', 'Depende'], ['ChatGPT', 'Claude', 'Gemini']
@@ -61,4 +61,16 @@ def genera():
             for j, v in enumerate([i, q, *rs, *[None] * (4 - len(rs)), s, ok], 1): w.cell(8 + i, j, v)
         for c, a in zip('ABCDEFGH', (5, 70, 26, 26, 26, 26, 18, 18)): w.column_dimensions[c].width = a
         wb.save(D / f'{nombre}.xlsx')
-if __name__ == '__main__': genera(); print([len(k[2]) for k in KAHOOTS + OTROS_K])
+def pdfs():
+    from html import escape
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle as E
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, KeepTogether, Spacer
+    D = Path(__file__).resolve().parent.parent / 'kahoot'
+    T, N, B = E('t', fontName='Helvetica-Bold', fontSize=18, leading=24, spaceAfter=8), E('n', fontName='Helvetica', fontSize=12, leading=17), E('b', fontName='Helvetica-Bold', fontSize=12, leading=17)
+    for nombre, titulo, ps in KAHOOTS + OTROS_K:
+        c = [Paragraph(escape(titulo), T), Paragraph(f'Son {len(ps)} preguntas ya escritas, con una sola respuesta correcta. Úsalas tal cual, en este orden, sin cambiarlas ni añadir otras.', N), Spacer(1, 12)]
+        for i, (q, rs, ok, s) in enumerate(ps, 1):
+            c.append(KeepTogether([Paragraph(f'{i}. {escape(q)}', B)] + [Paragraph(f'{"ABCD"[j]}) {escape(r)}', N) for j, r in enumerate(rs)] + [Paragraph(f'Respuesta correcta: {"ABCD"[ok - 1]}) {escape(rs[ok - 1])}. Tiempo: {s} segundos.', N), Spacer(1, 12)]))
+        SimpleDocTemplate(str(D / f'{nombre}.pdf'), pagesize=A4, title=titulo, author='', invariant=1).build(c)
+if __name__ == '__main__': genera(); pdfs(); print([len(k[2]) for k in KAHOOTS + OTROS_K])

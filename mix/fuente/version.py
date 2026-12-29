@@ -1,5 +1,5 @@
 """python3 version.py: pone la versión en cada página y presentación, y actualiza versiones.json y versiones.html.
-Se ejecuta solo al acabar build.py, ppt.py, dia2.py y guia.py. Si editas a mano un .html o un .pptx, ejecútalo tú.
+Se ejecuta solo al acabar build.py, ppt.py, dia2.py, hojas.py y guia.py. Si editas a mano un .html o un .pptx, ejecútalo tú.
 La versión sube 1 cuando el contenido cambia respecto a lo publicado (origin/main)."""
 import base64, hashlib, io, json, re, subprocess, zipfile
 from datetime import datetime
@@ -9,7 +9,7 @@ R = Path(__file__).resolve().parents[2]
 WEB = 'https://seachad.github.io/CURSO_IA_GEMA/'
 COSAS = [
  ('IA mix', [('mix/ia-mix.pptx', 'Presentación'), ('mix/ensayo.html', 'Hoja de ensayo'), ('mix/index.html', 'Página de los alumnos')]),
- ('Para quien da la clase', [('guia.html', 'Guía de todos los cursos'), ('dia-a-dia/guia.html', 'Guía de adultos y adolescentes'), ('kahoots.html', 'Los kahoots')]),
+ ('Para quien da la clase', [('dia-a-dia/ensayo-adultos.html', 'Hoja de ensayo de adultos'), ('dia-a-dia/ensayo-adolescentes.html', 'Hoja de ensayo de adolescentes'), ('ensayo-essentials.html', 'Hoja de ensayo de IA Essentials'), ('guia.html', 'Guía de todos los cursos'), ('dia-a-dia/guia.html', 'Guía de adultos y adolescentes'), ('kahoots.html', 'Los kahoots')]),
  ('Adultos', [('dia-a-dia/ia-dia-a-dia-adultos.pptx', 'Presentación, sesión 1'), ('dia-a-dia/adultos.html', 'Página, sesión 1'), ('dia-a-dia/ia-dia-a-dia-adultos-2.pptx', 'Presentación, sesión 2'), ('dia-a-dia/adultos-2.html', 'Página, sesión 2')]),
  ('Adolescentes', [('dia-a-dia/ia-dia-a-dia-adolescentes.pptx', 'Presentación, sesión 1'), ('dia-a-dia/adolescentes.html', 'Página, sesión 1'), ('dia-a-dia/ia-dia-a-dia-adolescentes-2.pptx', 'Presentación, sesión 2'), ('dia-a-dia/adolescentes-2.html', 'Página, sesión 2')]),
  ('IA Essentials', [('material/ia-essentials.pptx', 'Presentación'), ('essentials.html', 'Página, sesión 1'), ('equipo.html', 'Página, sesión 2')]),

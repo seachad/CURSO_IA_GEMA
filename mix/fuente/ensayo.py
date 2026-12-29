@@ -118,3 +118,11 @@ for k, x in dict(r1='Diapositiva 7. Después, la página de los alumnos para rel
   r6='Diapositiva 17. Después, la página de los alumnos y ChatGPT.' + lanza('3-final', 'Al acabar el reto, si hay tiempo'), x1='La página de los alumnos y ChatGPT.', x2='La página de los alumnos y ChatGPT.').items(): ENSAYO[k]['comparte'] = x
 TITULOS = dict(r1='Reto 1: el regalo', r2='Reto 2: ¿timo o no?', r3='Reto 3: el banco', r4='Reto 4: el análisis', r5='Reto 5: el agente', r6='Reto 6: lo tuyo', x1='Extra: el sábado imposible', x2='Extra: el que sabe corrige')
 TARDE = dict(arranque='Quédate con «La IA da para mucho más» y «Qué espero que os llevéis»', puede='Solo cuatro frases', quien='Quita el juego de los nombres', r1='Hazlo solo tú, sin esperar a los demás', r2='Votad solo los mensajes 1, 3, 5 y 6', r3='Haz la segunda parte solo tú', pausa='No la quites', r4='Hazlo solo tú y abre una sola fuente', r5='Quita la prueba con el chat normal', r6='No lo recortes', cierre='Que hablen solo tres personas')
+
+# ---------- Kahoot para todos los cursos (kahoots.html y hojas de ensayo). El mix ya tiene los suyos creados
+CREAR_PDF = nums(
+ 'Descarga el <b>PDF</b> del kahoot.', 'Entra en <a href="https://create.kahoot.it">create.kahoot.it</a>, pulsa <b>Crear</b> (<i>Create</i>) y elige <b>PDF to kahoot</b>. Sube el PDF.',
+ '<b>Revisa todas las preguntas.</b> Kahoot puede cambiar el título, el texto o el orden. Compáralas con las tablas de abajo, mira que esté marcada la respuesta correcta y borra las que haya añadido.',
+ '<b>Mira las fotos.</b> Las que llevan una estrella verde son de pago. Quítalas o cámbialas por otras.',
+ '<b>Pulsa Guardar</b> (<i>Save</i>). Hasta entonces es un borrador y no aparece <b>Host live</b>, el botón para jugar en directo.',
+ 'Ponle un título que reconozcas y guárdalo en tu carpeta.', 'Haz una prueba: pulsa <b>Host live</b> y entra desde tu móvil en <b>kahoot.it</b>.') + '<p class="nota">También tienes cada kahoot en Excel (.xlsx). Se importa desde un kahoot en blanco, con «Añadir pregunta» e «Importar hoja de cálculo». Los nombres de los botones pueden variar.</p>'
