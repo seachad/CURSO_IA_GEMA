@@ -4,7 +4,7 @@ Hay cuatro cursos. Todos están en la [página de entrada](https://seachad.githu
 
 | Curso | Para quién | Duración | Presentación | Cómo darlo |
 | --- | --- | --- | --- | --- |
-| **Mix** | Adultos y adolescentes juntos | 1 h 50 min, con pausa | [PPT](mix/ia-mix.pptx) | [Más abajo](#mix-adultos-y-adolescentes-juntos) y [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html) |
+| **Mix** | Adultos y adolescentes juntos, por videollamada | 1 h 50 min, con pausa | [PPT](mix/ia-mix.pptx) | [Más abajo](#mix-adultos-y-adolescentes-juntos) y [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html) |
 | **Adultos** | Solo adultos | 1 h y, si quieres, otra de 1 h | [Sesión 1](dia-a-dia/ia-dia-a-dia-adultos.pptx) y [sesión 2](dia-a-dia/ia-dia-a-dia-adultos-2.pptx) | [Guía del día a día](dia-a-dia/GUION.md) |
 | **Adolescentes** | Solo adolescentes | 1 h y, si quieres, otra de 45 min | [Sesión 1](dia-a-dia/ia-dia-a-dia-adolescentes.pptx) y [sesión 2](dia-a-dia/ia-dia-a-dia-adolescentes-2.pptx) | [Guía del día a día](dia-a-dia/GUION.md) |
 | **IA Essentials** | Quien quiere hacer juegos y webs | 1 h y otra de 45 min | [PPT](material/ia-essentials.pptx) | [Más abajo](#ia-essentials) |
@@ -21,27 +21,31 @@ El mix ya incluye los ejercicios de las segundas sesiones de adultos y adolescen
 
 ## Mix: adultos y adolescentes juntos
 
-La [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html) es tu guía completa: los textos para copiar, lo que debería salir, cómo enseñarlo y qué hacer si falla. Contiene las soluciones, así que no la proyectes. Los alumnos usan la [página del mix](https://seachad.github.io/CURSO_IA_GEMA/mix/).
+La [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html) es tu guía completa: los textos para copiar, lo que debería salir, cómo enseñarlo y qué hacer si falla. Contiene las soluciones, así que no la compartas en pantalla: tenla en otra pantalla, en el móvil o impresa. También explica cómo preparar la videollamada y qué compartir en cada reto. Los alumnos usan la [página del mix](https://seachad.github.io/CURSO_IA_GEMA/mix/).
 
 **Prepara además**
 
-- [ ] Forma parejas de un adulto y un adolescente, o tríos con al menos uno de cada. Un dispositivo por equipo. Uno teclea, el otro vigila, y se turnan.
+- [ ] Haz dos equipos: adultos y adolescentes. En cada reto uno manda y el otro vigila, por el chat de la llamada.
+- [ ] Ten a mano el enlace del mix para pegarlo en el chat al empezar y después de la pausa.
+- [ ] Haz una prueba de pantalla compartida con alguien: letra grande, sin avisos y sin tus conversaciones a la vista.
 - [ ] Instala el agente del reto 5 en tu ordenador: Claude para Windows con plan de pago, o ChatGPT para Windows, que con cuenta gratuita tiene un uso limitado.
 - [ ] Descarga la [carpeta de prueba](mix/datos/carpeta-desordenada.zip), extráela y ensaya el reto. Vuelve a extraerla antes de la clase.
 - [ ] Guarda una captura de cada resultado bueno, por si algo falla.
 
 | Minuto | Qué se hace | Diapositivas | Si vas tarde |
 | --- | --- | --- | --- |
-| 0 a 7 | ¿Puede o no puede?: de pie o sentados | 1 a 4 | Solo cuatro frases |
+| 0 a 7 | ¿Puede o no puede?: SÍ o NO en el chat | 1 a 4 | Solo cuatro frases |
 | 7 a 14 | Quién es quién: aplicaciones y modelos | 5 y 6 | Quita el juego de los nombres |
-| 14 a 23 | Reto 1: el regalo, con y sin contexto | 7 | Hazlo tú en el proyector |
+| 14 a 23 | Reto 1: el regalo, con y sin contexto | 7 | Hazlo solo tú, sin esperar a los demás |
 | 23 a 34 | Reto 2: ¿timo o no? | 8 y 9 | Votad solo los mensajes 1, 3, 5 y 6 |
-| 34 a 54 | Reto 3: suscripciones y gastos del banco | 10 y 11 | Haz la segunda parte tú en el proyector |
+| 34 a 54 | Reto 3: suscripciones y gastos del banco | 10 y 11 | Haz la segunda parte solo tú |
 | 54 a 59 | Pausa. Deja listo el agente | 12 | No la quites |
-| 59 a 74 | Reto 4: entender un análisis médico | 13 y 14 | Hazlo tú y abrid una sola fuente |
+| 59 a 74 | Reto 4: entender un análisis médico | 13 y 14 | Hazlo solo tú y abre una sola fuente |
 | 74 a 89 | Reto 5: el agente que ordena la carpeta | 15 y 16 | Quita la prueba con el chat normal |
-| 89 a 104 | Reto 6: un problema de cada equipo | 17 | No lo recortes |
-| 104 a 110 | Una frase por equipo | 18 | Que hablen solo tres equipos |
+| 89 a 104 | Reto 6: un problema de cada uno, o el más votado en pantalla | 17 | No lo recortes |
+| 104 a 110 | Una frase cada uno | 18 | Solo por el chat |
+
+Vale igual si los asistentes hacen los retos a la vez o si solo miran: tú haces cada uno en pantalla con lo que decidan.
 
 Quedan 10 minutos de margen hasta las dos horas. Si sobra tiempo, la página tiene dos retos extra: el sábado imposible y el que sabe corrige a la IA.
 
