@@ -23,6 +23,8 @@ for (const f of todos('[data-form]')) {
   const pinta = () => pres.forEach(p => { p.textContent = p.molde.replace(/\{(\w+)\}/g, (m, k) => { const c = f.querySelector(`[name=${k}]`); return c ? c.value.trim() || c.dataset.hueco : m; }); });
   f.oninput = pinta; f.onchange = pinta; pinta();
 }
+// Casillas guardadas. Van antes del reto 6, que lee una de ellas
+for (const c of todos('.hecho input')) { c.checked = leer(c.id) === '1'; c.onchange = () => guardar(c.id, c.checked ? '1' : '0'); }
 // Reto 6
 if (window.CASOS) {
   const caso = id => { const c = CASOS.find(x => x.id === id) || CASOS[0]; $('caso-' + c.id).checked = true; guardar('caso', c.id);
@@ -31,5 +33,3 @@ if (window.CASOS) {
   $('casos').onchange = e => caso(e.target.name === 'caso' ? e.target.value : document.querySelector('[name=caso]:checked').value);
   caso(leer('caso'));
 }
-// Hoja de ensayo: recuerda lo que ya está probado
-for (const c of todos('.hecho input')) { c.checked = leer(c.id) === '1'; c.onchange = () => guardar(c.id, c.checked ? '1' : '0'); }
