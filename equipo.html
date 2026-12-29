@@ -19,7 +19,7 @@
 </style>
 </head>
 <body>
-<!-- version --><div id="ver" data-v="4" data-f="equipo.html" data-raiz="" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 4 · 29/12/2026, 19:32 · <span>Comprobando…</span></div>
+<!-- version --><div id="ver" data-v="5" data-f="equipo.html" data-raiz="" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 5 · 29/12/2026, 20:37 · <span>Comprobando…</span></div>
 <div id="ver-aviso" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:auto;background:#ffd166;color:#1c2340;border:3px solid #c2341d;border-radius:8px;padding:14px 18px;font:16px/1.4 Verdana,sans-serif"><b></b> <button type="button" style="min-height:44px;margin-top:8px;padding:8px 18px;border:0;border-radius:6px;background:#1c2340;color:#fff;font:700 16px Verdana,sans-serif;cursor:pointer">Abrir la última</button></div>
 <script>(function(){var c=document.getElementById('ver'),e=c.querySelector('span'),a=document.getElementById('ver-aviso'),mia=+c.dataset.v;
 function mira(){fetch(c.dataset.raiz+'versiones.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
@@ -40,7 +40,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
     <li><h3>tester</h3><b>pruebas.md</b></li>
   </ol>
 </header>
-<nav aria-label="Secciones"><a href="index.html">Todos los cursos</a><a href="essentials.html">Sesión 1</a><a href="#plan">Plan</a><a href="#memoria">Memoria</a><a href="#modelos">Modelos</a><a href="#practica">Práctica</a><a href="#codex">Subagentes de verdad</a><a href="#cierre">Cierre</a></nav>
+<nav aria-label="Secciones"><a href="index.html" target="_blank" rel="noopener">Todos los cursos</a><a href="essentials.html" target="_blank" rel="noopener">Sesión 1</a><a href="#plan">Plan</a><a href="#memoria">Memoria</a><a href="#modelos">Modelos</a><a href="#practica">Práctica</a><a href="#codex">Subagentes de verdad</a><a href="#cierre">Cierre</a></nav>
 <main>
 <section class="b" id="plan">
   <h2>Los 45 minutos, de un vistazo</h2>
@@ -162,14 +162,14 @@ Dámelo en un único bloque de código.</pre></div></li>
       <div class="copia"><pre>Sigue AGENTS.md y usa los subagentes planner, planner_critic, programmer y tester para añadir un jefe final que aparezca a los 100 puntos y aguante 5 disparos. Enséñame el plan antes de programar.</pre></div>
     </div>
   </div>
-  <p class="nota">La cuenta gratuita incluye Codex de forma limitada, <a href="https://learn.chatgpt.com/docs/pricing">solo con GPT-6 Luna en la aplicación de ordenador</a>, y puede que aún no esté disponible para todos. Para usar un modelo distinto en cada papel hace falta un plan de pago. Puedes leer más en la <a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">guía de subagentes de OpenAI</a>.</p>
+  <p class="nota">La cuenta gratuita incluye Codex de forma limitada, <a href="https://learn.chatgpt.com/docs/pricing" target="_blank" rel="noopener">solo con GPT-6 Luna en la aplicación de ordenador</a>, y puede que aún no esté disponible para todos. Para usar un modelo distinto en cada papel hace falta un plan de pago. Puedes leer más en la <a href="https://learn.chatgpt.com/docs/agent-configuration/subagents" target="_blank" rel="noopener">guía de subagentes de OpenAI</a>.</p>
 </section>
 
 <section class="b azul" id="cierre">
   <p class="min">Minutos 42 a 45</p>
   <h2>¿Ha merecido la pena?</h2>
   <ul><li>¿Qué fallo encontró el planner_critic que tú no habías visto?</li><li>¿Se equivocó algún papel? ¿Cómo lo descubriste?</li><li>¿Lo habría hecho igual de bien una sola IA?</li></ul>
-  <h3 style="margin-top:28px">Repaso con Kahoot, si queda tiempo</h3><p><b>Se juega con Kahoot:</b> abre <a href="https://kahoot.it">kahoot.it</a> en el móvil, escribe el PIN que verás en pantalla y ponte un mote. No hace falta cuenta.</p><p>Seis preguntas sobre lo que has hecho hoy.</p>
+  <h3 style="margin-top:28px">Repaso con Kahoot, si queda tiempo</h3><p><b>Se juega con Kahoot:</b> abre <a href="https://kahoot.it" target="_blank" rel="noopener">kahoot.it</a> en el móvil, escribe el PIN que verás en pantalla y ponte un mote. No hace falta cuenta.</p><p>Seis preguntas sobre lo que has hecho hoy.</p>
 </section>
 </main>
 <footer class="b"><p>IA Essentials, sesión 2. Los modelos y los planes cambian a menudo; esta guía se revisó el 27 de diciembre de 2026.</p></footer>

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<!-- version --><div id="ver" data-v="4" data-f="essentials.html" data-raiz="" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 4 · 29/12/2026, 19:32 · <span>Comprobando…</span></div>
+<!-- version --><div id="ver" data-v="5" data-f="essentials.html" data-raiz="" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 5 · 29/12/2026, 20:37 · <span>Comprobando…</span></div>
 <div id="ver-aviso" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:auto;background:#ffd166;color:#1c2340;border:3px solid #c2341d;border-radius:8px;padding:14px 18px;font:16px/1.4 Verdana,sans-serif"><b></b> <button type="button" style="min-height:44px;margin-top:8px;padding:8px 18px;border:0;border-radius:6px;background:#1c2340;color:#fff;font:700 16px Verdana,sans-serif;cursor:pointer">Abrir la última</button></div>
 <script>(function(){var c=document.getElementById('ver'),e=c.querySelector('span'),a=document.getElementById('ver-aviso'),mia=+c.dataset.v;
 function mira(){fetch(c.dataset.raiz+'versiones.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
@@ -32,7 +32,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
   </div>
 </header>
 <nav aria-label="Secciones">
-  <a href="index.html">Todos los cursos</a><a href="#plan">Plan</a><a href="#conceptos">Conceptos</a><a href="#instrucciones">Instrucciones</a><a href="#juego">Tu juego</a><a href="#probador">Probador</a><a href="#relevo">Relevo</a><a href="#skill">Tu skill</a><a href="#web">Tu web</a><a href="#cierre">Cierre</a><a href="#despues">Después</a><a href="equipo.html">Sesión 2</a>
+  <a href="index.html" target="_blank" rel="noopener">Todos los cursos</a><a href="#plan">Plan</a><a href="#conceptos">Conceptos</a><a href="#instrucciones">Instrucciones</a><a href="#juego">Tu juego</a><a href="#probador">Probador</a><a href="#relevo">Relevo</a><a href="#skill">Tu skill</a><a href="#web">Tu web</a><a href="#cierre">Cierre</a><a href="#despues">Después</a><a href="equipo.html" target="_blank" rel="noopener">Sesión 2</a>
 </nav>
 <main>
 <section class="b" id="plan">
@@ -66,7 +66,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
       <div id="precios"></div>
     </div>
   </div>
-  <p class="nota">Es un cálculo aproximado: 4 letras por token y respuestas de 4.000 tokens, sin descuentos por texto repetido. Precios de OpenAI <a href="https://developers.openai.com/api/docs/pricing">consultados el 27 de diciembre de 2026</a>, en dólares. El límite de 27.000 tokens de contexto es el del modo Instant de <a href="https://chatgpt.com/pricing/">ChatGPT gratuito</a>. Todo esto cambia a menudo.</p>
+  <p class="nota">Es un cálculo aproximado: 4 letras por token y respuestas de 4.000 tokens, sin descuentos por texto repetido. Precios de OpenAI <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">consultados el 27 de diciembre de 2026</a>, en dólares. El límite de 27.000 tokens de contexto es el del modo Instant de <a href="https://chatgpt.com/pricing/" target="_blank" rel="noopener">ChatGPT gratuito</a>. Todo esto cambia a menudo.</p>
 </section>
 
 <section class="b" id="instrucciones">
@@ -187,7 +187,7 @@ Antes de cambiar nada:
 <section class="b panel" id="dosias">
   <h2>Pon a dos IAs a trabajar juntas</h2>
   <p>Dos chats no se ven entre ellos. Se comunican como dos personas que se dejan una nota: una escribe un archivo y la otra lo lee. <b>Tú eres quien lleva la nota y quien decide.</b></p>
-  <p>El relevo sirve para pasar el trabajo una vez. Si varias IAs van a seguir en el mismo proyecto durante días, necesitáis una <a href="equipo.html#memoria">memoria compartida</a>: lo verás en la sesión 2.</p>
+  <p>El relevo sirve para pasar el trabajo una vez. Si varias IAs van a seguir en el mismo proyecto durante días, necesitáis una <a href="equipo.html#memoria" target="_blank" rel="noopener">memoria compartida</a>: lo verás en la sesión 2.</p>
   <p>La segunda IA puede ser otro chat de tu ChatGPT. Dale a cada una un papel distinto: una construye y la otra revisa.</p>
   <ol class="pasos">
     <li><h3>La IA que revisa busca fallos</h3><p>Abre otro chat y pega ahí el mensaje.</p>
@@ -255,7 +255,7 @@ Debe tener:
 - un apartado "Cómo lo hice" con 2 frases
 Usa los mismos colores que el juego: [colores].
 Debe verse bien en el móvil. No inventes opiniones ni premios.</pre></div>
-      <p><a href="ejemplos/web.html">Ver la web de ejemplo</a></p>
+      <p><a href="ejemplos/web.html" target="_blank" rel="noopener">Ver la web de ejemplo</a></p>
     </div>
   </div>
 </section>
@@ -267,15 +267,15 @@ Debe verse bien en el móvil. No inventes opiniones ni premios.</pre></div>
     <div><h3>Cada uno, 30 segundos</h3><ul><li>Enseña tu juego.</li><li>Cuenta qué falló y cómo lo arreglaste.</li><li>Di qué cambiarías después.</li></ul></div>
     <div><h3>Tres normas para siempre</h3><ul><li><b>Compruébalo.</b> La IA puede sonar muy segura y estar equivocada.</li><li><b>Protege tus datos.</b> No pegues contraseñas, direcciones ni fotos o datos de otras personas.</li><li><b>Sé honesto.</b> Di que has usado IA y respeta las normas de tu instituto.</li></ul></div>
   </div>
-  <h3 style="margin-top:28px">Repaso con Kahoot, si queda tiempo</h3><p><b>Se juega con Kahoot:</b> abre <a href="https://kahoot.it">kahoot.it</a> en el móvil, escribe el PIN que verás en pantalla y ponte un mote. No hace falta cuenta.</p><p>Siete preguntas sobre lo que has hecho hoy.</p>
+  <h3 style="margin-top:28px">Repaso con Kahoot, si queda tiempo</h3><p><b>Se juega con Kahoot:</b> abre <a href="https://kahoot.it" target="_blank" rel="noopener">kahoot.it</a> en el móvil, escribe el PIN que verás en pantalla y ponte un mote. No hace falta cuenta.</p><p>Siete preguntas sobre lo que has hecho hoy.</p>
 </section>
 
 <section class="b panel" id="despues">
   <h2>Para después de la clase</h2>
-  <p><b>Siguiente nivel:</b> en la <a href="equipo.html">sesión 2</a> montas un equipo de IAs.</p>
+  <p><b>Siguiente nivel:</b> en la <a href="equipo.html" target="_blank" rel="noopener">sesión 2</a> montas un equipo de IAs.</p>
   <div class="dos alto">
     <div><h3>Publica tu juego en internet</h3>
-      <ol><li>Crea una cuenta en <a href="https://github.com">GitHub</a> y un repositorio <b>público</b>.</li><li>Sube index.html y juego.html con <b>Add file</b> y <b>Upload files</b>.</li><li>Entra en <b>Settings</b> y <b>Pages</b>, elige la rama <b>main</b> y guarda.</li><li>Espera unos minutos y abre la dirección que aparece.</li></ol>
+      <ol><li>Crea una cuenta en <a href="https://github.com" target="_blank" rel="noopener">GitHub</a> y un repositorio <b>público</b>.</li><li>Sube index.html y juego.html con <b>Add file</b> y <b>Upload files</b>.</li><li>Entra en <b>Settings</b> y <b>Pages</b>, elige la rama <b>main</b> y guarda.</li><li>Espera unos minutos y abre la dirección que aparece.</li></ol>
       <p>Lo que publiques lo puede ver cualquiera. Usa un apodo y no pongas tu instituto ni tu ciudad.</p></div>
     <div><h3>Tres retos</h3><ul><li><b>Fácil:</b> añade sonido y un botón para silenciarlo.</li><li><b>Medio:</b> guarda el récord para que siga ahí al volver a abrir el juego.</li><li><b>Difícil:</b> añade un jefe final que aguante cinco disparos.</li></ul>
       <p>Pídele a ChatGPT que te explique el código de tu juego parte por parte. Es la mejor forma de empezar a programar.</p></div>

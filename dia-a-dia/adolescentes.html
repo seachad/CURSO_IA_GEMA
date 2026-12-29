@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="dia.css">
 </head>
 <body class="joven">
-<!-- version --><div id="ver" data-v="3" data-f="dia-a-dia/adolescentes.html" data-raiz="../" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 3 · 29/12/2026, 19:32 · <span>Comprobando…</span></div>
+<!-- version --><div id="ver" data-v="4" data-f="dia-a-dia/adolescentes.html" data-raiz="../" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 4 · 29/12/2026, 20:37 · <span>Comprobando…</span></div>
 <div id="ver-aviso" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:auto;background:#ffd166;color:#1c2340;border:3px solid #c2341d;border-radius:8px;padding:14px 18px;font:16px/1.4 Verdana,sans-serif"><b></b> <button type="button" style="min-height:44px;margin-top:8px;padding:8px 18px;border:0;border-radius:6px;background:#1c2340;color:#fff;font:700 16px Verdana,sans-serif;cursor:pointer">Abrir la última</button></div>
 <script>(function(){var c=document.getElementById('ver'),e=c.querySelector('span'),a=document.getElementById('ver-aviso'),mia=+c.dataset.v;
 function mira(){fetch(c.dataset.raiz+'versiones.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
@@ -37,7 +37,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
     </div>
   </div>
 </header>
-<nav aria-label="Secciones"><a href="../">Todos los cursos</a><a href="#plan">Plan</a><a href="#hoy">Las IA de hoy</a><a href="#ideas">Cinco ideas</a><a href="#elige">Elige</a><a href="#proyecto">Tu proyecto</a><a href="#encargo">El encargo</a><a href="#critica">Segunda IA</a><a href="#comprueba">Comprueba</a><a href="#aprende">Que aprenda</a><a href="#cierre">Cierre</a><a href="#despues">Después</a><a href="adolescentes-2.html">Segunda sesión</a></nav>
+<nav aria-label="Secciones"><a href="../" target="_blank" rel="noopener">Todos los cursos</a><a href="#plan">Plan</a><a href="#hoy">Las IA de hoy</a><a href="#ideas">Cinco ideas</a><a href="#elige">Elige</a><a href="#proyecto">Tu proyecto</a><a href="#encargo">El encargo</a><a href="#critica">Segunda IA</a><a href="#comprueba">Comprueba</a><a href="#aprende">Que aprenda</a><a href="#cierre">Cierre</a><a href="#despues">Después</a><a href="adolescentes-2.html" target="_blank" rel="noopener">Segunda sesión</a></nav>
 <main>
 <section class="b suave" id="plan">
   <h2>La hora, de un vistazo</h2>
@@ -49,7 +49,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
 <section class="b" id="hoy">
   <p class="min">Antes de empezar: 8 minutos</p>
   <h2>Las IA de hoy</h2>
-  <p><b>Se juega con Kahoot:</b> abre <a href="https://kahoot.it">kahoot.it</a> en el móvil, escribe el PIN que verás en pantalla y ponte un mote. No hace falta cuenta.</p>
+  <p><b>Se juega con Kahoot:</b> abre <a href="https://kahoot.it" target="_blank" rel="noopener">kahoot.it</a> en el móvil, escribe el PIN que verás en pantalla y ponte un mote. No hace falta cuenta.</p>
   <p><b>La aplicación</b> es donde escribes. <b>El modelo</b> es la IA que te contesta por dentro. Estos modelos se llaman LLM, «grandes modelos de lenguaje».</p>
   <p class="nota">Las respuestas se comentan en pantalla.</p>
 </section>
@@ -86,7 +86,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
   <h2>Monta tu proyecto</h2>
   
   <ol class="pasos">
-    <li><h3>Crea el proyecto</h3><p>Entra en <a href="https://chatgpt.com">ChatGPT</a>. En la barra lateral, pulsa <b>Nuevo proyecto</b> y ponle el nombre <b data-c="nombre"></b>. Si te deja elegir la memoria, marca <b>solo del proyecto</b>.</p></li>
+    <li><h3>Crea el proyecto</h3><p>Entra en <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>. En la barra lateral, pulsa <b>Nuevo proyecto</b> y ponle el nombre <b data-c="nombre"></b>. Si te deja elegir la memoria, marca <b>solo del proyecto</b>.</p></li>
     <li><h3>Escribe las instrucciones</h3><p>En el proyecto, abre el menú de los tres puntos y entra en la configuración. Pega este texto en <b>Instrucciones</b> y completa el hueco de «Sobre mí».</p><div class="copia"><pre data-p="instrucciones"></pre></div></li>
     <li><h3>Dale tus datos</h3><p>Dentro del proyecto, pulsa para <b>añadir archivos</b> y sube tu archivo, o descarga el ejemplo de arriba y sube ese. La cuenta gratuita permite unas 3 subidas al día y 5 archivos por proyecto: sube solo uno.</p></li>
   </ol>
@@ -161,7 +161,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
     <div><h3>Cada uno, 30 segundos</h3><ul><li>Qué problema ha elegido.</li><li>Qué fallo encontró la segunda IA.</li><li>Qué regla ha guardado.</li></ul>
     <h3>Tres normas para siempre</h3><ul><li><b>Lo que entregas lo escribes tú.</b> Respeta las normas de tu instituto y di que has usado IA.</li><li><b>Comprueba.</b> La IA puede sonar segura y equivocarse.</li><li><b>Si algo te preocupa de verdad,</b> cuéntaselo a una persona de confianza. Una IA no la sustituye.</li></ul></div>
   </div>
-  <h3 style="margin-top:28px">Repaso con Kahoot, si queda tiempo</h3><p><b>Se juega con Kahoot:</b> abre <a href="https://kahoot.it">kahoot.it</a> en el móvil, escribe el PIN que verás en pantalla y ponte un mote. No hace falta cuenta.</p><p>Siete preguntas sobre lo que has hecho hoy.</p>
+  <h3 style="margin-top:28px">Repaso con Kahoot, si queda tiempo</h3><p><b>Se juega con Kahoot:</b> abre <a href="https://kahoot.it" target="_blank" rel="noopener">kahoot.it</a> en el móvil, escribe el PIN que verás en pantalla y ponte un mote. No hace falta cuenta.</p><p>Siete preguntas sobre lo que has hecho hoy.</p>
 </section>
 
 <section class="b suave" id="despues">
@@ -174,10 +174,10 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
   <h3>¿Te da pistas en vez de la respuesta?</h3>
   <p>En las cuentas de menores, ChatGPT puede proponerte el modo estudio, que hace preguntas en lugar de darte la solución. Para preparar un examen viene muy bien.</p>
   <h3>¿Quieres hacer un juego o una web?</h3>
-  <p>Eso está en el otro curso: <a href="../essentials.html">IA Essentials</a>.</p>
+  <p>Eso está en el otro curso: <a href="../essentials.html" target="_blank" rel="noopener">IA Essentials</a>.</p>
 </section>
 </main>
-<footer class="b nota"><p>IA para el día a día, curso para adolescentes. Las ideas de fondo se inspiran en el boletín de <a href="https://ruben.substack.com">Ruben Hassid</a>. Los menús y los límites de ChatGPT cambian a menudo; esta guía se revisó el 29 de diciembre de 2026.</p></footer>
+<footer class="b nota"><p>IA para el día a día, curso para adolescentes. Las ideas de fondo se inspiran en el boletín de <a href="https://ruben.substack.com" target="_blank" rel="noopener">Ruben Hassid</a>. Los menús y los límites de ChatGPT cambian a menudo; esta guía se revisó el 29 de diciembre de 2026.</p></footer>
 <script>
 const CURSO = {
  "id": "adolescentes",

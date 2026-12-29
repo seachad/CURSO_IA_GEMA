@@ -22,7 +22,7 @@ if (/^#(plan|conceptos|instrucciones|juego|probador|relevo|skill|web|cierre|desp
 </style>
 </head>
 <body>
-<!-- version --><div id="ver" data-v="2" data-f="index.html" data-raiz="" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 2 · 29/12/2026, 19:29 · <span>Comprobando…</span></div>
+<!-- version --><div id="ver" data-v="3" data-f="index.html" data-raiz="" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 3 · 29/12/2026, 20:37 · <span>Comprobando…</span></div>
 <div id="ver-aviso" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:auto;background:#ffd166;color:#1c2340;border:3px solid #c2341d;border-radius:8px;padding:14px 18px;font:16px/1.4 Verdana,sans-serif"><b></b> <button type="button" style="min-height:44px;margin-top:8px;padding:8px 18px;border:0;border-radius:6px;background:#1c2340;color:#fff;font:700 16px Verdana,sans-serif;cursor:pointer">Abrir la última</button></div>
 <script>(function(){var c=document.getElementById('ver'),e=c.querySelector('span'),a=document.getElementById('ver-aviso'),mia=+c.dataset.v;
 function mira(){fetch(c.dataset.raiz+'versiones.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
@@ -36,19 +36,19 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
   <p style="margin-bottom:36px">Cuatro cursos prácticos para aprender haciendo. Elige el tuyo.</p>
   <section class="curso">
     <div><h2><span style="background:linear-gradient(90deg,#ffd166 50%,#b9ef5a 50%)">Mix</span></h2><p>Adultos y adolescentes juntos, por videollamada: timos, gastos del banco, un análisis médico y un agente que ordena una carpeta.</p></div>
-    <ul><li><a href="mix/">Abrir el curso</a><small>1 hora y 54 minutos</small></li></ul>
+    <ul><li><a href="mix/" target="_blank" rel="noopener">Abrir el curso</a><small>1 hora y 54 minutos</small></li></ul>
   </section>
   <section class="curso">
     <div><h2><span style="background:#ffd166">Adultos</span></h2><p>IA para los líos de cada día: papeles, compra, reclamaciones, tarifas, viajes, dinero y salud.</p></div>
-    <ul><li><a href="dia-a-dia/adultos.html">Primera sesión</a><small>1 hora: monta tu proyecto</small></li><li><a href="dia-a-dia/adultos-2.html">Segunda sesión</a><small>1 hora: timos, banco, análisis y agente</small></li></ul>
+    <ul><li><a href="dia-a-dia/adultos.html" target="_blank" rel="noopener">Primera sesión</a><small>1 hora: monta tu proyecto</small></li><li><a href="dia-a-dia/adultos-2.html" target="_blank" rel="noopener">Segunda sesión</a><small>1 hora: timos, banco, análisis y agente</small></li></ul>
   </section>
   <section class="curso">
     <div><h2><span style="background:#b9ef5a">Adolescentes</span></h2><p>IA para exámenes, trabajos, planes, ahorro y lo que venga después del instituto.</p></div>
-    <ul><li><a href="dia-a-dia/adolescentes.html">Primera sesión</a><small>1 hora: monta tu proyecto</small></li><li><a href="dia-a-dia/adolescentes-2.html">Segunda sesión</a><small>45 minutos: timos, la paga y agente</small></li></ul>
+    <ul><li><a href="dia-a-dia/adolescentes.html" target="_blank" rel="noopener">Primera sesión</a><small>1 hora: monta tu proyecto</small></li><li><a href="dia-a-dia/adolescentes-2.html" target="_blank" rel="noopener">Segunda sesión</a><small>45 minutos: timos, la paga y agente</small></li></ul>
   </section>
   <section class="curso" style="border-bottom:2px solid var(--tinta)">
     <div><h2><span style="background:#dfe3f5">IA Essentials</span></h2><p>Para quien quiere crear: haz un juego de líneas en 3D y una página web, sin saber programar.</p></div>
-    <ul><li><a href="essentials.html">Primera sesión</a><small>1 hora: tu juego y tu web</small></li><li><a href="equipo.html">Segunda sesión</a><small>45 minutos: un equipo de cuatro IAs</small></li></ul>
+    <ul><li><a href="essentials.html" target="_blank" rel="noopener">Primera sesión</a><small>1 hora: tu juego y tu web</small></li><li><a href="equipo.html" target="_blank" rel="noopener">Segunda sesión</a><small>45 minutos: un equipo de cuatro IAs</small></li></ul>
   </section>
 </main>
 </body>
