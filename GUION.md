@@ -19,6 +19,15 @@ El mix ya incluye los ejercicios de las segundas sesiones de adultos y adolescen
 - [ ] Prueba la wifi y ten descargados la presentación y los ejemplos.
 - [ ] En clase, solo datos inventados. Los reales, en casa y sin datos personales.
 
+## Las votaciones, con Kahoot
+
+Todos los cursos votan y repasan con Kahoot. En la [página de los kahoots](https://seachad.github.io/CURSO_IA_GEMA/kahoots.html) están los siete archivos para importar, los pasos, las respuestas y cuál va en cada sesión.
+
+- [ ] Crea en tu cuenta los que vayas a usar y prueba uno desde tu móvil. La importación no se ha probado en una cuenta real.
+- [ ] Cuenta los jugadores. Con la cuenta personal gratuita entran 10; si sois más, un móvil por pareja o por familia.
+- [ ] Reserva 5 minutos más al final si quieres hacer el repaso. Es opcional y no está en los horarios.
+- [ ] Si Kahoot falla, vota a mano alzada.
+
 ## Mix: adultos y adolescentes juntos
 
 La [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html) es tu guía completa: los textos para copiar, lo que debería salir, cómo enseñarlo y qué hacer si falla. Contiene las soluciones, así que no la compartas en pantalla: tenla en otra pantalla, en el móvil o impresa. También explica cómo preparar la videollamada y qué compartir en cada reto. Los alumnos usan la [página del mix](https://seachad.github.io/CURSO_IA_GEMA/mix/).
@@ -76,20 +85,20 @@ Son dos sesiones: la primera de 1 hora, con [essentials.html](https://seachad.gi
 | 37 a 45 | Práctica 3: relevo a un chat nuevo y revisión con otra IA | 10 y 11 | Haz solo el relevo y enseña la revisión en el proyector |
 | 45 a 49 | Práctica 4: la skill | 12 | Enséñala tú en el proyector |
 | 49 a 57 | Práctica 5: la web | 13 | Que lo hagan en casa |
-| 57 a 60 | Cada uno enseña su juego | 14 | Que lo enseñen por parejas |
+| 57 a 60 | Cada uno enseña su juego. Después, si hay tiempo, el repaso con Kahoot | 14 y 15 | Que lo enseñen por parejas |
 
 ### Sesión 2: tu equipo de IAs (45 minutos)
 
-Se da con [equipo.html](https://seachad.github.io/CURSO_IA_GEMA/equipo.html) y las diapositivas 15 a 22.
+Se da con [equipo.html](https://seachad.github.io/CURSO_IA_GEMA/equipo.html) y las diapositivas 16 a 24.
 
 | Minuto | Qué se hace | Diapositivas | Si vas tarde |
 | --- | --- | --- | --- |
-| 0 a 4 | Por qué repartir el trabajo entre subagentes | 15 y 16 | Un minuto |
-| 4 a 10 | Varias IAs en el mismo proyecto: la memoria compartida, proyecto.md | 17 y 18 | Enseña el ejemplo y salta el caso de dos IAs a la vez |
-| 10 a 14 | Qué modelo conviene a cada papel | 19 | No lo quites |
-| 14 a 36 | Práctica: planner, planner_critic, programmer, tester y actualizar la memoria | 20 | Quita la vuelta de arreglos |
-| 36 a 42 | Subagentes de verdad en Codex, en el proyector | 21 | Enseña solo un archivo de papel |
-| 42 a 45 | ¿Ha merecido la pena? | 22 | Una pregunta por grupo |
+| 0 a 4 | Por qué repartir el trabajo entre subagentes | 16 y 17 | Un minuto |
+| 4 a 10 | Varias IAs en el mismo proyecto: la memoria compartida, proyecto.md | 18 y 19 | Enseña el ejemplo y salta el caso de dos IAs a la vez |
+| 10 a 14 | Qué modelo conviene a cada papel | 20 | No lo quites |
+| 14 a 36 | Práctica: planner, planner_critic, programmer, tester y actualizar la memoria | 21 | Quita la vuelta de arreglos |
+| 36 a 42 | Subagentes de verdad en Codex, en el proyector | 22 | Enseña solo un archivo de papel |
+| 42 a 45 | ¿Ha merecido la pena? Después, si hay tiempo, el repaso con Kahoot | 23 y 24 | Una pregunta por grupo |
 
 **Qué es real y qué es simulado**
 

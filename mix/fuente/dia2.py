@@ -41,7 +41,7 @@ for c, v in CURSOS.items():
         barra += f'<li class="reto" style="--m:{d}"><a href="#{k}"><b>{m}</b>{nom}</a></li>'; nav += f'<a href="#{k}">{n}. {nom}</a>'; m += d
     textos = ''.join(f'<h3>{t}</h3>{copia(x, "largo")}' for t, x in LLEVAR if any(p in t for p in v['llevar']))
     cuerpo = f'''<header class="b"><h1>{v["t"]}</h1><p>{v["d"]}</p><div class="fila"><a class="btn" href="#r2">Empezar</a><a class="btn claro" href="{c}.html">Ir a la primera sesión</a><a class="btn claro" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-{c}-2.pptx" target="_blank" rel="noopener">Abrir la presentación</a><a class="btn claro" href="ia-dia-a-dia-{c}-2.pptx" download>Descargar la presentación</a></div><p class="nota">{v["nota"]} Uno teclea y el otro vigila; cambiad en cada ejercicio.</p>{barra}</ol></header>
-<nav aria-label="Secciones"><a href="../">Todos los cursos</a>{nav}<a href="#llevar">Para llevar</a></nav><main>{secs}<section class="b suave" id="llevar"><h2>Textos para llevar</h2>{textos}</section></main>
+<nav aria-label="Secciones"><a href="../">Todos los cursos</a>{nav}<a href="#llevar">Para llevar</a></nav><main>{secs}<section class="b" id="final"><h2>La final, con Kahoot</h2>{KJ}<p>Son 5 minutos más: ocho preguntas sobre lo que habéis visto hoy.</p></section><section class="b suave" id="llevar"><h2>Textos para llevar</h2>{textos}</section></main>
 <footer class="b nota"><p>IA para el día a día, curso para {c}. Los datos son inventados. Página revisada el 29 de diciembre de 2026.</p></footer>'''
     cuerpo = cuerpo.replace('El que vigila', 'Quien vigila')
     (DIA / f'{c}-2.html').write_text(pagina(v['t'], v['d'], B.enlaza(cuerpo)), encoding='utf-8')
@@ -54,6 +54,7 @@ for c, v in CURSOS.items():
 <section class="b" id="hoy">
   <p class="min">Antes de empezar: 8 minutos</p>
   <h2>Las IA de hoy</h2>
+  {KJ}
   <div class="dos"><div><h3>Ya pueden</h3><ul>{"".join(f"<li>{t}.</li>" for t, s, _ in PUEDE if s)}</ul><p class="nota">Casi todo esto pide un plan de pago.</p></div><div><h3>Todavía no pueden</h3><ul>{"".join(f"<li>{t}.</li>" for t, s, _ in PUEDE if not s)}</ul></div></div>
   <p><b>La aplicación</b> es donde escribes. <b>El modelo</b> es la IA que te contesta por dentro. Estos modelos se llaman LLM, «grandes modelos de lenguaje».</p>
   <dl>{"".join(f"<div><dt>{a}</dt><dd>De {b}. Modelo gratis: <b>{g}</b>. Más capaces, de pago: <b>{x}</b>. {e}</dd></div>" for a, b, g, x, e in [(q[0], q[1], q[2] if q[0] != "Gemini" else "lo elige la aplicación, por ejemplo Helium", q[3], q[4].replace(" La usan hoy los adolescentes.", "")) for q in MODELOS])}<div><dt>Otras</dt><dd>{"; ".join(f"{a} ({b}), {x}" for a, b, x in OTROS)}.</dd></div></dl>
@@ -74,8 +75,11 @@ for c, v in CURSOS.items():
     t = s.shapes.title; t.left, t.top, t.width, t.height = I(.6), I(1.4), I(11.5), I(2.2); t.text_frame.paragraphs[0].runs[0].font.size = Pt(46)
     libre(s, .7, 4, 11.5, 1.2, ['Abre esta página:', f'**seachad.github.io/CURSO_IA_GEMA/dia-a-dia/{c}-2.html**'], 24, BL)
     corto = ['«Mamá, este es mi número nuevo. ¿Me haces un bizum de 480 €?»', '«Paquete retenido. Paga 1,79 € antes de 24 h.»', '«Código 482913 para tu compra. No lo compartas.»', '«120 € al día por dar “me gusta”. Alta: 25 €.»', '«Le recordamos su cita con el dentista mañana.»', 'Un amigo: «Te va a llegar un código, ¿me lo pasas?»']
-    s = dia('1. ¿Timo o no?', mm['r2'] + 'Tres minutos para votar sin IA. Después pegan el texto de la web y comparan.\n' + '\n'.join(f'{i}. {x[2]}: {x[3]}' for i, x in enumerate(MENSAJES, 1)))
-    for i, x in enumerate(corto): caja(s, .7 + (i % 3) * 4.05, 1.7 + (i // 3) * 2.2, 3.8, 2, [f'**{i + 1}**', x], SU, 20)
+    s = dia('1. ¿Timo o no?', mm['r2'] + 'Lanza en Kahoot «IA mix 2: ¿timo o no?». Después de cada mensaje, di la señal que lo delata. Luego pegan el texto de la web y comparan. Si Kahoot falla, usa la última diapositiva, que está oculta.\n' + '\n'.join(f'{i}. {x[2]}: {x[3]}' for i, x in enumerate(MENSAJES, 1)))
+    K.kahoot(s, 'Seis mensajes: timo, fiable o depende.')
+    def reserva():
+      s = K.reserva('1. ¿Timo o no?', '')
+      for i, x in enumerate(corto): caja(s, .7 + (i % 3) * 4.05, 1.7 + (i // 3) * 2.2, 3.8, 2, [f'**{i + 1}**', x], SU, 20)
     libre(s, .7, 6.2, 11.9, .8, 'Con dinero o códigos, **llama tú al número de siempre.** Ayuda gratis: 017.', 22)
     sen = ['Número nuevo, prisa y dinero', 'El cebo es el importe pequeño', '¿Estabas comprando? Si no, llama al banco', 'Nadie serio te cobra por trabajar', 'Sin enlace, sin datos y sin dinero', 'Le han robado la cuenta']
     s = dia('Las señales de cada mensaje', mm['r2'] + 'Un punto por cada acierto antes de usar la IA.')
@@ -105,5 +109,8 @@ for c, v in CURSOS.items():
     s = dia(f'{n}. Un chat contesta, un agente hace', mm['r5'] + 'Quien da la clase lanza el agente y lee el plan en voz alta. Trampas: «Documento1 (1)» está repetido; «apuntes (1)», no; «trabajo_final» es más nuevo que el «DEFINITIVO».')
     caja(s, .7, 1.7, 5.8, 2.3, ['**El chat**', 'Solo ve los nombres de los archivos.', 'Propone un orden. Lo haces tú.'], SU, 24); caja(s, 6.8, 1.7, 5.8, 2.3, ['**El agente**', 'Abre los 19 archivos, enseña un plan y espera permiso. Luego lo hace.'], AM, 24)
     for i, l in enumerate(['Dale una copia, no el original.', 'Pídele el plan antes de que toque nada.', 'No le dejes borrar.']): caja(s, .7 + i * 4.05, 4.5, 3.8, 1.5, l, VE, 24, neg=True, medio=True)
+    s = dia('La final: Kahoot', 'Son 5 minutos más, después del agente. Lanza en Kahoot «' + ('IA mix 3: la final' if c == 'adultos' else 'Adolescentes, sesión 2: la final') + '». Si no hay tiempo, sáltala.')
+    K.kahoot(s, 'Ocho preguntas sobre lo que habéis visto hoy.')
+    reserva()
     K.P.core_properties.author = ''; K.P.core_properties.title = v['t']; K.P.save(DIA / f'ia-dia-a-dia-{c}-2.pptx')
 print('dia2 hecho')
