@@ -8,7 +8,7 @@ th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:
 .par{white-space:nowrap}.ppt{display:inline-block;margin:3px 2px;padding:5px 12px;border:2px solid var(--tinta);border-radius:6px;color:var(--tinta);font-weight:700;text-decoration:none}.ppt:hover{background:var(--tinta);color:#fff}
 .lista{list-style:none;padding:0}.lista label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.lista input{width:20px;height:20px;margin:4px 0 0;flex:none}
 @media print{nav{display:none}}</style></head><body>
-<!-- version --><div id="ver" data-v="3" data-f="dia-a-dia/guia.html" data-raiz="../" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 3 · 29/12/2026, 19:29 · <span>Comprobando…</span> · <a href="../index_teacher.html" style="color:#ffd166">Entrada del profesor</a> · <a href="../versiones.html" style="color:#ffd166">Ver todas las versiones</a></div>
+<!-- version --><div id="ver" data-v="4" data-f="dia-a-dia/guia.html" data-raiz="../" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 4 · 29/12/2026, 20:37 · <span>Comprobando…</span> · <a href="../index_teacher.html" style="color:#ffd166" target="_blank" rel="noopener">Entrada del profesor</a> · <a href="../versiones.html" style="color:#ffd166" target="_blank" rel="noopener">Ver todas las versiones</a></div>
 <div id="ver-aviso" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:auto;background:#ffd166;color:#1c2340;border:3px solid #c2341d;border-radius:8px;padding:14px 18px;font:16px/1.4 Verdana,sans-serif"><b></b> <button type="button" style="min-height:44px;margin-top:8px;padding:8px 18px;border:0;border-radius:6px;background:#1c2340;color:#fff;font:700 16px Verdana,sans-serif;cursor:pointer">Abrir la última</button></div>
 <script>(function(){var c=document.getElementById('ver'),e=c.querySelector('span'),a=document.getElementById('ver-aviso'),mia=+c.dataset.v;
 function mira(){fetch(c.dataset.raiz+'versiones.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
@@ -17,11 +17,11 @@ var u=j[c.dataset.f];if(!u)return;var vieja=u.v>mia;e.textContent=vieja?'Hay una
 if(vieja){a.querySelector('b').textContent='Esta página es antigua: tienes la versión '+mia+' y ya está la '+u.v+'.';a.querySelector('button').onclick=function(){location.replace(location.pathname+'?v='+u.v+location.hash)}}
 }).catch(function(){e.textContent='No se ha podido comprobar'})}
 mira();setInterval(mira,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)mira()})})();</script><!-- /version -->
-<nav aria-label="Guías"><a href="../index_teacher.html">Entrada del profesor</a><a href="../guia.html">Guía de todos los cursos</a><a href="../mix/ensayo.html">Ensayo: mix</a><a href="../dia-a-dia/ensayo-adultos.html">Ensayo: adultos</a><a href="../dia-a-dia/ensayo-adolescentes.html">Ensayo: adolescentes</a><a href="../ensayo-essentials.html">Ensayo: IA Essentials</a><a href="../kahoots.html">Kahoots</a></nav>
+<nav aria-label="Guías"><a href="../index_teacher.html" target="_blank" rel="noopener">Entrada del profesor</a><a href="../guia.html" target="_blank" rel="noopener">Guía de todos los cursos</a><a href="../mix/ensayo.html" target="_blank" rel="noopener">Ensayo: mix</a><a href="../dia-a-dia/ensayo-adultos.html" target="_blank" rel="noopener">Ensayo: adultos</a><a href="../dia-a-dia/ensayo-adolescentes.html" target="_blank" rel="noopener">Ensayo: adolescentes</a><a href="../ensayo-essentials.html" target="_blank" rel="noopener">Ensayo: IA Essentials</a><a href="../kahoots.html" target="_blank" rel="noopener">Kahoots</a></nav>
 <main class="b">
 <h1 id="guía-para-dar-los-cursos-de-adultos-y-de-adolescentes">Guía para dar los cursos de adultos y de adolescentes</h1>
 <p>Dos cursos con la misma estructura. Cambian los problemas, los ejemplos y las normas. Cada uno tiene una primera sesión de 1 hora y una segunda opcional.</p>
-<p><strong>¿Vienen adultos y adolescentes juntos?</strong> Usa el curso mix. Está en la <a href="../guia.html#mix-adultos-y-adolescentes-juntos">guía de todos los cursos</a>, con su horario y su hoja de ensayo.</p>
+<p><strong>¿Vienen adultos y adolescentes juntos?</strong> Usa el curso mix. Está en la <a href="../guia.html#mix-adultos-y-adolescentes-juntos" target="_blank" rel="noopener">guía de todos los cursos</a>, con su horario y su hoja de ensayo.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -33,8 +33,8 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
 <tbody>
 <tr>
 <td>Web</td>
-<td><a href="../dia-a-dia/adultos.html">adultos.html</a></td>
-<td><a href="../dia-a-dia/adolescentes.html">adolescentes.html</a></td>
+<td><a href="../dia-a-dia/adultos.html" target="_blank" rel="noopener">adultos.html</a></td>
+<td><a href="../dia-a-dia/adolescentes.html" target="_blank" rel="noopener">adolescentes.html</a></td>
 </tr>
 <tr>
 <td>Presentación</td>
@@ -50,17 +50,17 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
 </table></div>
 <p><strong>Para dar la clase, abre la hoja de ensayo.</strong> Tiene el horario, qué proyectar, qué decir, los textos para copiar, las trampas y las soluciones de las dos sesiones:</p>
 <ul>
-<li><a href="../dia-a-dia/ensayo-adultos.html">Hoja de ensayo de adultos</a></li>
-<li><a href="../dia-a-dia/ensayo-adolescentes.html">Hoja de ensayo de adolescentes</a></li>
+<li><a href="../dia-a-dia/ensayo-adultos.html" target="_blank" rel="noopener">Hoja de ensayo de adultos</a></li>
+<li><a href="../dia-a-dia/ensayo-adolescentes.html" target="_blank" rel="noopener">Hoja de ensayo de adolescentes</a></li>
 </ul>
 <p>Cada práctica es para todos, sin equipos ni parejas. Tú la haces en pantalla y quien tenga ordenador la hace a la vez. Sirve en persona y por videollamada.</p>
 <p>Hay tres partes opcionales:</p>
 <ul>
-<li><strong>Las IA de hoy (8 minutos):</strong> al empezar, con la diapositiva 2 y el <a href="../kahoots.html">kahoot 1</a>. Con ella, la primera sesión dura 1 h 8 min.</li>
-<li><strong>Segunda sesión:</strong> <a href="../dia-a-dia/adultos-2.html">adultos</a>, 1 hora (<span class="par"><a class="ppt" target="_blank" rel="noopener" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adultos-2.pptx">Abrir</a><a class="ppt" download href="../dia-a-dia/ia-dia-a-dia-adultos-2.pptx">Descargar</a></span>); <a href="../dia-a-dia/adolescentes-2.html">adolescentes</a>, 45 minutos (<span class="par"><a class="ppt" target="_blank" rel="noopener" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adolescentes-2.pptx">Abrir</a><a class="ppt" download href="../dia-a-dia/ia-dia-a-dia-adolescentes-2.pptx">Descargar</a></span>).</li>
+<li><strong>Las IA de hoy (8 minutos):</strong> al empezar, con la diapositiva 2 y el <a href="../kahoots.html" target="_blank" rel="noopener">kahoot 1</a>. Con ella, la primera sesión dura 1 h 8 min.</li>
+<li><strong>Segunda sesión:</strong> <a href="../dia-a-dia/adultos-2.html" target="_blank" rel="noopener">adultos</a>, 1 hora (<span class="par"><a class="ppt" target="_blank" rel="noopener" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adultos-2.pptx">Abrir</a><a class="ppt" download href="../dia-a-dia/ia-dia-a-dia-adultos-2.pptx">Descargar</a></span>); <a href="../dia-a-dia/adolescentes-2.html" target="_blank" rel="noopener">adolescentes</a>, 45 minutos (<span class="par"><a class="ppt" target="_blank" rel="noopener" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adolescentes-2.pptx">Abrir</a><a class="ppt" download href="../dia-a-dia/ia-dia-a-dia-adolescentes-2.pptx">Descargar</a></span>).</li>
 <li><strong>Repaso con Kahoot (5 minutos más):</strong> al acabar cualquiera de las sesiones, con la diapositiva de Kahoot.</li>
 </ul>
-<p><a href="https://create.kahoot.it/my-library/folder/4f5e7cea-3a53-438d-a359-2b7821555ca2">Tu carpeta de Kahoot</a> ya tiene los tres del mix, que valen también aquí. Los que faltan se crean con los PDF de la <a href="../kahoots.html">página de los kahoots</a>.</p>
+<p><a href="https://create.kahoot.it/my-library/folder/4f5e7cea-3a53-438d-a359-2b7821555ca2" target="_blank" rel="noopener">Tu carpeta de Kahoot</a> ya tiene los tres del mix, que valen también aquí. Los que faltan se crean con los PDF de la <a href="../kahoots.html" target="_blank" rel="noopener">página de los kahoots</a>.</p>
 <h2 id="antes-de-la-clase-30-minutos">Antes de la clase (30 minutos)</h2>
 <ul class="lista">
 <li><label><input type="checkbox"><span>Haz el recorrido completo con una cuenta gratuita y uno de los ejemplos. Los textos no se han probado con cuentas gratuitas reales.</span></label></li>
@@ -81,11 +81,11 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
 <p>Las ideas de subir la petición de nivel, dejarse entrevistar, usar una segunda IA sin contexto, comprobar lo más difícil de deshacer y convertir correcciones en reglas se inspiran en el boletín «Claude, but Projects.» de Ruben Hassid (29 de diciembre de 2026), adaptadas a la vida diaria y a cuentas gratuitas.</p>
 <h2 id="comprobado-el-29-de-diciembre-de-2026">Comprobado el 29 de diciembre de 2026</h2>
 <ul>
-<li><a href="https://support.claude.com/en/articles/9517075-what-are-projects.md">Proyectos de Claude</a>: 5 en la cuenta gratuita</li>
-<li><a href="https://claude.com/pricing">Planes de Claude</a>: las tareas programadas son de pago</li>
-<li><a href="https://memx.app/blog/chatgpt-project-file-limit-by-plan/">Archivos por proyecto en ChatGPT</a> y <a href="https://onelesshour.com/chatgpt-projects/">subidas al día</a>, según guías de terceros</li>
-<li><a href="https://www.ai-toolbox.co/chatgpt-management-and-productivity/how-to-use-chatgpt-tasks-schedule-2026">Tareas programadas en ChatGPT gratuito</a>, según una guía de terceros</li>
-<li><a href="https://openai.com/policies/eu-terms-of-use/">Condiciones de OpenAI para Europa</a>: permiso de los padres hasta los 18 años</li>
+<li><a href="https://support.claude.com/en/articles/9517075-what-are-projects.md" target="_blank" rel="noopener">Proyectos de Claude</a>: 5 en la cuenta gratuita</li>
+<li><a href="https://claude.com/pricing" target="_blank" rel="noopener">Planes de Claude</a>: las tareas programadas son de pago</li>
+<li><a href="https://memx.app/blog/chatgpt-project-file-limit-by-plan/" target="_blank" rel="noopener">Archivos por proyecto en ChatGPT</a> y <a href="https://onelesshour.com/chatgpt-projects/" target="_blank" rel="noopener">subidas al día</a>, según guías de terceros</li>
+<li><a href="https://www.ai-toolbox.co/chatgpt-management-and-productivity/how-to-use-chatgpt-tasks-schedule-2026" target="_blank" rel="noopener">Tareas programadas en ChatGPT gratuito</a>, según una guía de terceros</li>
+<li><a href="https://openai.com/policies/eu-terms-of-use/" target="_blank" rel="noopener">Condiciones de OpenAI para Europa</a>: permiso de los padres hasta los 18 años</li>
 </ul>
 <p>Los menús y los límites cambian a menudo.</p>
 </main></body></html>

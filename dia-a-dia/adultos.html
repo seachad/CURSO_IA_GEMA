@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="dia.css">
 </head>
 <body class="mayor">
-<!-- version --><div id="ver" data-v="3" data-f="dia-a-dia/adultos.html" data-raiz="../" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 3 · 29/12/2026, 19:32 · <span>Comprobando…</span></div>
+<!-- version --><div id="ver" data-v="4" data-f="dia-a-dia/adultos.html" data-raiz="../" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 4 · 29/12/2026, 20:37 · <span>Comprobando…</span></div>
 <div id="ver-aviso" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:auto;background:#ffd166;color:#1c2340;border:3px solid #c2341d;border-radius:8px;padding:14px 18px;font:16px/1.4 Verdana,sans-serif"><b></b> <button type="button" style="min-height:44px;margin-top:8px;padding:8px 18px;border:0;border-radius:6px;background:#1c2340;color:#fff;font:700 16px Verdana,sans-serif;cursor:pointer">Abrir la última</button></div>
 <script>(function(){var c=document.getElementById('ver'),e=c.querySelector('span'),a=document.getElementById('ver-aviso'),mia=+c.dataset.v;
 function mira(){fetch(c.dataset.raiz+'versiones.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
@@ -37,7 +37,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
     </div>
   </div>
 </header>
-<nav aria-label="Secciones"><a href="../">Todos los cursos</a><a href="#plan">Plan</a><a href="#hoy">Las IA de hoy</a><a href="#ideas">Cinco ideas</a><a href="#elige">Elige</a><a href="#proyecto">Tu proyecto</a><a href="#encargo">El encargo</a><a href="#critica">Segunda IA</a><a href="#comprueba">Comprueba</a><a href="#aprende">Que aprenda</a><a href="#cierre">Cierre</a><a href="#despues">Después</a><a href="adultos-2.html">Segunda sesión</a></nav>
+<nav aria-label="Secciones"><a href="../" target="_blank" rel="noopener">Todos los cursos</a><a href="#plan">Plan</a><a href="#hoy">Las IA de hoy</a><a href="#ideas">Cinco ideas</a><a href="#elige">Elige</a><a href="#proyecto">Tu proyecto</a><a href="#encargo">El encargo</a><a href="#critica">Segunda IA</a><a href="#comprueba">Comprueba</a><a href="#aprende">Que aprenda</a><a href="#cierre">Cierre</a><a href="#despues">Después</a><a href="adultos-2.html" target="_blank" rel="noopener">Segunda sesión</a></nav>
 <main>
 <section class="b suave" id="plan">
   <h2>La hora, de un vistazo</h2>
@@ -49,7 +49,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
 <section class="b" id="hoy">
   <p class="min">Antes de empezar: 8 minutos</p>
   <h2>Las IA de hoy</h2>
-  <p><b>Se juega con Kahoot:</b> abre <a href="https://kahoot.it">kahoot.it</a> en el móvil, escribe el PIN que verás en pantalla y ponte un mote. No hace falta cuenta.</p>
+  <p><b>Se juega con Kahoot:</b> abre <a href="https://kahoot.it" target="_blank" rel="noopener">kahoot.it</a> en el móvil, escribe el PIN que verás en pantalla y ponte un mote. No hace falta cuenta.</p>
   <p><b>La aplicación</b> es donde escribes. <b>El modelo</b> es la IA que te contesta por dentro. Estos modelos se llaman LLM, «grandes modelos de lenguaje».</p>
   <p class="nota">Las respuestas se comentan en pantalla.</p>
 </section>
@@ -86,7 +86,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
   <h2>Monta tu proyecto</h2>
   <p>Elige la IA que usas y la página te enseñará sus pasos.</p><div class="elige" role="group" aria-label="IA que usas"><button type="button" value="chatgpt">Uso ChatGPT</button><button type="button" value="claude">Uso Claude</button></div>
   <ol class="pasos">
-    <li><h3>Crea el proyecto</h3><div data-ia="chatgpt"><p>Entra en <a href="https://chatgpt.com">ChatGPT</a>. En la barra lateral, pulsa <b>Nuevo proyecto</b> y ponle el nombre <b data-c="nombre"></b>. Si te deja elegir la memoria, marca <b>solo del proyecto</b>.</p></div><div data-ia="claude" hidden><p>Entra en <a href="https://claude.ai">Claude</a>. En la barra lateral, abre <b>Proyectos</b>, pulsa <b>Nuevo proyecto</b> y ponle el nombre <b data-c="nombre"></b>. La cuenta gratuita permite 5 proyectos.</p></div></li>
+    <li><h3>Crea el proyecto</h3><div data-ia="chatgpt"><p>Entra en <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>. En la barra lateral, pulsa <b>Nuevo proyecto</b> y ponle el nombre <b data-c="nombre"></b>. Si te deja elegir la memoria, marca <b>solo del proyecto</b>.</p></div><div data-ia="claude" hidden><p>Entra en <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. En la barra lateral, abre <b>Proyectos</b>, pulsa <b>Nuevo proyecto</b> y ponle el nombre <b data-c="nombre"></b>. La cuenta gratuita permite 5 proyectos.</p></div></li>
     <li><h3>Escribe las instrucciones</h3><div data-ia="chatgpt"><p>En el proyecto, abre el menú de los tres puntos y entra en la configuración. Pega este texto en <b>Instrucciones</b> y completa el hueco de «Sobre mí».</p></div><div data-ia="claude" hidden><p>En la página del proyecto, busca <b>Instrucciones</b>. Pega este texto y completa el hueco de «Sobre mí».</p></div><div class="copia"><pre data-p="instrucciones"></pre></div></li>
     <li><h3>Dale tus datos</h3><div data-ia="chatgpt"><p>Dentro del proyecto, pulsa para <b>añadir archivos</b> y sube tu archivo, o descarga el ejemplo de arriba y sube ese. La cuenta gratuita permite unas 3 subidas al día y 5 archivos por proyecto: sube solo uno.</p></div><div data-ia="claude" hidden><p>En la página del proyecto, busca <b>Archivos</b> y sube el tuyo, o descarga el ejemplo de arriba y sube ese.</p></div></li>
   </ol>
@@ -161,7 +161,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
     <div><h3>Cada uno, 30 segundos</h3><ul><li>Qué problema ha elegido.</li><li>Qué fallo encontró la segunda IA.</li><li>Qué regla ha guardado.</li></ul>
     <h3>Tres normas para siempre</h3><ul><li><b>Protege tus datos.</b> Tacha antes de subir.</li><li><b>Comprueba lo importante</b> en la fuente original.</li><li><b>En salud, impuestos y asuntos legales,</b> usa la IA para entender y preparar preguntas. La decisión, con un profesional.</li></ul></div>
   </div>
-  <h3 style="margin-top:28px">Repaso con Kahoot, si queda tiempo</h3><p><b>Se juega con Kahoot:</b> abre <a href="https://kahoot.it">kahoot.it</a> en el móvil, escribe el PIN que verás en pantalla y ponte un mote. No hace falta cuenta.</p><p>Siete preguntas sobre lo que has hecho hoy.</p>
+  <h3 style="margin-top:28px">Repaso con Kahoot, si queda tiempo</h3><p><b>Se juega con Kahoot:</b> abre <a href="https://kahoot.it" target="_blank" rel="noopener">kahoot.it</a> en el móvil, escribe el PIN que verás en pantalla y ponte un mote. No hace falta cuenta.</p><p>Siete preguntas sobre lo que has hecho hoy.</p>
 </section>
 
 <section class="b suave" id="despues">
@@ -172,10 +172,10 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
   <h3>Tu segundo proyecto</h3>
   <p>Vuelve a <a href="#elige">Elige un problema tuyo</a>, marca otro y repite los pasos. Un proyecto para cada tema importante.</p>
   <h3>Si quieres ir más lejos</h3>
-  <p>Claude tiene unos proyectos más avanzados: le das un encargo grande, reparte el trabajo entre varias IAs a la vez y te avisa cuando te necesita. Están en pruebas, se activan poco a poco y piden un <a href="https://claude.com/pricing">plan de pago</a>, desde 20 dólares al mes. Para lo que haces en esta clase no te hacen falta.</p>
+  <p>Claude tiene unos proyectos más avanzados: le das un encargo grande, reparte el trabajo entre varias IAs a la vez y te avisa cuando te necesita. Están en pruebas, se activan poco a poco y piden un <a href="https://claude.com/pricing" target="_blank" rel="noopener">plan de pago</a>, desde 20 dólares al mes. Para lo que haces en esta clase no te hacen falta.</p>
 </section>
 </main>
-<footer class="b nota"><p>IA para el día a día, curso para adultos. Las ideas de fondo se inspiran en el boletín de <a href="https://ruben.substack.com">Ruben Hassid</a>. Los menús y los límites de ChatGPT y Claude cambian a menudo; esta guía se revisó el 29 de diciembre de 2026.</p></footer>
+<footer class="b nota"><p>IA para el día a día, curso para adultos. Las ideas de fondo se inspiran en el boletín de <a href="https://ruben.substack.com" target="_blank" rel="noopener">Ruben Hassid</a>. Los menús y los límites de ChatGPT y Claude cambian a menudo; esta guía se revisó el 29 de diciembre de 2026.</p></footer>
 <script>
 const CURSO = {
  "id": "adultos",

@@ -39,6 +39,12 @@ def sello_html(f, x):
 <div id="ver-aviso" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:auto;background:#ffd166;color:#1c2340;border:3px solid #c2341d;border-radius:8px;padding:14px 18px;font:16px/1.4 Verdana,sans-serif"><b></b> <button type="button" style="min-height:44px;margin-top:8px;padding:8px 18px;border:0;border-radius:6px;background:#1c2340;color:#fff;font:700 16px Verdana,sans-serif;cursor:pointer">Abrir la última</button></div>
 <script>{JS}</script><!-- /version -->'''
 
+def pestanas(t):  # los enlaces a otra página se abren en otra pestaña; las anclas (#) y las descargas, no
+    def a(m):
+        x = m[0]; u = re.search(r'\shref="([^"]*)"', x)
+        if not u or u[1].startswith(('#', 'data:', 'mailto:')) or re.search(r'\sdownload\b', x.replace(u[0], '')) or ' target=' in x: return x
+        return x[:-1] + ' target="_blank"' + ('' if ' rel=' in x else ' rel="noopener"') + '>'
+    return re.sub(r'<a\s[^>]*>', a, t)
 def limpio_html(t): return SELLO.sub('', t).replace(NOINDEX, '')
 def huella_html(t):  # del .zip incrustado cuentan los archivos, no sus fechas (cambian en cada generación)
     def zip_(m):
@@ -84,26 +90,26 @@ def sellar():
         for f, _ in cs:
             ppt = f.endswith('.pptx')
             if ppt: p, hu, antes = abre_ppt(f)
-            else: t = (R / f).read_text(encoding='utf-8'); hu = huella_html(t)
+            else: orig = (R / f).read_text(encoding='utf-8'); t = pestanas(orig); hu = huella_html(t)
             b = base.get(f)
             x = sale[f] = b if b and b['huella'] == hu else {'v': b['v'] + 1 if b else 1, 'fecha': ahora, 'huella': hu}
             if ppt:
                 if antes != {txt(x)}: sella_ppt(f, p, x)
             else:
-                n = re.sub(r'<body[^>]*>', lambda m: m[0] + sello_html(f, x), limpio_html(t), count=1)
+                n = re.sub(r'<body[^>]*>', lambda m: m[0] + pestanas(sello_html(f, x)), limpio_html(t), count=1)
                 if f not in ALUMNOS: n = n.replace('<title>', NOINDEX + '<title>', 1)
                 elif PROHIBIDO.search(n): raise SystemExit(f'{f} es de alumnos y enlaza a material del profesor: {PROHIBIDO.search(n)[0]}')
-                if n != t: (R / f).write_text(n, encoding='utf-8')
+                if n != orig: (R / f).write_text(n, encoding='utf-8')
     (R / 'versiones.json').write_text(json.dumps(sale, ensure_ascii=False, indent=1), encoding='utf-8')
     filas = ''
     for g, cs in COSAS:
         filas += f'<h2>{g}</h2><div class="t"><table>' + ''.join(f'<tr><td><a href="{f}"{" download" if f.endswith("pptx") else ""}>{n}</a></td><td data-ver="{f}">versión {sale[f]["v"]} · {sale[f]["fecha"]}</td></tr>' for f, n in cs) + '</table></div>'
-    (R / 'versiones.html').write_text(f'''<!doctype html>
+    (R / 'versiones.html').write_text(pestanas(f'''<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{NOINDEX}<title>Última versión de cada cosa</title><link rel="icon" href="img/dron.svg">
 <link rel="stylesheet" href="dia-a-dia/dia.css"><style>table{{border-collapse:collapse;width:100%}}td{{padding:12px 14px 12px 0;border-bottom:1px solid var(--linea)}}td:last-child{{text-align:right;font-weight:700}}h2{{margin:1.2em 0 .3em;font-size:28px}}main h1,main p,.t{{max-width:900px}}</style></head><body><main class="b">
 <h1>Última versión de cada cosa</h1><p><b>En una página:</b> la versión está arriba del todo. Si es antigua, te avisa y te ofrece abrir la última.</p><p><b>En una presentación:</b> mira la esquina de abajo a la derecha y compárala con esta lista. Si no coincide, o si no lleva versión, descárgala otra vez.</p><p class="nota" id="est">Las horas son de Madrid.</p>{filas}
 <p style="margin-top:32px"><a href="index_teacher.html">Entrada del profesor</a></p></main>
-<script>function mira(){{fetch('versiones.json?t='+Date.now(),{{cache:'no-store'}}).then(function(r){{return r.json()}}).then(function(j){{document.querySelectorAll('[data-ver]').forEach(function(x){{var y=j[x.dataset.ver];if(y)x.textContent='versión '+y.v+' · '+y.fecha}});document.getElementById('est').textContent='Lista comprobada ahora mismo. Las horas son de Madrid.'}}).catch(function(){{document.getElementById('est').textContent='No se ha podido comprobar la lista. Recarga la página.'}})}}mira();setInterval(mira,60000)</script></body></html>''', encoding='utf-8')
+<script>function mira(){{fetch('versiones.json?t='+Date.now(),{{cache:'no-store'}}).then(function(r){{return r.json()}}).then(function(j){{document.querySelectorAll('[data-ver]').forEach(function(x){{var y=j[x.dataset.ver];if(y)x.textContent='versión '+y.v+' · '+y.fecha}});document.getElementById('est').textContent='Lista comprobada ahora mismo. Las horas son de Madrid.'}}).catch(function(){{document.getElementById('est').textContent='No se ha podido comprobar la lista. Recarga la página.'}})}}mira();setInterval(mira,60000)</script></body></html>'''), encoding='utf-8')
     return sale
 if __name__ == '__main__':
     for f, x in sellar().items(): print(f'{txt(x)}  {f}')

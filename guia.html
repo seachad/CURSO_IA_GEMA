@@ -8,7 +8,7 @@ th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:
 .par{white-space:nowrap}.ppt{display:inline-block;margin:3px 2px;padding:5px 12px;border:2px solid var(--tinta);border-radius:6px;color:var(--tinta);font-weight:700;text-decoration:none}.ppt:hover{background:var(--tinta);color:#fff}
 .lista{list-style:none;padding:0}.lista label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.lista input{width:20px;height:20px;margin:4px 0 0;flex:none}
 @media print{nav{display:none}}</style></head><body>
-<!-- version --><div id="ver" data-v="4" data-f="guia.html" data-raiz="" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 4 · 29/12/2026, 19:32 · <span>Comprobando…</span> · <a href="index_teacher.html" style="color:#ffd166">Entrada del profesor</a> · <a href="versiones.html" style="color:#ffd166">Ver todas las versiones</a></div>
+<!-- version --><div id="ver" data-v="5" data-f="guia.html" data-raiz="" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 5 · 29/12/2026, 20:37 · <span>Comprobando…</span> · <a href="index_teacher.html" style="color:#ffd166" target="_blank" rel="noopener">Entrada del profesor</a> · <a href="versiones.html" style="color:#ffd166" target="_blank" rel="noopener">Ver todas las versiones</a></div>
 <div id="ver-aviso" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:auto;background:#ffd166;color:#1c2340;border:3px solid #c2341d;border-radius:8px;padding:14px 18px;font:16px/1.4 Verdana,sans-serif"><b></b> <button type="button" style="min-height:44px;margin-top:8px;padding:8px 18px;border:0;border-radius:6px;background:#1c2340;color:#fff;font:700 16px Verdana,sans-serif;cursor:pointer">Abrir la última</button></div>
 <script>(function(){var c=document.getElementById('ver'),e=c.querySelector('span'),a=document.getElementById('ver-aviso'),mia=+c.dataset.v;
 function mira(){fetch(c.dataset.raiz+'versiones.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
@@ -17,10 +17,10 @@ var u=j[c.dataset.f];if(!u)return;var vieja=u.v>mia;e.textContent=vieja?'Hay una
 if(vieja){a.querySelector('b').textContent='Esta página es antigua: tienes la versión '+mia+' y ya está la '+u.v+'.';a.querySelector('button').onclick=function(){location.replace(location.pathname+'?v='+u.v+location.hash)}}
 }).catch(function(){e.textContent='No se ha podido comprobar'})}
 mira();setInterval(mira,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)mira()})})();</script><!-- /version -->
-<nav aria-label="Guías"><a href="index_teacher.html">Entrada del profesor</a><a href="dia-a-dia/guia.html">Guía de adultos y adolescentes</a><a href="mix/ensayo.html">Ensayo: mix</a><a href="dia-a-dia/ensayo-adultos.html">Ensayo: adultos</a><a href="dia-a-dia/ensayo-adolescentes.html">Ensayo: adolescentes</a><a href="ensayo-essentials.html">Ensayo: IA Essentials</a><a href="kahoots.html">Kahoots</a></nav>
+<nav aria-label="Guías"><a href="index_teacher.html" target="_blank" rel="noopener">Entrada del profesor</a><a href="dia-a-dia/guia.html" target="_blank" rel="noopener">Guía de adultos y adolescentes</a><a href="mix/ensayo.html" target="_blank" rel="noopener">Ensayo: mix</a><a href="dia-a-dia/ensayo-adultos.html" target="_blank" rel="noopener">Ensayo: adultos</a><a href="dia-a-dia/ensayo-adolescentes.html" target="_blank" rel="noopener">Ensayo: adolescentes</a><a href="ensayo-essentials.html" target="_blank" rel="noopener">Ensayo: IA Essentials</a><a href="kahoots.html" target="_blank" rel="noopener">Kahoots</a></nav>
 <main class="b">
 <h1 id="guía-para-dar-los-cursos">Guía para dar los cursos</h1>
-<p>Hay cuatro cursos. Tu entrada es <a href="./index_teacher.html">index_teacher.html</a>: reúne todo lo tuyo y ninguna página de alumnos enlaza a ella. A los alumnos dales la <a href="./">página de los cursos</a> o la del suyo.</p>
+<p>Hay cuatro cursos. Tu entrada es <a href="./index_teacher.html" target="_blank" rel="noopener">index_teacher.html</a>: reúne todo lo tuyo y ninguna página de alumnos enlaza a ella. A los alumnos dales la <a href="./" target="_blank" rel="noopener">página de los cursos</a> o la del suyo.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -37,28 +37,28 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
 <td>Adultos y adolescentes juntos, por videollamada</td>
 <td>1 h 54 min, con pausa</td>
 <td><span class="par"><a class="ppt" target="_blank" rel="noopener" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fmix%2Fia-mix.pptx">Abrir</a><a class="ppt" download href="./mix/ia-mix.pptx">Descargar</a></span></td>
-<td><a href="./mix/ensayo.html">Hoja de ensayo</a></td>
+<td><a href="./mix/ensayo.html" target="_blank" rel="noopener">Hoja de ensayo</a></td>
 </tr>
 <tr>
 <td><strong>Adultos</strong></td>
 <td>Solo adultos</td>
 <td>1 h y, si quieres, otra de 1 h</td>
 <td>Sesión 1: <span class="par"><a class="ppt" target="_blank" rel="noopener" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adultos.pptx">Abrir</a><a class="ppt" download href="./dia-a-dia/ia-dia-a-dia-adultos.pptx">Descargar</a></span><br>Sesión 2: <span class="par"><a class="ppt" target="_blank" rel="noopener" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adultos-2.pptx">Abrir</a><a class="ppt" download href="./dia-a-dia/ia-dia-a-dia-adultos-2.pptx">Descargar</a></span></td>
-<td><a href="./dia-a-dia/ensayo-adultos.html">Hoja de ensayo</a></td>
+<td><a href="./dia-a-dia/ensayo-adultos.html" target="_blank" rel="noopener">Hoja de ensayo</a></td>
 </tr>
 <tr>
 <td><strong>Adolescentes</strong></td>
 <td>Solo adolescentes</td>
 <td>1 h y, si quieres, otra de 45 min</td>
 <td>Sesión 1: <span class="par"><a class="ppt" target="_blank" rel="noopener" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adolescentes.pptx">Abrir</a><a class="ppt" download href="./dia-a-dia/ia-dia-a-dia-adolescentes.pptx">Descargar</a></span><br>Sesión 2: <span class="par"><a class="ppt" target="_blank" rel="noopener" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adolescentes-2.pptx">Abrir</a><a class="ppt" download href="./dia-a-dia/ia-dia-a-dia-adolescentes-2.pptx">Descargar</a></span></td>
-<td><a href="./dia-a-dia/ensayo-adolescentes.html">Hoja de ensayo</a></td>
+<td><a href="./dia-a-dia/ensayo-adolescentes.html" target="_blank" rel="noopener">Hoja de ensayo</a></td>
 </tr>
 <tr>
 <td><strong>IA Essentials</strong></td>
 <td>Quien quiere hacer juegos y webs</td>
 <td>1 h y otra de 45 min</td>
 <td><span class="par"><a class="ppt" target="_blank" rel="noopener" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fmaterial%2Fia-essentials.pptx">Abrir</a><a class="ppt" download href="./material/ia-essentials.pptx">Descargar</a></span></td>
-<td><a href="./ensayo-essentials.html">Hoja de ensayo</a></td>
+<td><a href="./ensayo-essentials.html" target="_blank" rel="noopener">Hoja de ensayo</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -95,7 +95,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
 </tr>
 <tr>
 <td><strong>Kahoots</strong></td>
-<td>Votaciones y repaso. <a href="https://create.kahoot.it/my-library/folder/4f5e7cea-3a53-438d-a359-2b7821555ca2">Los tuyos</a> y <a href="./kahoots.html">los archivos para crearlos</a></td>
+<td>Votaciones y repaso. <a href="https://create.kahoot.it/my-library/folder/4f5e7cea-3a53-438d-a359-2b7821555ca2" target="_blank" rel="noopener">Los tuyos</a> y <a href="./kahoots.html" target="_blank" rel="noopener">los archivos para crearlos</a></td>
 <td>Todos, en el móvil</td>
 </tr>
 <tr>
@@ -107,7 +107,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
 </table></div>
 <p>Para dar una clase basta con la hoja de ensayo de ese curso. En todos los cursos, cada práctica es para todos: no hay equipos ni parejas. Sirven en persona y por videollamada.</p>
 <h2 id="tengo-la-última-versión">¿Tengo la última versión?</h2>
-<p>Cada página lleva su versión arriba y avisa si hay una más nueva. Las presentaciones la llevan abajo a la derecha: compárala con la <a href="./versiones.html">lista de versiones</a>. Si no coincide o no lleva versión, descárgala otra vez.</p>
+<p>Cada página lleva su versión arriba y avisa si hay una más nueva. Las presentaciones la llevan abajo a la derecha: compárala con la <a href="./versiones.html" target="_blank" rel="noopener">lista de versiones</a>. Si no coincide o no lleva versión, descárgala otra vez.</p>
 <h2 id="antes-de-cualquier-curso">Antes de cualquier curso</h2>
 <ul class="lista">
 <li><label><input type="checkbox"><span>Haz todos los ejercicios con una cuenta gratuita, como la de los alumnos. Los textos no se han probado con cuentas gratuitas reales.</span></label></li>
@@ -117,7 +117,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
 <li><label><input type="checkbox"><span>En clase, solo datos inventados. Los reales, en casa y sin datos personales.</span></label></li>
 </ul>
 <h2 id="las-votaciones-con-kahoot">Las votaciones, con Kahoot</h2>
-<p>Todos los cursos votan y repasan con Kahoot. Cada uno juega por su cuenta, con un mote. <a href="https://create.kahoot.it/my-library/folder/4f5e7cea-3a53-438d-a359-2b7821555ca2">Tu carpeta de Kahoot</a> ya tiene los tres del mix, que valen también para otros cursos. En la <a href="./kahoots.html">página de los kahoots</a> están los siete en PDF y en Excel, los pasos, las respuestas y cuál va en cada sesión.</p>
+<p>Todos los cursos votan y repasan con Kahoot. Cada uno juega por su cuenta, con un mote. <a href="https://create.kahoot.it/my-library/folder/4f5e7cea-3a53-438d-a359-2b7821555ca2" target="_blank" rel="noopener">Tu carpeta de Kahoot</a> ya tiene los tres del mix, que valen también para otros cursos. En la <a href="./kahoots.html" target="_blank" rel="noopener">página de los kahoots</a> están los siete en PDF y en Excel, los pasos, las respuestas y cuál va en cada sesión.</p>
 <ul class="lista">
 <li><label><input type="checkbox"><span>Crea los que falten con «PDF to kahoot». Revisa las preguntas, quita las fotos con estrella verde, que son de pago, y pulsa <strong>Save</strong>. Hasta entonces es un borrador y no aparece <strong>Host live</strong>.</span></label></li>
 <li><label><input type="checkbox"><span>Cuenta los jugadores. Con la cuenta personal gratuita entran 10; si sois más, que algunos compartan móvil.</span></label></li>
@@ -125,12 +125,12 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
 <li><label><input type="checkbox"><span>Si Kahoot falla, vota a mano alzada.</span></label></li>
 </ul>
 <h2 id="mix-adultos-y-adolescentes-juntos">Mix: adultos y adolescentes juntos</h2>
-<p>La <a href="./mix/ensayo.html">hoja de ensayo</a> es tu guía completa: los textos para copiar, lo que debería salir, cómo enseñarlo y qué hacer si falla. Contiene las soluciones, así que no la compartas en pantalla: tenla en otra pantalla, en el móvil o impresa. También explica cómo preparar la videollamada y qué compartir en cada reto. Los alumnos usan la <a href="./mix/">página del mix</a>.</p>
+<p>La <a href="./mix/ensayo.html" target="_blank" rel="noopener">hoja de ensayo</a> es tu guía completa: los textos para copiar, lo que debería salir, cómo enseñarlo y qué hacer si falla. Contiene las soluciones, así que no la compartas en pantalla: tenla en otra pantalla, en el móvil o impresa. También explica cómo preparar la videollamada y qué compartir en cada reto. Los alumnos usan la <a href="./mix/" target="_blank" rel="noopener">página del mix</a>.</p>
 <p><strong>Prepara además</strong></p>
 <ul class="lista">
 <li><label><input type="checkbox"><span>No hay equipos: cada reto se resuelve entre todos, de viva voz. Las votaciones van con Kahoot; si falla, a mano alzada.</span></label></li>
 <li><label><input type="checkbox"><span>Ten a mano el enlace del mix para pegarlo en el chat al empezar y después de la pausa.</span></label></li>
-<li><label><input type="checkbox"><span>Crea los tres kahoots con los archivos de la <a href="./mix/ensayo.html#kahoot">hoja de ensayo</a>. Con la cuenta personal gratuita entran 10 jugadores; si sois más, un móvil por familia.</span></label></li>
+<li><label><input type="checkbox"><span>Crea los tres kahoots con los archivos de la <a href="./mix/ensayo.html#kahoot" target="_blank" rel="noopener">hoja de ensayo</a>. Con la cuenta personal gratuita entran 10 jugadores; si sois más, un móvil por familia.</span></label></li>
 <li><label><input type="checkbox"><span>Haz una prueba de pantalla compartida con alguien: letra grande, sin avisos y sin tus conversaciones a la vista.</span></label></li>
 <li><label><input type="checkbox"><span>Instala el agente del reto 5 en tu ordenador: Claude para Windows con plan de pago, o ChatGPT para Windows, que con cuenta gratuita tiene un uso limitado.</span></label></li>
 <li><label><input type="checkbox"><span>Descarga la <a download href="./mix/datos/carpeta-desordenada.zip">carpeta de prueba</a>, extráela y ensaya el reto. Vuelve a extraerla antes de la clase.</span></label></li>
@@ -250,15 +250,15 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
 <p>Quedan 6 minutos de margen hasta las dos horas, y el kahoot 3 usa 5. Si vas tarde, quítalo. Si sobra tiempo, la página tiene dos retos extra: el sábado imposible y el que sabe corrige a la IA.</p>
 <p>En el reto 4, repite al empezar y al acabar que la IA no sustituye al médico.</p>
 <h2 id="ia-essentials">IA Essentials</h2>
-<p>Son dos sesiones: la primera de 1 hora, con <a href="./essentials.html">essentials.html</a>, y la segunda de 45 minutos, con <a href="./equipo.html">equipo.html</a>.</p>
-<p>La <a href="./ensayo-essentials.html">hoja de ensayo</a> tiene el horario, qué proyectar y qué decir en cada práctica, lo que debería salir, los problemas habituales y las respuestas.</p>
+<p>Son dos sesiones: la primera de 1 hora, con <a href="./essentials.html" target="_blank" rel="noopener">essentials.html</a>, y la segunda de 45 minutos, con <a href="./equipo.html" target="_blank" rel="noopener">equipo.html</a>.</p>
+<p>La <a href="./ensayo-essentials.html" target="_blank" rel="noopener">hoja de ensayo</a> tiene el horario, qué proyectar y qué decir en cada práctica, lo que debería salir, los problemas habituales y las respuestas.</p>
 <p>En la segunda sesión, el «equipo» son las cuatro IAs. Cada persona dirige las suyas o sigue la práctica en tu pantalla.</p>
 <h3 id="comprobado-el-27-de-diciembre-de-2026">Comprobado el 27 de diciembre de 2026</h3>
 <ul>
-<li><a href="https://developers.openai.com/api/docs/pricing">Precios de la API de OpenAI</a></li>
-<li><a href="https://chatgpt.com/pricing/">Planes de ChatGPT</a>: la cuenta gratuita incluye Skills y 27.000 tokens de contexto en el modo Instant</li>
-<li><a href="https://learn.chatgpt.com/docs/pricing">Codex por planes</a> y <a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">subagentes</a></li>
-<li><a href="https://openai.com/policies/eu-terms-of-use/">Condiciones de uso para Europa</a></li>
+<li><a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">Precios de la API de OpenAI</a></li>
+<li><a href="https://chatgpt.com/pricing/" target="_blank" rel="noopener">Planes de ChatGPT</a>: la cuenta gratuita incluye Skills y 27.000 tokens de contexto en el modo Instant</li>
+<li><a href="https://learn.chatgpt.com/docs/pricing" target="_blank" rel="noopener">Codex por planes</a> y <a href="https://learn.chatgpt.com/docs/agent-configuration/subagents" target="_blank" rel="noopener">subagentes</a></li>
+<li><a href="https://openai.com/policies/eu-terms-of-use/" target="_blank" rel="noopener">Condiciones de uso para Europa</a></li>
 </ul>
 <p>Los menús y los límites cambian a menudo. Los prompts no se han probado con una cuenta de alumno: hazlo antes de la clase.</p>
 </main></body></html>
