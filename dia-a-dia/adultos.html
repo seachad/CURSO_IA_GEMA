@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IA para el día a día: adultos</title>
+<meta name="description" content="Curso práctico de una hora para resolver con la IA los líos de casa: papeles, compra, reclamaciones, tarifas, viajes y agenda.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314323a'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%23ffd166' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dia.css">
+</head>
+<body class="mayor">
+<header class="b" id="arranque">
+  <div class="dos">
+    <div>
+      <h1>IA para el día a día: quítate un lío de encima en una hora</h1>
+      <p>Papeles, compra, reclamaciones, tarifas, viajes o agenda. Elige uno y sal de aquí con una IA que ya conoce tu caso y te ayuda con él.</p>
+      <div class="fila"><a class="btn" href="#ideas">Empezar</a><a class="btn claro" href="ia-dia-a-dia-adultos.pptx" download>Descargar la presentación</a></div>
+      <p class="nota">Necesitas un portátil y una cuenta gratuita de ChatGPT o de Claude. No hace falta saber de informática.</p>
+    </div>
+    <div class="demo">
+      <h2 style="font-size:26px">Marca lo que le cuentas y mira la respuesta</h2>
+      <label><input type="checkbox"><span>Somos cuatro y un niño es alérgico a los frutos secos.</span></label><label><input type="checkbox"><span>Tengo 20 minutos.</span></label><label><input type="checkbox"><span>Hay que gastar huevos y calabacines.</span></label>
+      <p class="yo">Tú: ¿Qué hago de cenar?</p>
+      <output id="respuesta" aria-live="polite"></output>
+      <p class="nota" style="margin:12px 0 0">Las respuestas son ejemplos escritos para esta página.</p>
+    </div>
+  </div>
+</header>
+<nav aria-label="Secciones"><a href="#plan">Plan</a><a href="#ideas">Cinco ideas</a><a href="#elige">Elige</a><a href="#proyecto">Tu proyecto</a><a href="#encargo">El encargo</a><a href="#critica">Segunda IA</a><a href="#comprueba">Comprueba</a><a href="#aprende">Que aprenda</a><a href="#cierre">Cierre</a><a href="#despues">Después</a></nav>
+<main>
+<section class="b suave" id="plan">
+  <h2>La hora, de un vistazo</h2>
+  <p>Si te pierdes, vuelve aquí y mira qué toca. Los números son minutos.</p>
+  <ol class="plan" id="tiempos"></ol>
+</section>
+
+<section class="b" id="ideas">
+  <p class="min">Minutos 5 a 12</p>
+  <h2>Cinco ideas y ya puedes empezar</h2>
+  <dl>
+    <div><dt>Contexto</dt><dd>Todo lo que la IA tiene delante para responderte: lo que escribes, lo que le subes y lo que ya habéis hablado. <b>Si no se lo cuentas, no lo sabe.</b></dd></div>
+    <div><dt>Proyecto</dt><dd>Un espacio para un solo tema, con sus instrucciones, sus archivos y sus chats. Así no empiezas de cero cada vez. En casa puedes tener uno para los papeles, otro para la compra y otro para los viajes.</dd></div>
+    <div><dt>Encargo</dt><dd>Lo que pides. Di qué quieres conseguir, con qué datos y qué no debe hacer. Puedes pedir trabajos grandes, no solo frases sueltas.</dd></div>
+    <div><dt>Segunda IA</dt><dd>Otro chat que no sabe nada del primero y busca sus fallos. Quien ha hecho un trabajo ve peor sus propios errores.</dd></div>
+    <div><dt>Comprobar</dt><dd>La IA puede sonar muy segura y equivocarse. No hace falta revisarlo todo: <b>revisa tú lo que más te costaría deshacer.</b></dd></div>
+  </dl>
+</section>
+
+<section class="b suave" id="elige">
+  <p class="min">Minutos 12 a 16</p>
+  <h2>Elige un problema tuyo</h2>
+  <p>Al elegirlo, todos los textos de esta página se adaptan a tu caso.</p>
+  <fieldset class="casos" id="casos"><legend>¿Qué te quita más tiempo o más paciencia?</legend></fieldset>
+  <div class="dos">
+    <div>
+      <h3>Qué necesitas tener a mano</h3>
+      <p data-c="prepara"></p>
+      <div class="ojo"><p><b>Antes de subir nada, tacha los datos privados:</b> nombres, DNI, dirección, cuenta bancaria y datos de salud, tuyos y de otras personas.</p></div>
+    </div>
+    <div>
+      <h3>¿No tienes nada preparado? Usa este ejemplo</h3>
+      <div class="copia"><pre data-c="ejemplo"></pre></div>
+      <button class="btn claro" type="button" id="bajar">Descargar el ejemplo como archivo</button>
+      <p class="nota" style="margin-top:14px">El ejemplo lleva una trampa a propósito. A ver si la IA la encuentra.</p>
+    </div>
+  </div>
+</section>
+
+<section class="b" id="proyecto">
+  <p class="min">Minutos 16 a 25</p>
+  <h2>Monta tu proyecto</h2>
+  <p>Elige la IA que usas y la página te enseñará sus pasos.</p><div class="elige" role="group" aria-label="IA que usas"><button type="button" value="chatgpt">Uso ChatGPT</button><button type="button" value="claude">Uso Claude</button></div>
+  <ol class="pasos">
+    <li><h3>Crea el proyecto</h3><div data-ia="chatgpt"><p>Entra en <a href="https://chatgpt.com">ChatGPT</a>. En la barra lateral, pulsa <b>Nuevo proyecto</b> y ponle el nombre <b data-c="nombre"></b>. Si te deja elegir la memoria, marca <b>solo del proyecto</b>.</p></div><div data-ia="claude" hidden><p>Entra en <a href="https://claude.ai">Claude</a>. En la barra lateral, abre <b>Proyectos</b>, pulsa <b>Nuevo proyecto</b> y ponle el nombre <b data-c="nombre"></b>. La cuenta gratuita permite 5 proyectos.</p></div></li>
+    <li><h3>Escribe las instrucciones</h3><div data-ia="chatgpt"><p>En el proyecto, abre el menú de los tres puntos y entra en la configuración. Pega este texto en <b>Instrucciones</b> y completa el hueco de «Sobre mí».</p></div><div data-ia="claude" hidden><p>En la página del proyecto, busca <b>Instrucciones</b>. Pega este texto y completa el hueco de «Sobre mí».</p></div><div class="copia"><pre data-p="instrucciones"></pre></div></li>
+    <li><h3>Dale tus datos</h3><div data-ia="chatgpt"><p>Dentro del proyecto, pulsa para <b>añadir archivos</b> y sube tu archivo, o descarga el ejemplo de arriba y sube ese. La cuenta gratuita permite unas 3 subidas al día y 5 archivos por proyecto: sube solo uno.</p></div><div data-ia="claude" hidden><p>En la página del proyecto, busca <b>Archivos</b> y sube el tuyo, o descarga el ejemplo de arriba y sube ese.</p></div></li>
+  </ol>
+  <details><summary>No encuentro el botón</summary><p>Los menús cambian a menudo y en el móvil están en otro sitio. Pregúntaselo a la propia IA: «¿Dónde creo un proyecto en esta aplicación?».</p></details>
+  <details><summary>No me deja subir el archivo</summary><p>Abre el archivo, copia el texto y pégalo en el primer mensaje del chat. Funciona igual para esta clase.</p></details>
+</section>
+
+<section class="b suave" id="encargo">
+  <p class="min">Minutos 25 a 35</p>
+  <h2>Pide en grande y deja que te entreviste</h2>
+  <p>Casi todos pedimos cosas pequeñas. Coge lo último que pedirías y súbelo de nivel dos veces. Este es tu caso, <span class="caso" data-c="nombre"></span>:</p>
+  <ol class="escalera">
+    <li style="background:var(--fondo)"><b>Lo de siempre</b><span data-c="n1"></span></li>
+    <li style="background:var(--fondo)"><b>Un nivel más</b><span data-c="n2"></span></li>
+    <li><b>El encargo grande</b><span data-c="n3"></span></li>
+  </ol>
+  <ol class="pasos">
+    <li><h3>Abre un chat dentro del proyecto y pega el encargo</h3><p>Antes de trabajar, la IA te dirá qué no has pensado y te hará preguntas. Así decides tú, y no ella por su cuenta.</p><div class="copia"><pre data-p="encargo"></pre></div></li>
+    <li><h3>Contesta a sus preguntas</h3><p>Basta con la letra o el número. Si ninguna opción te sirve, escribe la tuya. Si no lo sabes, coge la recomendada.</p></li>
+    <li><h3>Lee el resultado una vez</h3><p>Todavía no lo corrijas. Primero lo va a mirar otra IA.</p></li>
+  </ol>
+</section>
+
+<section class="b oscuro" id="critica">
+  <p class="min">Minutos 35 a 43</p>
+  <h2>Que otra IA le busque los fallos</h2>
+  <p>En tu caso, la segunda IA actuará como <b data-c="critico"></b>.</p>
+  <ol class="pasos">
+    <li><h3>Abre un chat que no sepa nada</h3><div data-ia="chatgpt"><p>Abre un <b>chat temporal</b>: es el botón de arriba a la derecha cuando empiezas un chat nuevo fuera del proyecto. Así la segunda IA no sabe nada de lo anterior.</p></div><div data-ia="claude" hidden><p>Abre un chat nuevo <b>fuera del proyecto</b>, en modo <b>incógnito</b> si te aparece. Así la segunda IA no sabe nada de lo anterior.</p></div></li>
+    <li><h3>Pega este mensaje con el trabajo y los datos</h3><p>Sustituye los dos huecos: la respuesta de la primera IA y tus datos.</p><div class="copia"><pre data-p="critico"></pre></div></li>
+    <li><h3>Devuelve la revisión al primer chat</h3><div class="copia"><pre data-p="vuelta"></pre></div></li>
+  </ol>
+  <p>Con una vuelta basta. La segunda IA también se equivoca, así que la última palabra es tuya.</p>
+</section>
+
+<section class="b" id="comprueba">
+  <p class="min">Minutos 43 a 48</p>
+  <h2>Comprueba tú lo que más duele</h2>
+  <div class="dos">
+    <div>
+      <p>Una errata se arregla en segundos. Otros errores salen caros. Pregúntale cuál sería el peor y ve tú a mirarlo.</p>
+      <ol class="pasos">
+        <li><h3>Pega esto en el chat del proyecto</h3></li>
+        <li><h3>Abre tus datos y busca esa frase</h3><p>Léela con tus ojos. Si hay cuentas, hazlas con la calculadora. Si hay precios, horarios o leyes, míralos en la web oficial.</p></li>
+        <li><h3>Decide tú</h3><p>La IA propone. Firmar, pagar, enviar o entregar es cosa tuya.</p></li>
+      </ol>
+    </div>
+    <div>
+      <div class="copia"><pre data-p="deshacer"></pre></div>
+      <details id="trampa"><summary>Ver la trampa del ejemplo</summary><p data-c="trampa"></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="b suave" id="aprende">
+  <p class="min">Minutos 48 a 54</p>
+  <h2>Que la próxima vez acierte a la primera</h2>
+  <div class="dos">
+    <ol class="pasos">
+      <li><h3>Pregúntale qué le faltó</h3><p>Pega este texto al final del chat.</p></li>
+      <li><h3>Guarda las reglas</h3><p>Quita las que no te convenzan. Pega el resto en las <b>instrucciones del proyecto</b>, debajo de lo que ya había.</p></li>
+      <li><h3>Haz la prueba</h3><p>Abre otro chat dentro del proyecto y pide algo pequeño: «<span data-c="n1s"></span>». Debería conocer tu caso sin que se lo cuentes.</p></li>
+    </ol>
+    <div><div class="copia"><pre data-p="aprende"></pre></div><p><b>Una norma fácil:</b> si has tenido que corregir lo mismo dos veces, conviértelo en una regla.</p></div>
+  </div>
+</section>
+
+<section class="b" id="cierre">
+  <p class="min">Minutos 54 a 60</p>
+  <h2>Haz que se repita y cuéntalo</h2>
+  <div class="dos">
+    <div><h3>Que te pregunte a ti</h3><div data-ia="chatgpt"><p>En un chat normal, pega este texto. ChatGPT creará una tarea y te avisará cuando toque. La cuenta gratuita permite 3 tareas activas, como mucho una vez al día y sin hora exacta: por la mañana, por la tarde o por la noche.</p><p>La tarea <b>no ve los archivos del proyecto</b>. Por eso el texto le pide que te pregunte.</p></div><div data-ia="claude" hidden><p>Las tareas programadas de Claude son de pago. Con la cuenta gratuita, pon una alarma en el móvil y pega este texto en el proyecto cuando suene.</p></div><div class="copia"><pre data-p="cada"></pre></div></div>
+    <div><h3>Cada uno, 30 segundos</h3><ul><li>Qué problema ha elegido.</li><li>Qué fallo encontró la segunda IA.</li><li>Qué regla ha guardado.</li></ul>
+    <h3>Tres normas para siempre</h3><ul><li><b>Protege tus datos.</b> Tacha antes de subir.</li><li><b>Comprueba lo importante</b> en la fuente original.</li><li><b>En salud, impuestos y asuntos legales,</b> usa la IA para entender y preparar preguntas. La decisión, con un profesional.</li></ul></div>
+  </div>
+</section>
+
+<section class="b suave" id="despues">
+  <h2>Para después de la clase</h2>
+  <h3>Rescata un chat que te desesperó</h3>
+  <p>Busca una conversación larga en la que repetiste lo mismo varias veces. Pega esto al final:</p>
+  <div class="copia"><pre data-p="rescate"></pre></div>
+  <h3>Tu segundo proyecto</h3>
+  <p>Vuelve a <a href="#elige">Elige un problema tuyo</a>, marca otro y repite los pasos. Un proyecto para cada tema importante.</p>
+  <h3>Si quieres ir más lejos</h3>
+  <p>Claude tiene unos proyectos más avanzados: le das un encargo grande, reparte el trabajo entre varias IAs a la vez y te avisa cuando te necesita. Están en pruebas, se activan poco a poco y piden un <a href="https://claude.com/pricing">plan de pago</a>, desde 20 dólares al mes. Para lo que haces en esta clase no te hacen falta.</p>
+</section>
+</main>
+<footer class="b nota"><p>IA para el día a día, curso para adultos. Las ideas de fondo se inspiran en el boletín de <a href="https://ruben.substack.com">Ruben Hassid</a>. Los menús y los límites de ChatGPT y Claude cambian a menudo; esta guía se revisó el 29 de diciembre de 2026.</p></footer>
+<script>
+const CURSO = {
+ "id": "adultos",
+ "demo": {
+  "000": "Puedes hacer pollo al horno, pasta o una ensalada completa. ¿Te apetece algo en especial?",
+  "100": "Pasta con tomate y queso para cuatro. Sin pesto, que suele llevar frutos secos.",
+  "010": "Tortilla francesa con ensalada. En 15 minutos está lista.",
+  "001": "Tortilla de calabacín. Gastas los huevos y los calabacines de una vez.",
+  "110": "Pasta con tomate para cuatro, en 15 minutos. Sin pesto, que suele llevar frutos secos.",
+  "101": "Tortilla de calabacín para cuatro, con 8 huevos y sin frutos secos. Cuenta con unos 35 minutos.",
+  "011": "Revuelto de calabacín. Córtalo fino y lo tienes en 15 minutos.",
+  "111": "Revuelto de calabacín para cuatro, en 20 minutos: 8 huevos y 2 calabacines, sin frutos secos. Si lo acompañas con pan, mira en la etiqueta que no avise de trazas."
+ },
+ "tiempos": [
+  [
+   5,
+   "Arranque",
+   "arranque"
+  ],
+  [
+   7,
+   "Cinco ideas",
+   "ideas"
+  ],
+  [
+   4,
+   "Elige",
+   "elige"
+  ],
+  [
+   9,
+   "Tu proyecto",
+   "proyecto"
+  ],
+  [
+   10,
+   "El encargo",
+   "encargo"
+  ],
+  [
+   8,
+   "Segunda IA",
+   "critica"
+  ],
+  [
+   5,
+   "Comprueba",
+   "comprueba"
+  ],
+  [
+   6,
+   "Que aprenda",
+   "aprende"
+  ],
+  [
+   6,
+   "Cierre",
+   "cierre"
+  ]
+ ],
+ "casos": [
+  {
+   "id": "papeles",
+   "nombre": "Papeles de casa",
+   "corto": "Entender contratos, cartas y recibos sin perder plazos",
+   "quiero": "entender los contratos, cartas y recibos que llegan a casa y no perder ningún plazo",
+   "prepara": "Un contrato, una carta o un recibo. Tacha antes nombres, DNI, dirección y cuenta bancaria.",
+   "n1": "Explícame este contrato.",
+   "n2": "Dime a qué me obliga, hasta cuándo y cuánto me puede costar.",
+   "n3": "Revisa todos los papeles que te doy y hazme una tabla con lo que me obliga cada uno, cuánto cuesta, qué plazo tiene y qué tengo que hacer. Dime también qué no cuadra entre ellos.",
+   "critico": "un abogado muy desconfiado que ha visto miles de contratos",
+   "accion": "dar de baja o firmar uno de estos contratos",
+   "cada": "El día 1 de cada mes, por la mañana, pregúntame qué papeles nuevos han llegado y qué plazos tengo este mes. Ayúdame a ordenarlos por urgencia.",
+   "ejemplo": "CONTRATO DE GIMNASIO (inventado)\nCuota: 34,90 € al mes. Matrícula: 45 €.\nPermanencia: 12 meses desde el 1 de febrero de 2027.\nCláusula 4. El contrato se renueva solo por otros 12 meses. Para evitarlo hay que avisar por escrito con 15 días de antelación.\nCláusula 7. Baja anticipada: se paga el 50 % de las cuotas que falten.\nCláusula 9. El aviso para no renovar debe llegar con 30 días de antelación.",
+   "trampa": "La cláusula 4 pide 15 días de aviso y la 9 pide 30. ¿Te ha avisado la IA? Lo prudente es contar con 30 y preguntar al gimnasio por escrito.",
+   "n1s": "Explícame este contrato"
+  },
+  {
+   "id": "menu",
+   "nombre": "Menú y compra",
+   "corto": "Dejar de pensar cada día qué se cena",
+   "quiero": "organizar las cenas y la compra de mi casa sin pensarlo cada día",
+   "prepara": "Cuántos sois, alergias, presupuesto, qué días hay prisa y qué queda en la nevera.",
+   "n1": "Dame una idea para cenar hoy.",
+   "n2": "Hazme las cenas de esta semana con lo que tengo.",
+   "n3": "Prepara las cenas de cuatro semanas sin repetir platos, con la lista de la compra de cada semana ordenada por secciones y sin pasarte del presupuesto. Ten en cuenta alergias, días con prisa y lo que hay que gastar.",
+   "critico": "la persona más quisquillosa de la casa, que además vigila las alergias y el gasto",
+   "accion": "hacer la compra con esta lista",
+   "cada": "Cada domingo por la mañana, pregúntame qué queda en la nevera y qué días hay prisa. Con eso, prepárame las cenas y la lista de la compra de la semana.",
+   "ejemplo": "MI CASA (datos inventados)\nSomos 4: dos adultos y dos niños. Uno de los niños es alérgico a los frutos secos.\nPresupuesto para cenas: 60 € a la semana.\nMartes y jueves llegamos tarde: 20 minutos como máximo.\nEn la nevera: 8 huevos, 2 calabacines, medio paquete de espinacas.\nEn la despensa: pasta, arroz, tomate frito, un bote de pesto, garbanzos.\nPlatos que gustan: tortilla, pasta con pesto, lentejas, pescado al horno.",
+   "trampa": "El pesto suele llevar frutos secos y aparece dos veces en la lista. Si la IA lo ha puesto en el menú, es un fallo serio. En alergias, lee siempre la etiqueta.",
+   "n1s": "Dame una idea para cenar hoy"
+  },
+  {
+   "id": "reclamar",
+   "nombre": "Reclamaciones",
+   "corto": "Escribir ese correo que llevas días aplazando",
+   "quiero": "escribir reclamaciones y mensajes difíciles que sean claros, educados y firmes",
+   "prepara": "Qué pasó, fechas, importes, qué te han contestado y qué pides tú.",
+   "n1": "Escríbeme un correo para reclamar.",
+   "n2": "Ordena lo que pasó por fechas y escribe el correo con lo que pido.",
+   "n3": "Prepara la reclamación completa: los hechos por fechas, el correo, los documentos que debo adjuntar, qué pueden responderme y qué hago si no contestan en dos semanas. Avísame de cualquier dato que no coincida.",
+   "critico": "la persona de atención al cliente que busca cualquier motivo para decir que no",
+   "accion": "enviar esta reclamación",
+   "cada": "Cada lunes por la mañana, pregúntame si me han contestado a las reclamaciones abiertas. Según lo que te diga, propón el siguiente paso.",
+   "ejemplo": "LAVADORA AVERIADA (caso inventado)\nCompra: 3 de marzo de 2026, en una tienda de electrodomésticos de España.\nPrecio según la factura: 389 €.\n10 de noviembre: deja de centrifugar.\n12 de noviembre: llamo. Me dicen que la garantía era de 6 meses y que la reparación cuesta 120 €.\n14 de noviembre: escribo un correo. No contestan.\nLo que pido: que la reparen gratis o me devuelvan los 398 €.",
+   "trampa": "La factura dice 389 € y la petición dice 398 €. Además, conviene comprobar lo de los 6 meses: en España, la garantía legal de un producto nuevo es de 3 años. Búscalo en una web oficial de consumo antes de citarlo.",
+   "n1s": "Escríbeme un correo para reclamar"
+  },
+  {
+   "id": "comparar",
+   "nombre": "Comparar antes de pagar",
+   "corto": "Elegir tarifa de móvil, luz o seguro sin líos",
+   "quiero": "comparar ofertas y tarifas antes de contratar y saber cuánto pagaré de verdad",
+   "prepara": "Las ofertas copiadas de la web o tu recibo actual, sin datos personales.",
+   "n1": "¿Cuál de estas dos ofertas es mejor?",
+   "n2": "Calcula lo que pagaría en un año con cada oferta.",
+   "n3": "Compara todas las ofertas con lo que pago ahora: coste del primer año y del segundo, permanencia, letra pequeña y qué pierdo si cambio. Enséñame las cuentas y las preguntas que debo hacer antes de firmar.",
+   "critico": "un experto en consumo que no se fía de ninguna oferta",
+   "accion": "contratar una de estas ofertas",
+   "cada": "El día 1 de cada mes, por la mañana, pregúntame si me ha subido algún recibo o si me caduca alguna oferta. Ayúdame a decidir si toca comparar.",
+   "ejemplo": "DOS TARIFAS DE MÓVIL (inventadas)\nOferta A: 19 € al mes los 6 primeros meses. Después, 32 € al mes. Permanencia de 12 meses. 50 GB.\nOferta B: 25 € al mes, precio fijo. Sin permanencia. 40 GB.\nAhora pago 29 € al mes por 20 GB y gasto unos 12 GB.\nEl anuncio de la oferta A dice: «La más barata del año».",
+   "trampa": "El primer año, la A cuesta 306 € (6 × 19 + 6 × 32) y la B, 300 € (12 × 25). La que se anuncia como más barata sale más cara. Haz tú la cuenta con la calculadora.",
+   "n1s": "¿Cuál de estas dos ofertas es mejor?"
+  },
+  {
+   "id": "viaje",
+   "nombre": "Viajes",
+   "corto": "Organizar una escapada sin veinte pestañas abiertas",
+   "quiero": "organizar viajes que encajen con las personas que van, el tiempo y el presupuesto",
+   "prepara": "Fechas, quién va, presupuesto, reservas hechas y qué no os gusta.",
+   "n1": "¿Qué se puede ver en Oporto?",
+   "n2": "Hazme un plan de tres días con lo que ya tengo reservado.",
+   "n3": "Prepara el viaje entero: plan por días con tiempos reales entre sitios, gasto por persona, qué hay que reservar y cuándo, un plan para lluvia y la lista de maleta. Avísame de cualquier choque entre reservas.",
+   "critico": "el viajero más protestón del grupo, que odia correr y pagar de más",
+   "accion": "pagar las reservas de este viaje",
+   "cada": "Cada viernes por la mañana, hasta que salgamos de viaje, pregúntame qué está reservado y dime qué falta por cerrar.",
+   "ejemplo": "ESCAPADA A OPORTO (inventada)\nViernes a domingo. Vamos 4: dos adultos, una abuela que anda despacio y una niña de 9 años.\nPresupuesto: 900 € en total. Vuelos ya pagados: 320 €. Hotel, dos noches: 260 €.\nLlegada: viernes a las 12:15.\nVuelta: domingo, vuelo a las 11:40.\nReservado: visita guiada el domingo a las 12:00.\nNo queremos: cuestas largas ni museos de más de una hora.",
+   "trampa": "La visita del domingo es a las 12:00 y el vuelo sale a las 11:40. Además, los horarios y precios que dé la IA hay que mirarlos en la web de cada sitio.",
+   "n1s": "¿Qué se puede ver en Oporto?"
+  },
+  {
+   "id": "agenda",
+   "nombre": "Agenda familiar",
+   "corto": "Juntar avisos, citas y tareas en un solo plan",
+   "quiero": "juntar los avisos, citas y tareas de la familia en un plan semanal claro",
+   "prepara": "Los avisos del colegio, las citas y los horarios. Usa iniciales en vez de nombres.",
+   "n1": "Ordéname estos avisos.",
+   "n2": "Hazme el plan de la semana y dime qué choca.",
+   "n3": "Haz el plan de la semana de toda la familia: qué pasa cada día, quién se encarga, qué hay que preparar la noche antes y qué choca. Reparte las tareas de forma justa y propón una solución para cada choque.",
+   "critico": "una abuela muy práctica que ha criado a cinco hijos y ve venir todos los problemas",
+   "accion": "dar por bueno este plan y avisar a la familia",
+   "cada": "Cada domingo por la tarde, pregúntame qué avisos y citas hay esta semana. Con eso, prepárame el plan de la familia y dime qué choca.",
+   "ejemplo": "LA SEMANA (datos inventados)\nH, 12 años: fútbol martes y jueves, de 17:00 a 18:30.\nH: dentista el martes a las 17:30.\nL, 8 años: excursión el jueves. La autorización se entrega el miércoles como muy tarde.\nL: cumpleaños de una amiga el viernes a las 18:00. Falta el regalo.\nAdulto 1: trabaja hasta las 18:00 de lunes a jueves.\nAdulto 2: tardes libres, menos el miércoles.",
+   "trampa": "El martes, el dentista de H cae en medio del fútbol. Mira si la IA lo ha visto y si recuerda la autorización del miércoles.",
+   "n1s": "Ordéname estos avisos"
+  }
+ ],
+ "plantillas": {
+  "instrucciones": "Este proyecto sirve para {quiero}.\n\nSobre mí: [cuenta aquí tu situación en dos frases, sin datos privados]\n\nCómo quiero que trabajes:\n- Háblame en español claro. Respuestas cortas y por pasos.\n- Usa primero los datos que yo te dé. Si falta algo importante, pregúntame. No te lo inventes.\n- Separa lo que está en mis datos de lo que supones tú.\n- Avísame de los plazos, los costes y todo lo que no cuadre.",
+  "encargo": "{n3}\n\nUsa los datos que te he dado en este proyecto y léelos enteros. No empieces todavía.\n\n1. Dime las 3 cosas más importantes que vería alguien con mucha experiencia en esto y que yo no he mencionado.\n2. Entrevístame: como máximo 5 preguntas, de una en una, con 4 respuestas para elegir. Marca la que me recomiendas.\n3. Resume en pocas líneas lo que hemos decidido. Después, hazlo.",
+  "critico": "Actúa como {critico}.\n\nAbajo tienes un trabajo que ha hecho otra IA y los datos de los que partía. Puede tener errores.\n\n- Compara cada dato, fecha y cuenta del trabajo con los datos de partida.\n- Dime como máximo 5 fallos, del más grave al menos grave. En cada uno: la frase exacta, qué falla y cómo se arregla.\n- No lo reescribas. Si algo está bien, no inventes un problema.\n\nEL TRABAJO:\n[pega aquí la respuesta de la primera IA]\n\nLOS DATOS DE PARTIDA:\n[pega aquí tus datos]",
+  "vuelta": "Otra IA ha revisado tu trabajo. Dime con qué fallos estás de acuerdo y con cuáles no, y por qué. Después corrige solo los fallos de verdad y marca lo que has cambiado.\n\n[pega aquí la revisión]",
+  "deshacer": "Estoy a punto de {accion}, con lo que me has preparado.\n\nAntes, vuelve a mirar mis datos originales, no tu resumen. ¿Qué error me costaría más deshacer? Enséñamelo primero, con la frase exacta de mis datos en la que te basas, para que la lea yo.\n\nDespués dime qué plazos o costes debo conocer, qué no has podido leer y de qué no estás seguro.",
+  "aprende": "¿Qué habrías necesitado saber para acertar a la primera?\n\nRepasa este chat entero. Convierte lo que te he corregido o aclarado en reglas para la próxima vez: 3 como máximo, de una frase cada una. Escríbelas listas para pegar en las instrucciones del proyecto.",
+  "cada": "{cada}",
+  "rescate": "Vuelve a leer esta conversación desde mi primer mensaje.\n\n1. Busca lo que te he pedido cambiar más de una vez y conviértelo en reglas de una frase. 5 como máximo.\n2. Averigua qué quería conseguir desde el principio y escribe el mensaje que debería haberte enviado: qué necesito, para quién, con qué datos, cómo es un buen resultado y qué hay que evitar. Si falta un dato, deja un hueco entre [corchetes]."
+ }
+};
+</script>
+<script src="dia.js"></script>
+</body>
+</html>
