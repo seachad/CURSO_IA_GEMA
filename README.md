@@ -27,7 +27,7 @@ Taller de 1 hora y 50 minutos por videollamada, con un equipo de adultos y otro 
 
 - **Web:** [mix/index.html](mix/index.html)
 - **Hoja de ensayo para quien da la clase, con soluciones:** [mix/ensayo.html](mix/ensayo.html)
-- **Kahoots:** tres archivos para importar en `mix/kahoot/`, generados con `mix/fuente/kahoot.py`
+- **Kahoots de todos los cursos:** [página con archivos y respuestas](https://seachad.github.io/CURSO_IA_GEMA/kahoots.html). Los archivos están en `mix/kahoot/` y salen de `mix/fuente/kahoot.py`
 - **Presentación:** [abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fmix%2Fia-mix.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/mix/ia-mix.pptx)
 - **Datos inventados:** `mix/datos/`
 - **Para cambiar algo:** edita `mix/fuente/textos.py` o `ensayo.py` y ejecuta `python3 build.py`, `python3 ppt.py` y `python3 dia2.py` (segundas sesiones de `dia-a-dia/`) en `mix/fuente/`. La PPT necesita `python-pptx` y `qrcode`; la carpeta de prueba, `python-docx`, `reportlab` y `Pillow`.

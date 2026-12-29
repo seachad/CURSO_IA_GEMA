@@ -102,14 +102,14 @@ sec('x2', 'Extra: el que sabe corrige a la IA', papeles('x2') + '<p>Elegid un te
  ('El experto da su veredicto', '<p>¿Qué ha explicado bien? ¿Qué falta o no es exacto? Si os da tiempo, cambiad los papeles con otro tema.</p>')) + lleva('sirve para estudiar un examen y para entender un papel. En lo que no dominas no verás los errores, así que compruébalo en otra fuente.')) + \
 sec('llevar', 'Textos para llevar', '<p>Guarda esta página en favoritos. Copia, rellena los huecos y listo.</p>' + ''.join(f'<h3>{t}</h3>{copia(x, "largo")}' for t, x in LLEVAR), 'suave') + \
 '</main><footer class="b nota"><p>IA mix. Los nombres de modelos, los menús y los límites cambian a menudo; esta página se revisó el 29 de diciembre de 2026. Los datos de los retos son inventados.</p></footer>'
-MIX = cuerpo.replace(KJ, '')  # las segundas sesiones no usan Kahoot
+MIX = cuerpo
 casos = json.dumps([{k: c[k] for k in ('id', 'prepara', 'n3', 'ejemplo')} for c in CASOS], ensure_ascii=False)
 ZIP = 'data:application/zip;base64,' + base64.b64encode((RAIZ / 'datos' / 'carpeta-desordenada.zip').read_bytes()).decode()
 enlaza = lambda x: x.replace('href="datos/carpeta-desordenada.zip" download', f'href="{ZIP}" download="carpeta-desordenada.zip"')
 (RAIZ / 'index.html').write_text(pagina('IA mix: adultos y adolescentes', 'Taller práctico de IA por videollamada para adultos y adolescentes juntos.', enlaza(cuerpo), f'window.CASOS = {casos}; const MOLDE6 = {json.dumps(R6A, ensure_ascii=False)};'), encoding='utf-8')
 
 # ---------- Hoja de ensayo ----------
-from ensayo import KAHOOT, ENSAYO, BOTONES, ORDEN, ANTES, VIDEO, TARDE, TITULOS
+from ensayo import KAHOOT, CREAR, JUGAR, TABLAK, ENSAYO, BOTONES, ORDEN, ANTES, VIDEO, TARDE, TITULOS
 R = banco.R
 def reto(i, titulo, e):
     hazlo = pasos(*[(t, (f'<p>{n}</p>' if n else '') + (copia(x, 'largo') if x else '')) for t, n, x in e['hazlo']])
@@ -124,4 +124,18 @@ cuerpo = f'''<header class="b suave"><h1>Hoja de ensayo</h1><p>Para quien da la 
 ''' + ''.join(reto(k, t, ENSAYO[k]) for k, t in TITULOS.items()) + \
 f'<section class="b suave" id="horario"><h2>Horario y qué recortar</h2>{tabla(["Minutos", "Qué toca", "Si vas tarde"], [("{} a {}".format(*minutos(k)), t, TARDE[k]) for _, t, k in PLAN])}<p>Sobran 10 minutos hasta las dos horas. Son tu margen; el kahoot final usa 5.</p></section></main>'
 (RAIZ / 'ensayo.html').write_text(pagina('Hoja de ensayo: IA mix', 'Guía para quien da la clase.', enlaza(cuerpo)), encoding='utf-8')
+
+# ---------- Todos los kahoots, para quien da la clase ----------
+from kahoot import KAHOOTS, OTROS_K
+TK = {n: (ti, ps) for n, ti, ps in KAHOOTS + OTROS_K}
+USO = [('IA mix', [('1-inicio', 'Al empezar'), ('2-timos', 'Reto 2'), ('3-final', 'Al acabar, si hay tiempo')]),
+ ('Adultos y adolescentes, sesión 1', [('1-inicio', 'En «Las IA de hoy», los 8 minutos opcionales del principio'), ('4-dia-a-dia', 'Al acabar: 5 minutos más')]),
+ ('Adultos, sesión 2', [('2-timos', 'Al empezar'), ('3-final', 'Al acabar: 5 minutos más')]), ('Adolescentes, sesión 2', [('2-timos', 'Al empezar'), ('5-paga-y-agente', 'Al acabar: 5 minutos más')]),
+ ('IA Essentials, sesión 1', [('6-essentials-1', 'Al acabar: 5 minutos más')]), ('IA Essentials, sesión 2', [('7-essentials-2', 'Al acabar: 4 minutos más')])]
+baja_k = lambda n: f'<a href="mix/kahoot/{n}.xlsx" download>Descargar {n}.xlsx</a>'
+cuerpo = f'''<header class="b suave"><h1>Los kahoots de los cursos</h1><p>Para quien da la clase. Contiene las respuestas: no la compartas en pantalla.</p><div class="fila"><a class="btn" href="guia.html">Guía de los cursos</a><a class="btn claro" href="mix/ensayo.html">Hoja de ensayo del mix</a></div></header><main>
+<section class="b"><h2>Qué kahoot va en cada sesión</h2>{tabla(["Curso", "Kahoot", "Cuándo", "Archivo"], [(f"<b>{c}</b>" if not i else "", TK[n][0], cu, baja_k(n)) for c, ks in USO for i, (n, cu) in enumerate(ks)])}<p>El 1, el 2 y el 3 valen para varios cursos: créalos una sola vez.</p><div class="ojo"><p><b>Con la cuenta personal gratuita solo entran 10 jugadores.</b> Si sois más, que juegue un móvil por pareja o por familia, o vota a mano alzada.</p></div></section>
+<section class="b suave"><div class="dos"><div><h3>Para crearlos</h3>{CREAR}</div><div><h3>En clase</h3>{JUGAR}<p><b>Si Kahoot falla, no lo arregles en directo:</b> lee las preguntas de abajo y vota a mano alzada.</p></div></div></section>
+<section class="b"><h2>Preguntas y respuestas</h2>{"".join(f"<details><summary>{ti} ({len(ps)} preguntas)</summary>{TABLAK(ps)}</details>" for ti, ps in TK.values())}</section></main>'''
+(RAIZ.parent / 'kahoots.html').write_text(pagina('Los kahoots de los cursos', 'Para quien da la clase.', cuerpo).replace('href="../img/', 'href="img/'), encoding='utf-8')
 print('hecho')

@@ -14,8 +14,11 @@ Lo que hay que decir en cada momento está en las notas de cada diapositiva.
 
 Hay dos partes opcionales:
 
-- **Las IA de hoy (8 minutos):** al empezar, con la diapositiva 2. Con ella, la primera sesión dura 1 h 8 min.
+- **Las IA de hoy (8 minutos):** al empezar, con la diapositiva 2 y el [kahoot 1](https://seachad.github.io/CURSO_IA_GEMA/kahoots.html). Con ella, la primera sesión dura 1 h 8 min.
 - **Segunda sesión:** [adultos](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/adultos-2.html), 1 hora ([abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adultos-2.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adultos-2.pptx)); [adolescentes](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/adolescentes-2.html), 45 minutos ([abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adolescentes-2.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adolescentes-2.pptx)).
+- **Repaso con Kahoot (5 minutos más):** al acabar cualquiera de las sesiones, con la diapositiva de Kahoot.
+
+En la [página de los kahoots](https://seachad.github.io/CURSO_IA_GEMA/kahoots.html) están los archivos para importar y las respuestas.
 
 ## Antes de la clase (30 minutos)
 
@@ -37,7 +40,7 @@ Hay dos partes opcionales:
 | 35 a 43 | Práctica 3: la segunda IA | 10 | Hazla tú en el proyector |
 | 43 a 48 | Práctica 4: comprobar lo que más duele | 11 | Solo destapa la trampa |
 | 48 a 54 | Práctica 5: guardar reglas | 12 | Que lo hagan en casa |
-| 54 a 60 | Tarea que se repite, ronda y normas | 13 | Quita la tarea |
+| 54 a 60 | Tarea que se repite, ronda y normas. Si hay tiempo, Kahoot | 13 y 14 | Quita la tarea |
 
 ## Las trampas de los ejemplos
 
@@ -69,18 +72,18 @@ Las soluciones de timos, banco, análisis y agente, con qué hacer si algo falla
 
 | Minuto | Qué se hace | Diapositivas | Si vas tarde |
 | --- | --- | --- | --- |
-| 0 a 11 | ¿Timo o no? | 1 a 3 | Votad solo los mensajes 1, 3, 5 y 6 |
+| 0 a 11 | ¿Timo o no?, con el kahoot 2 | 1 a 3 | Votad solo los mensajes 1, 3, 5 y 6 |
 | 11 a 30 | Suscripciones y gastos de dos bancos | 4 y 5 | Haz la segunda parte tú en el proyector |
 | 30 a 45 | Entender un análisis de sangre | 6 | Hazlo tú y abrid una sola fuente |
-| 45 a 60 | Un agente ordena una carpeta | 7 | Quita la prueba con el chat normal |
+| 45 a 60 | Un agente ordena una carpeta. Si hay tiempo, el kahoot 3 | 7 y 8 | Quita la prueba con el chat normal |
 
 **Adolescentes**
 
 | Minuto | Qué se hace | Diapositivas | Si vas tarde |
 | --- | --- | --- | --- |
-| 0 a 12 | ¿Timo o no? | 1 a 3 | Votad solo los mensajes 1, 3, 5 y 6 |
+| 0 a 12 | ¿Timo o no?, con el kahoot 2 | 1 a 3 | Votad solo los mensajes 1, 3, 5 y 6 |
 | 12 a 27 | En qué se va la paga | 4 y 5 | Quita la parte de sus propias suscripciones |
-| 27 a 45 | Un agente ordena una carpeta | 6 | Quita la prueba con el chat normal |
+| 27 a 45 | Un agente ordena una carpeta. Si hay tiempo, el kahoot 5 | 6 y 7 | Quita la prueba con el chat normal |
 
 El curso de adolescentes no lleva el análisis médico: es un tema para ver con la familia.
 
