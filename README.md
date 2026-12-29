@@ -23,14 +23,14 @@ Cursos para adultos y para adolescentes, con dos sesiones cada uno, en `dia-a-di
 
 ## IA mix: adultos y adolescentes juntos
 
-Taller de 1 hora y 54 minutos por videollamada, con un equipo de adultos y otro de adolescentes, en la carpeta `mix/`.
+Taller de 1 hora y 54 minutos por videollamada, para adultos y adolescentes juntos, sin equipos, en la carpeta `mix/`.
 
 - **Web:** [mix/index.html](mix/index.html)
 - **Hoja de ensayo para quien da la clase, con soluciones:** [mix/ensayo.html](mix/ensayo.html)
 - **Kahoots de todos los cursos:** [página con archivos y respuestas](https://seachad.github.io/CURSO_IA_GEMA/kahoots.html). Los archivos están en `mix/kahoot/` y salen de `mix/fuente/kahoot.py`
 - **Presentación:** [abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fmix%2Fia-mix.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/mix/ia-mix.pptx)
 - **Datos inventados:** `mix/datos/`
-- **Para cambiar algo:** edita `mix/fuente/textos.py` o `ensayo.py` y ejecuta `python3 kahoot.py`, `python3 build.py`, `python3 ppt.py` y `python3 dia2.py` (segundas sesiones de `dia-a-dia/`) en `mix/fuente/`. Los kahoots necesitan `openpyxl`; la PPT, `python-pptx` y `qrcode`; y la carpeta de prueba, `python-docx`, `reportlab` y `Pillow`.
+- **Para cambiar algo:** edita `mix/fuente/textos.py` o `ensayo.py` y ejecuta `python3 kahoot.py`, `python3 build.py`, `python3 ppt.py` y `python3 dia2.py` (segundas sesiones de `dia-a-dia/`) en `mix/fuente/`. Tras cambiar un `GUION.md`, `python3 guia.py`. Todos actualizan solos las versiones; si editas a mano un `.html` o un `.pptx`, ejecuta `python3 version.py`. Los kahoots necesitan `openpyxl`; la PPT, `python-pptx` y `qrcode`; y la carpeta de prueba, `python-docx`, `reportlab` y `Pillow`.
 
 ## Publicarlo en GitHub Pages
 

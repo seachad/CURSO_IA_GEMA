@@ -46,7 +46,7 @@ def tabla(s, x, y, w, anchos, filas, tam=16, alto=.42):
             c.margin_top = c.margin_bottom = I(.04); texto(c.text_frame, v, tam, BL if not i else TINTA, not i); c.text_frame.paragraphs[0].space_after = Pt(0)
 def roles(s, k):
     from build import PAPEL
-    for i, (c, t, _) in enumerate(PAPEL[k]): caja(s, .7 + i * 5.95, 1.45, 5.95, .6, {'Con ordenador': 'Con ordenador: haz el tuyo', 'Si solo miras': 'Si solo miras: elige qué resolvemos'}.get(t, t), AM if c == 'ad' else VE, 20, neg=True, medio=True)
+    caja(s, .7, 1.45, 11.9, .65, '**Para todos:** ' + PAPEL[k][0].lower() + PAPEL[k][1:], AM, 20, medio=True)
 def nums(s, items, y=2.4, x=.7, w=11.9, paso=1.05, tam=22):
     for i, l in enumerate(items):
         o = s.shapes.add_shape(MSO_SHAPE.OVAL, I(x), I(y + i * paso), I(.55), I(.55)); o.shadow.inherit = False; o.fill.solid(); o.fill.fore_color.rgb = TINTA; o.line.fill.background()
@@ -59,16 +59,16 @@ def reserva(titulo, notas):
     s = dia(titulo, 'DIAPOSITIVA DE RESERVA, oculta. Úsala solo si Kahoot falla: se vota a mano alzada. ' + notas); s._element.set('show', '0'); return s
 mn = lambda k: 'MINUTO {} A {}. '.format(*minutos(k))
 
-s = dia('IA mix: adultos y adolescentes, seis retos', 'ANTES DE EMPEZAR. Pega el enlace en el chat de la videollamada: ' + URL + '\nForma dos equipos, adultos y adolescentes. Pide que pongan A (adultos) o J (jóvenes) delante de su nombre. Comprueba que se les oye: «¿Desde dónde os conectáis?». Que tengan el móvil a mano para Kahoot.\n\nMINUTO 0 A 4. PARA ABRIR LA CHARLA, sin cambiar de diapositiva.\n' + '\n'.join(t.upper() + '\n' + '\n'.join('- ' + x for x in xs) for t, xs in CHARLA), TINTA, BL)
+s = dia('IA mix: seis retos para todos', 'ANTES DE EMPEZAR. Pega el enlace en el chat de la videollamada: ' + URL + '\nDi que los retos son para todos y se resuelven juntos. Comprueba que se les oye: «¿Desde dónde os conectáis?». Que tengan el móvil a mano para Kahoot.\n\nMINUTO 0 A 4. PARA ABRIR LA CHARLA, sin cambiar de diapositiva.\n' + '\n'.join(t.upper() + '\n' + '\n'.join('- ' + x for x in xs) for t, xs in CHARLA), TINTA, BL)
 s.shapes.title.left, s.shapes.title.top, s.shapes.title.height, s.shapes.title.width = I(.6), I(.8), I(1.6), I(11.9); s.shapes.title.text_frame.paragraphs[0].runs[0].font.size = Pt(48)
 libre(s, .7, 2.75, 11.5, .7, 'Abre esta página:', 26, BL)
 caja(s, .7, 3.4, 11.5, 1, 'seachad.github.io/CURSO_IA_GEMA/mix', BL, 36, neg=True, medio=True).click_action.hyperlink.address = URL
-caja(s, .7, 5.3, 3.4, .9, 'Adultos', AM, 26, neg=True, medio=True); caja(s, 4.1, 5.3, 3.4, .9, 'Adolescentes', VE, 26, neg=True, medio=True)
-q = qrcode.QRCode(border=2, box_size=12); q.add_data(URL); b = io.BytesIO(); q.make_image().convert('RGB').save(b, 'PNG'); b.seek(0); pic = s.shapes.add_picture(b, I(9.7), I(4.65), I(2.5), I(2.5)); pic._element.nvPicPr.cNvPr.set('descr', 'Código QR de la página del curso')
+caja(s, .7, 5.3, 7.6, .9, 'Los resolvemos juntos', AM, 26, neg=True, medio=True)
+q = qrcode.QRCode(border=2, box_size=12); q.add_data(URL); b = io.BytesIO(); q.make_image().convert('RGB').save(b, 'PNG'); b.seek(0); pic = s.shapes.add_picture(b, I(9.8), I(4.6), I(2.4), I(2.4)); pic._element.nvPicPr.cNvPr.set('descr', 'Código QR de la página del curso')
 
-s = dia('Un equipo manda, el otro vigila', 'MINUTO 4. Los papeles cambian en cada reto. Se vota con Kahoot y lo demás se dice de viva voz. Quien tenga ordenador hace los retos a la vez; quien no, los sigue en pantalla. Lleva el marcador.\nAHORA: deja la presentación, comparte la ventana de Kahoot y lanza el KAHOOT 1. Juega las 6 primeras preguntas y vuelve a la diapositiva 4.')
+s = dia('Cada reto lo resolvemos entre todos', 'MINUTO 4. No hay equipos: todos opinan en todos los retos. Se vota con Kahoot y lo demás se dice de viva voz. Quien tenga ordenador hace los retos a la vez; quien no, los sigue en pantalla.\nAHORA: deja la presentación, comparte la ventana de Kahoot y lanza el KAHOOT 1. Juega las 6 primeras preguntas y vuelve a la diapositiva 4.')
 libre(s, .7, 6.3, 11.9, .7, 'Para votar, ten el móvil a mano: **kahoot.it** y el PIN que saldrá en pantalla. Sin cuenta.', 22)
-caja(s, .7, 1.6, 5.8, 1.6, ['**Manda**', 'Decide qué escribimos.'], AM, 24); caja(s, 6.8, 1.6, 5.8, 1.6, ['**Vigila**', 'Busca fallos y avisa.'], VE, 24)
+caja(s, .7, 1.6, 5.8, 1.6, ['**Di lo que piensas**', 'Qué escribimos y qué te parece la respuesta.'], AM, 24); caja(s, 6.8, 1.6, 5.8, 1.6, ['**Busca los fallos**', 'La IA se equivoca. Si algo no cuadra, avisa.'], VE, 24)
 x = .7
 for n, t, k in PLAN:
     w = 11.9 * n / 114; caja(s, x, 3.8, w - .05, .95, str(minutos(k)[0]), AM if k[0] == 'r' else SU, 18, neg=True, medio=True).text_frame.margin_left = I(.05); s.shapes[-1].text_frame.margin_right = 0; x += w
@@ -88,20 +88,20 @@ s = dia('La aplicación es donde escribes; el modelo, quien contesta', mn('quien
 tabla(s, .7, 1.65, 11.9, [2, 2, 3.5, 4.4], [['Aplicación', 'Empresa', 'Modelo gratis', 'Más capaces, de pago']] + [[f'**{a}**', b, c, d] for a, b, c, d, _ in MODELOS], 20, .7)
 for i, (a, b, c) in enumerate(OTROS): caja(s, .7 + i * 2.4, 4.9, 2.3, 1.75, [f'**{a}**', b, 'Modelos de varias empresas' if a == 'Copilot' else c.replace('modelos ', '').replace('modelo ', '')], SU, 17)
 
-s = dia('¿De quién es este nombre?', mn('quien') + 'Vuelve a la ventana de Kahoot, en la misma partida, y juega las 6 preguntas que quedan. El equipo de quien gane se lleva un punto. Si Kahoot falla, usa la diapositiva 21.')
+s = dia('¿De quién es este nombre?', mn('quien') + 'Vuelve a la ventana de Kahoot, en la misma partida, y juega las 6 preguntas que quedan. Felicita a quien gane. Si Kahoot falla, usa la diapositiva 21.')
 kahoot(s, 'Seis nombres de modelos: ¿ChatGPT, Claude o Gemini?', entra='**Vuelve a tu móvil:** seguimos en la misma partida, con el mismo PIN.')
 def nombres():
     s = reserva('¿De quién es este nombre?', 'Respuestas: ' + ', '.join(f'{a}: {b}' for a, b in QUIZ) + '.')
     for i, (a, _) in enumerate(QUIZ): caja(s, .7 + (i % 3) * 4.05, 1.8 + (i // 3) * 2.3, 3.8, 2, a, (AM, VE)[i % 2], 38, neg=True, medio=True, al=PP_ALIGN.CENTER)
 
-s = dia('Reto 1: el regalo que sí acierta', mn('r1') + 'Elige un adolescente voluntario: el regalo es para esa persona. Comparte el navegador. Primero sin contexto y nota del 0 al 10. Después, chat nuevo con los datos y nota otra vez. Lo que ha mejorado es lo que le hemos contado.'); roles(s, 'r1')
-caja(s, .7, 2.4, 5.8, 2.9, ['**Sin contexto**', 'Edad y nada más.', 'Los adolescentes ponen nota.'], SU, 24); caja(s, 6.8, 2.4, 5.8, 2.9, ['**Con contexto**', 'Cinco datos, un presupuesto y tres preguntas de la IA.', 'Vuelve a poner nota.'], AM, 24)
+s = dia('Reto 1: el regalo que sí acierta', mn('r1') + 'Pide una persona voluntaria: el regalo es para ella. Los datos los dicen entre todos. Comparte el navegador. Primero sin contexto y nota del 0 al 10. Después, chat nuevo con los datos y nota otra vez. Lo que ha mejorado es lo que le hemos contado.'); roles(s, 'r1')
+caja(s, .7, 2.4, 5.8, 2.9, ['**Sin contexto**', 'Edad y nada más.', 'Poned nota, del 0 al 10.'], SU, 24); caja(s, 6.8, 2.4, 5.8, 2.9, ['**Con contexto**', 'Cinco datos, un presupuesto y tres preguntas de la IA.', 'Poned nota otra vez.'], AM, 24)
 libre(s, .7, 5.75, 11.9, .8, 'Contexto: todo lo que la IA tiene delante. **Si no se lo cuentas, no lo sabe.**', 24)
 
 s = dia('Reto 2: ¿timo o no?', mn('r2') + 'Comparte la ventana de Kahoot y lanza el KAHOOT 2 (PIN nuevo). Después de cada mensaje, di la señal que lo delata; están en la diapositiva 9. Al acabar, comparte ChatGPT, pega el texto de la web y comparad. Si Kahoot falla, usa la diapositiva 22.'); roles(s, 'r2')
 kahoot(s, 'Seis mensajes: timo, fiable o depende. Partida nueva, PIN nuevo.', 2.4)
 def timos(resp):
-    s = (dia if resp else reserva)('Las señales de cada mensaje' if resp else 'Reto 2: ¿timo o no?', mn('r2') + ('Un punto por cada acierto antes de usar la IA. Recuerda el 017 de INCIBE, gratuito.\n' + '\n'.join(f'{i}. {m[2]}: {m[3]}' for i, m in enumerate(MENSAJES, 1)) if resp else 'Lee cada mensaje. Respuestas: ' + ', '.join(f'{i}. {m[2]}' for i, m in enumerate(MENSAJES, 1))))
+    s = (dia if resp else reserva)('Las señales de cada mensaje' if resp else 'Reto 2: ¿timo o no?', mn('r2') + ('Pregunta quién ha acertado los seis. Recuerda el 017 de INCIBE, gratuito.\n' + '\n'.join(f'{i}. {m[2]}: {m[3]}' for i, m in enumerate(MENSAJES, 1)) if resp else 'Lee cada mensaje. Respuestas: ' + ', '.join(f'{i}. {m[2]}' for i, m in enumerate(MENSAJES, 1))))
     corto = ['«Mamá, este es mi número nuevo. ¿Me haces un bizum de 480 €?»', '«Paquete retenido. Paga 1,79 € antes de 24 h.»', '«Código 482913 para tu compra. No lo compartas.»', '«120 € al día por dar “me gusta”. Alta: 25 €.»', '«Le recordamos su cita con el dentista mañana.»', 'Un amigo: «Te va a llegar un código, ¿me lo pasas?»']
     sen = ['Número nuevo, prisa y dinero', 'El cebo es el importe pequeño', '¿Estabas comprando? Si no, llama al banco', 'Nadie serio te cobra por trabajar', 'Sin enlace, sin datos y sin dinero', 'Le han robado la cuenta']
     for i, m in enumerate(MENSAJES):
@@ -121,7 +121,7 @@ libre(s, .7, 6.15, 11.9, .8, '**En casa:** copia del extracto, solo fecha, conce
 
 s = dia('Pausa: cinco minutos', mn('pausa') + 'Pega otra vez el enlace en el chat. Aprovecha para abrir la aplicación del agente y tener lista la carpeta de prueba recién extraída.', TINTA, BL); t = s.shapes.title; t.left, t.top, t.width, t.height = I(.7), I(3), I(11.9), I(1.2); s.shapes.title.text_frame.paragraphs[0].runs[0].font.size = Pt(54)
 
-s = dia('Reto 4: entiende un análisis', mn('r4') + 'Di primero: esto no sustituye al médico; sirve para entender y preguntar mejor. Solo el informe inventado. Los adultos eligen una conclusión; los adolescentes abren el enlace y buscan la frase.'); roles(s, 'r4')
+s = dia('Reto 4: entiende un análisis', mn('r4') + 'Di primero: esto no sustituye al médico; sirve para entender y preguntar mejor. Solo el informe inventado. Entre todos eligen una conclusión, abren el enlace y buscan la frase.'); roles(s, 'r4')
 tabla(s, .7, 2.3, 5.9, [2.5, 1.7, 1.7], [['Prueba (inventada)', 'Resultado', 'Rango'], ['Hemoglobina *', '11,6', '12,1 a 15,1'], ['VCM *', '77', '79 a 95'], ['Ferritina *', '8', '13 a 150'], ['Colesterol LDL *', '131', 'menos de 100'], ['Potasio *', '5,4', '3,7 a 5,2']], 18, .52)
 libre(s, .7, 5.55, 5.9, 1, 'Nota del laboratorio: muestra hemolizada.', 18)
 caja(s, 6.9, 2.3, 5.7, 3.9, ['**Qué le pide el texto**', 'Sin diagnóstico ni tratamiento.', 'Qué mide cada valor y qué ha cambiado.', '**Fuentes de prestigio, con enlace y frase.**', 'Si no puede abrirla: «sin comprobar».', 'Cinco preguntas para la consulta.', 'Cuándo no esperar.'], AM, 20)
@@ -134,7 +134,7 @@ libre(s, .7, 5.95, 11.9, .8, 'Decide el médico. Si te encuentras mal, no espere
 
 s = dia('Reto 5: un chat contesta, un agente hace', mn('r5') + 'Enseña primero el chat normal. Escribe una regla que te dicten y lanza el agente. Comparte su ventana y la de la carpeta. Lee el plan y pide SÍ o NO para darle permiso.'); roles(s, 'r5')
 caja(s, .7, 2.4, 5.8, 2.6, ['**El chat**', 'Solo ve los nombres de los archivos.', 'Propone un orden. Lo haces tú.'], SU, 24); caja(s, 6.8, 2.4, 5.8, 2.6, ['**El agente**', 'Abre los 19 archivos, enseña un plan y espera permiso.', 'Luego ordena y crea dos documentos.'], AM, 24)
-libre(s, .7, 5.4, 11.9, 1.2, ['**Vuestra parte:** dictad una regla y vigilad.', '¿Están los 19? ¿Qué trabajo es el más nuevo? ¿«apuntes (1)» está repetido?'], 22)
+libre(s, .7, 5.4, 11.9, 1.2, ['**Vuestra parte:** dictad una regla y comprobad el resultado.', '¿Están los 19? ¿Qué trabajo es el más nuevo? ¿«apuntes (1)» está repetido?'], 22)
 
 s = dia('Los nombres mienten: hay que abrir los archivos', mn('r5') + 'Abre el Excel de fechas que ha creado el agente. Debe tener: ' + '; '.join(carpeta.FECHAS) + '. En casa: ChatGPT para Windows con cuenta gratuita y uso limitado, o Claude con plan de pago y 18 años.')
 for i, l in enumerate([['**Documento1 (1)**', 'Sí está repetido.'], ['**apuntes (1)**', 'No lo está: uno es de Biología y otro de Historia.'], ['**trabajo_final**', 'Es más nuevo que el «DEFINITIVO».']]): caja(s, .7 + i * 4.05, 1.6, 3.8, 1.9, l, SU, 21)
@@ -147,13 +147,14 @@ nums(s, ['**Haz el encargo.** Que pregunte antes de trabajar.', '**Busca el erro
 
 s = dia('La final: Kahoot', 'Usa unos 5 minutos de los 6 que tienes de margen. Si vas tarde, sáltala. Comparte la ventana de Kahoot y lanza el KAHOOT 3 (PIN nuevo). Son 8 preguntas sobre lo que habéis visto. Si Kahoot falla, haz tres de las preguntas a mano alzada. Están en la hoja de ensayo.', TINTA, BL)
 caja(s, .7, 1.9, 11.9, 1.5, 'kahoot.it', BL, 60, neg=True, medio=True, al=PP_ALIGN.CENTER)
-caja(s, .7, 3.9, 5.95, 1.5, 'Adultos', AM, 34, neg=True, medio=True, al=PP_ALIGN.CENTER); caja(s, 6.65, 3.9, 5.95, 1.5, 'Adolescentes', VE, 34, neg=True, medio=True, al=PP_ALIGN.CENTER)
+caja(s, .7, 3.9, 11.9, 1.5, 'Cada uno juega por su cuenta', AM, 34, neg=True, medio=True, al=PP_ALIGN.CENTER)
 libre(s, .7, 5.9, 11.9, .8, 'Ocho preguntas sobre lo que habéis visto hoy. El PIN saldrá en pantalla.', 26, BL)
 
-s = dia('Una frase cada uno', mn('cierre') + 'Da la palabra por turnos; si sois muchos, a tres personas. Di el marcador final. Recuerda que los textos para llevar están al final de la web, junto con dos retos extra.', TINTA, BL)
+s = dia('Una frase cada uno', mn('cierre') + 'Da la palabra por turnos; si sois muchos, a tres personas. Recuerda que los textos para llevar están al final de la web, junto con dos retos extra.', TINTA, BL)
 libre(s, .7, 1.7, 5.7, 4, ['¿Qué os ha sorprendido?', '¿Qué error le pillasteis?', '¿Qué vais a usar esta semana?'], 30, BL, True)
 for i, l in enumerate([['**Protege los datos**', 'Los tuyos y los de los demás.'], ['**Comprueba lo que cueste deshacer**', 'Pagar, firmar, enviar o entregar.'], ['**Salud, impuestos y leyes**', 'Decide con un profesional.']]): caja(s, 6.8, 1.7 + i * 1.45, 5.8, 1.3, l, (AM, VE, AM)[i], 21, medio=True)
 libre(s, .7, 6.35, 11.9, .6, 'Textos para llevar: **seachad.github.io/CURSO_IA_GEMA/mix**', 20, BL)
 puede(False); nombres(); timos(False)
 P.core_properties.title = 'IA mix'; P.core_properties.author = ''
 P.save(RAIZ / 'ia-mix.pptx')
+if __name__ == '__main__': import version; version.sellar()

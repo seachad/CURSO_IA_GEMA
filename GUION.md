@@ -11,6 +11,10 @@ Hay cuatro cursos. Todos están en la [página de entrada](https://seachad.githu
 
 El mix ya incluye los ejercicios de las segundas sesiones de adultos y adolescentes. Quien haya hecho el mix no necesita repetirlos: puede seguir con la primera sesión de su curso.
 
+## ¿Tengo la última versión?
+
+Cada página lleva su versión arriba y avisa si hay una más nueva. Las presentaciones la llevan abajo a la derecha: compárala con la [lista de versiones](https://seachad.github.io/CURSO_IA_GEMA/versiones.html). Si no coincide o no lleva versión, descárgala otra vez.
+
 ## Antes de cualquier curso
 
 - [ ] Haz todos los ejercicios con una cuenta gratuita, como la de los alumnos. Los textos no se han probado con cuentas gratuitas reales.
@@ -34,7 +38,7 @@ La [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html) es 
 
 **Prepara además**
 
-- [ ] Haz dos equipos: adultos y adolescentes. En cada reto uno manda y el otro vigila, de viva voz. Las votaciones van con Kahoot; si falla, a mano alzada.
+- [ ] No hay equipos: cada reto se resuelve entre todos, de viva voz. Las votaciones van con Kahoot; si falla, a mano alzada.
 - [ ] Ten a mano el enlace del mix para pegarlo en el chat al empezar y después de la pausa.
 - [ ] Crea los tres kahoots con los archivos de la [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html#kahoot). Con la cuenta personal gratuita entran 10 jugadores; si sois más, un móvil por familia.
 - [ ] Haz una prueba de pantalla compartida con alguien: letra grande, sin avisos y sin tus conversaciones a la vista.
