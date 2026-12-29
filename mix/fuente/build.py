@@ -14,13 +14,14 @@ pasos = lambda *x: '<ol class="pasos">' + ''.join(f'<li><h3>{t}</h3>{c}</li>' fo
 lleva = lambda t: f'<div class="lleva"><p><b>Para tu día a día:</b> {t}</p></div>'
 PAPEL = {  # reto: (color, título, qué hace) por equipo. «La llamada» es la videollamada
  'r1': (('ad', 'Mandan: adultos', 'Escribid en el chat de la llamada lo que sabéis de la persona.'), ('jo', 'Vigilan: adolescentes', 'Poned nota a cada idea, del 0 al 10, en el chat de la llamada.')),
- 'r2': (('ad', 'Votan primero: adultos', 'Escribid T, F o D en el chat de la llamada: timo, fiable o depende.'), ('jo', 'Corrigen: adolescentes', 'Decid en qué voto no estáis de acuerdo y por qué.')),
+ 'r2': (('ad', 'Adultos: a votar', 'En Kahoot. Si no puedes, escribe T, F o D en el chat de la llamada.'), ('jo', 'Adolescentes: a votar', 'En Kahoot. Después, decid en qué voto no estáis de acuerdo y por qué.')),
  'r3': (('jo', 'Mandan: adolescentes', 'Apostad en el chat de la llamada: ¿cuántas suscripciones hay?'), ('ad', 'Vigilan: adultos', 'Haced las sumas con la calculadora.')),
  'r4': (('ad', 'Mandan: adultos', 'Elegid qué conclusión comprobamos.'), ('jo', 'Vigilan: adolescentes', 'Abrid el enlace y buscad la frase.')),
  'r5': (('jo', 'Mandan: adolescentes', 'Escribid en el chat de la llamada una regla para el agente.'), ('ad', 'Vigilan: adultos', 'Revisad el plan y votad si le damos permiso.')),
  'r6': (('jo', 'Con ordenador', 'Haz el tuyo, solo o en familia.'), ('ad', 'Si solo miras', 'Vota en el chat de la llamada qué problema resolvemos en pantalla.')),
  'x1': (('jo', 'Mandan: adolescentes', 'Contestad a las preguntas de la IA.'), ('ad', 'Vigilan: adultos', 'Haced las cuentas.')),
  'x2': (('ad', 'Quien sabe del tema', 'Busca los errores.'), ('jo', 'Quien no sabe', 'Contesta a las preguntas.'))}
+KJ = '<p><b>Se juega con Kahoot:</b> abre <a href="https://kahoot.it">kahoot.it</a> en el móvil, escribe el PIN que verás en pantalla y ponte un mote. No hace falta cuenta.</p>'
 def papeles(k): return '<div class="papeles">' + ''.join(f'<p class="{c}"><b>{t}</b>{x}</p>' for c, t, x in PAPEL[k]) + '</div>'
 rango = lambda i: '<p class="min">Minutos {} a {}</p>'.format(*minutos(i))
 sec = lambda i, t, c, cl='': f'<section class="b {cl}" id="{i}">{rango(i) if any(i == p[2] for p in PLAN) else ""}<h2>{t}</h2>{c}</section>'
@@ -53,20 +54,20 @@ cuerpo = f'''<header class="b" id="arranque"><div class="dos"><div>
 <div class="fila"><a class="btn" href="#puede">Empezar</a><a class="btn claro" href="#llevar">Textos para llevar</a></div>
 <p class="nota">Puedes hacer los retos a la vez en tu ordenador, con una cuenta gratuita de ChatGPT, o seguirlos en pantalla y participar por el chat. Los adultos también pueden usar Claude o Gemini.</p></div>
 <div><div class="equipo"><div class="ad"><b>Equipo adultos</b><p>Sabe de facturas, contratos y timos con solera.</p></div><div class="jo"><b>Equipo adolescentes</b><p>Sabe de pantallas, juegos y timos recién salidos.</p></div></div>
-<p style="margin-top:20px"><b>En cada reto un equipo manda y el otro vigila.</b> Después cambiáis. Todos participan por el chat de la videollamada. Si algo no cuadra, se para y se comprueba.</p></div></div></header>
+<p style="margin-top:20px"><b>En cada reto un equipo manda y el otro vigila.</b> Después cambiáis. Se vota con Kahoot en el móvil y se habla por el chat de la videollamada. Si algo no cuadra, se para y se comprueba.</p></div></div></header>
 <nav aria-label="Secciones"><a href="../">Todos los cursos</a><a href="#puede">¿Puede?</a><a href="#quien">Quién es quién</a><a href="#r1">1. Regalo</a><a href="#r2">2. Timos</a><a href="#r3">3. Banco</a><a href="#r4">4. Análisis</a><a href="#r5">5. Agente</a><a href="#r6">6. Lo tuyo</a><a href="#cierre">Cierre</a><a href="#x1">Extras</a><a href="#llevar">Para llevar</a></nav>
 <main>
 <section class="b suave"><h2>El plan</h2><p>El número es el minuto en que empieza cada parte. Los retos van en amarillo. Abre una conversación nueva con la IA en cada uno.</p>{plan}</section>
-''' + sec('puede', '¿Puede o no puede?', '<p>Escribe <b>SÍ</b> o <b>NO</b> en el chat de la llamada cuando te lo digan, todos a la vez. Después se abre la respuesta.</p><ul class="puede">' +
+''' + sec('puede', '¿Puede o no puede?', '' + KJ + '<p>Si no puedes, escribe <b>SÍ</b> o <b>NO</b> en el chat de la llamada cuando te lo digan. No abras las respuestas hasta el final.</p><ul class="puede">' +
   ''.join(f'<li><b>{t}</b><button class="mini" type="button" data-abre aria-expanded="false">Ver respuesta</button><p class="sol{"" if s else " no"}" hidden>{r}</p></li>' for t, s, r in PUEDE) + '</ul>') + \
 sec('quien', 'Quién es quién', f'''<p><b>La aplicación</b> es donde escribes. <b>El modelo</b> es la IA que te contesta por dentro. Los modelos como estos se llaman LLM, «grandes modelos de lenguaje». Cada empresa tiene varios: unos rápidos y otros más capaces, que tardan más y suelen ser de pago.</p>{modelos}
-<p><b>También los verás por ahí:</b> {"; ".join(f"{a} ({b}), {c}" for a, b, c in OTROS)}.</p><h3>¿De quién es este nombre?</h3><p>Punto para el primero que lo escriba en el chat de la llamada.</p><ul class="quiz">{"".join(f'<li><b>{a}</b><button class="mini" type="button" data-r="{b}">¿De quién?</button></li>' for a, b in QUIZ)}</ul>
+<p><b>También los verás por ahí:</b> {"; ".join(f"{a} ({b}), {c}" for a, b, c in OTROS)}.</p><h3>¿De quién es este nombre?</h3>{KJ}<ul class="quiz">{"".join(f'<li><b>{a}</b><button class="mini" type="button" data-r="{b}">¿De quién?</button></li>' for a, b in QUIZ)}</ul>
 <details style="margin-top:24px"><summary>De dónde salen estos nombres</summary><p>Comprobado el 29 de diciembre de 2026 en las páginas de cada empresa. Cambian cada pocas semanas. {" · ".join(f'<a href="{u}">{t}</a>' for t, u in FUENTES)}</p></details>''', 'suave') + \
 sec('r1', 'Reto 1: el regalo que sí acierta', papeles('r1') + form1.join(['', '']) .replace('<div class="campos"', '<p>La persona del regalo es un adolescente voluntario. Los adultos dicen lo que creen saber. Sin nombres.</p><div class="campos"') + pasos(
  ('Pide el regalo sin contar nada', copia(R1A, de='r1') + '<p>Los adolescentes ponen nota a cada idea, del 0 al 10.</p>'),
  ('Abre otro chat y cuéntale lo que sabes', copia(R1B, de='r1') + '<p>Contestad a sus preguntas entre todos.</p>'),
  ('Vuelve a poner nota', '<p>¿Cuánto ha subido? Esa diferencia se llama <b>contexto</b>: todo lo que la IA tiene delante para responderte. Si no se lo cuentas, no lo sabe.</p>')) + lleva('cuando una respuesta sea sosa, no la descartes. Dale cinco datos y pídele que te haga tres preguntas.')) + \
-sec('r2', 'Reto 2: ¿timo o no?', papeles('r2') + '<p>Votad los seis mensajes sin ayuda de la IA. Todos son inventados.</p><ol class="chat">' +
+sec('r2', 'Reto 2: ¿timo o no?', papeles('r2') + KJ + '<p>Votad los seis mensajes sin ayuda de la IA. Todos son inventados.</p><ol class="chat">' +
  ''.join(f'<li><small>{a}</small>{h(t)}<div class="votos" role="group" aria-label="Tu voto">' + ''.join(f'<button class="mini" type="button" aria-pressed="false">{v}</button>' for v in ('Timo', 'Fiable', 'Depende')) + '</div></li>' for a, t, *_ in MENSAJES) + '</ol>' + pasos(
  ('Pregunta ahora a la IA', copia(TIMO_A, 'largo')), ('Comparad', '<p>¿En cuál no coincidís? Un punto por cada mensaje que acertasteis vosotros antes de preguntar. Las respuestas, en la presentación.</p>')) +
  '<div class="ojo"><p><b>La IA no sabe quién envía un mensaje.</b> Ve señales, nada más. Si hay dinero, contraseñas o códigos, llama tú al teléfono de siempre. En España, el <a href="https://www.incibe.es/linea-de-ayuda-en-ciberseguridad">017 de INCIBE</a> ayuda gratis con estas dudas.</p></div>' + lleva('guarda el texto <a href="#llevar">«¿Es un timo?»</a> y compártelo con quien más mensajes de estos recibe en casa.')) + \
@@ -101,26 +102,26 @@ sec('x2', 'Extra: el que sabe corrige a la IA', papeles('x2') + '<p>Elegid un te
  ('El experto da su veredicto', '<p>¿Qué ha explicado bien? ¿Qué falta o no es exacto? Si os da tiempo, cambiad los papeles con otro tema.</p>')) + lleva('sirve para estudiar un examen y para entender un papel. En lo que no dominas no verás los errores, así que compruébalo en otra fuente.')) + \
 sec('llevar', 'Textos para llevar', '<p>Guarda esta página en favoritos. Copia, rellena los huecos y listo.</p>' + ''.join(f'<h3>{t}</h3>{copia(x, "largo")}' for t, x in LLEVAR), 'suave') + \
 '</main><footer class="b nota"><p>IA mix. Los nombres de modelos, los menús y los límites cambian a menudo; esta página se revisó el 29 de diciembre de 2026. Los datos de los retos son inventados.</p></footer>'
-MIX = cuerpo
+MIX = cuerpo.replace(KJ, '')  # las segundas sesiones no usan Kahoot
 casos = json.dumps([{k: c[k] for k in ('id', 'prepara', 'n3', 'ejemplo')} for c in CASOS], ensure_ascii=False)
 ZIP = 'data:application/zip;base64,' + base64.b64encode((RAIZ / 'datos' / 'carpeta-desordenada.zip').read_bytes()).decode()
 enlaza = lambda x: x.replace('href="datos/carpeta-desordenada.zip" download', f'href="{ZIP}" download="carpeta-desordenada.zip"')
 (RAIZ / 'index.html').write_text(pagina('IA mix: adultos y adolescentes', 'Taller práctico de IA por videollamada para adultos y adolescentes juntos.', enlaza(cuerpo), f'window.CASOS = {casos}; const MOLDE6 = {json.dumps(R6A, ensure_ascii=False)};'), encoding='utf-8')
 
 # ---------- Hoja de ensayo ----------
-from ensayo import ENSAYO, BOTONES, ORDEN, ANTES, VIDEO, TARDE, TITULOS
+from ensayo import KAHOOT, ENSAYO, BOTONES, ORDEN, ANTES, VIDEO, TARDE, TITULOS
 R = banco.R
 def reto(i, titulo, e):
     hazlo = pasos(*[(t, (f'<p>{n}</p>' if n else '') + (copia(x, 'largo') if x else '')) for t, n, x in e['hazlo']])
     return sec(i, titulo, f'<label class="hecho"><input type="checkbox" id="ok-{i}">Ensayado</label><h3>Hazlo tú ahora ({e["min"]} minutos)</h3>{hazlo}<div class="sale"><h3>Qué debería salirte</h3>{e["sale"]}</div><h3>Qué compartes en pantalla</h3><p>{e["comparte"]}</p><h3>Cómo enseñarlo mañana</h3>{e["decir"]}<h3>Si algo falla</h3>{e["falla"]}', '')
 cuerpo = f'''<header class="b suave"><h1>Hoja de ensayo</h1><p>Para quien da la clase. Haz los seis retos en tu ordenador, uno detrás de otro, y marca los que ya tienes. Contiene las soluciones: <b>no la compartas en la videollamada</b>. Ábrela en otra pantalla, en el móvil o impresa.</p>
 <p><b>Cuánto se tarda:</b> los seis retos suman unos {sum(e["min"] for k, e in ENSAYO.items() if k[0] == "r")} minutos, según la estimación de cada uno.</p><div class="fila"><a class="btn" href="#r1">Empezar el ensayo</a>{BOTONES.replace(chr(34)+"btn"+chr(34), chr(34)+"btn claro"+chr(34))}<a class="btn claro" href="index.html">Página de los alumnos</a><a class="btn claro" href="../guia.html">Guía de los cursos</a></div></header>
-<nav aria-label="Secciones"><a href="#orden">Resumen</a><a href="#antes">Antes</a><a href="#video">Videollamada</a><a href="#inicio">Inicio</a>{"".join(f'<a href="#{k}">{t.split(":")[0]}</a>' for k, t in TITULOS.items() if k[0] == "r")}<a href="#x1">Extras</a><a href="#horario">Horario</a></nav><main>
-<section class="b" id="orden"><h2>Qué abrir y quién hace qué</h2>{ORDEN}</section><section class="b suave" id="antes"><h2>Antes de mañana</h2>{ANTES}</section><section class="b" id="video"><h2>Cómo darlo por videollamada</h2>{VIDEO}</section>
-<section class="b suave" id="inicio"><h2>El inicio: posibilidades y modelos</h2><p>Son 14 minutos y no necesitas la IA. Va en las diapositivas 3 a 6. En «¿Puede o no puede?» todos escriben SÍ o NO en el chat a la vez, cuando digas «ya». Lee dos o tres respuestas con su nombre y destapa la solución.</p>
+<nav aria-label="Secciones"><a href="#orden">Resumen</a><a href="#kahoot">Kahoot</a><a href="#antes">Antes</a><a href="#video">Videollamada</a><a href="#inicio">Inicio</a>{"".join(f'<a href="#{k}">{t.split(":")[0]}</a>' for k, t in TITULOS.items() if k[0] == "r")}<a href="#x1">Extras</a><a href="#horario">Horario</a></nav><main>
+<section class="b" id="orden"><h2>Qué abrir y quién hace qué</h2>{ORDEN}</section><section class="b suave" id="kahoot"><h2>Los tres kahoots</h2>{KAHOOT}</section><section class="b" id="antes"><h2>Antes de mañana</h2>{ANTES}</section><section class="b suave" id="video"><h2>Cómo darlo por videollamada</h2>{VIDEO}</section>
+<section class="b" id="inicio"><h2>El inicio: posibilidades y modelos</h2><p>Son 14 minutos y no necesitas la IA. Va en las diapositivas 3 a 6. Se juega con el <a href="#kahoot">kahoot 1</a>. Si falla, usa las diapositivas 3 y 6: todos escriben su respuesta en el chat a la vez, cuando digas «ya».</p>
 {tabla(["Frase", "Respuesta"], [(t, r) for t, _, r in PUEDE])}{modelos}<p>Si te preguntan cuál es la mejor: cambia cada pocas semanas y depende de la tarea. Para lo de hoy, cualquiera gratuita sirve.</p>
 <p class="nota">Sobre Luna: la ayuda de OpenAI llama GPT-5.6 Luna al modelo gratuito del chat, y GPT-6 Luna al de Codex. Por eso en clase se dice solo «Luna».</p></section>
 ''' + ''.join(reto(k, t, ENSAYO[k]) for k, t in TITULOS.items()) + \
-f'<section class="b suave" id="horario"><h2>Horario y qué recortar</h2>{tabla(["Minutos", "Qué toca", "Si vas tarde"], [("{} a {}".format(*minutos(k)), t, TARDE[k]) for _, t, k in PLAN])}<p>Sobran 10 minutos hasta las dos horas. Son tu margen.</p></section></main>'
+f'<section class="b suave" id="horario"><h2>Horario y qué recortar</h2>{tabla(["Minutos", "Qué toca", "Si vas tarde"], [("{} a {}".format(*minutos(k)), t, TARDE[k]) for _, t, k in PLAN])}<p>Sobran 10 minutos hasta las dos horas. Son tu margen; el kahoot final usa 5.</p></section></main>'
 (RAIZ / 'ensayo.html').write_text(pagina('Hoja de ensayo: IA mix', 'Guía para quien da la clase.', enlaza(cuerpo)), encoding='utf-8')
 print('hecho')
