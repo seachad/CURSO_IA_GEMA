@@ -1,7 +1,7 @@
 """python3 version.py: pone la versión en cada página y presentación, y actualiza versiones.json y versiones.html.
 Se ejecuta solo al acabar build.py, ppt.py, dia2.py y guia.py. Si editas a mano un .html o un .pptx, ejecútalo tú.
 La versión sube 1 cuando el contenido cambia respecto a lo publicado (origin/main)."""
-import hashlib, json, re, subprocess
+import base64, hashlib, io, json, re, subprocess, zipfile
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -34,8 +34,16 @@ def sello_html(f, x):
 <script>{JS}</script><!-- /version -->'''
 
 def limpio_html(t): return SELLO.sub('', t)
-def huella_html(t):  # el .zip incrustado cambia de fecha en cada generación: no cuenta
-    return hashlib.sha256(re.sub(r'data:application/zip;base64,[\w+/=]+', '', limpio_html(t)).encode()).hexdigest()[:16]
+def huella_html(t):  # del .zip incrustado cuentan los archivos, no sus fechas (cambian en cada generación)
+    def zip_(m):
+        z = zipfile.ZipFile(io.BytesIO(base64.b64decode(m[1])))
+        return ''.join(sorted(n + hashlib.sha256(contenido(n, z.read(n))).hexdigest() for n in z.namelist()))
+    return hashlib.sha256(re.sub(r'data:application/zip;base64,([\w+/=]+)', zip_, limpio_html(t)).encode()).hexdigest()[:16]
+def contenido(n, d):  # .docx, .xlsx y .pdf también llevan fechas dentro
+    if n.endswith(('.docx', '.xlsx')):
+        z = zipfile.ZipFile(io.BytesIO(d)); return b''.join(z.read(x) for x in sorted(z.namelist()) if not x.startswith('docProps/'))
+    if n.endswith('.pdf'): return re.sub(rb'/(CreationDate|ModDate) \([^)]*\)|/ID\s*\[.*?\]|% ReportLab.*', b'', d)
+    return d
 
 def abre_ppt(f):
     from pptx import Presentation
@@ -48,6 +56,7 @@ def abre_ppt(f):
 
         for r in s.part.rels.values():
             if 'image' in r.reltype: m.update(hashlib.sha256(r.target_part.blob).digest())
+            elif r.is_external: m.update((r.rId + r.target_ref).encode())
     return p, m.hexdigest()[:16], antes
 
 def sella_ppt(f, p, x):
