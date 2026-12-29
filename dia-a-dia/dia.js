@@ -34,7 +34,6 @@ function elegir(id) {
   document.querySelectorAll('[data-p]').forEach(e => {
     e.textContent = CURSO.plantillas[e.dataset.p].replace(/\{(\w+)\}/g, (_, k) => caso[k]);
   });
-  $('trampa').open = false;
 }
 $('casos').insertAdjacentHTML('beforeend', CURSO.casos.map(c =>
   `<label><input type="radio" name="caso" id="caso-${c.id}" value="${c.id}"><span><b>${c.nombre}</b>${c.corto}</span></label>`).join(''));

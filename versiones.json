@@ -15,24 +15,24 @@
   "huella": "f223a1769f183975"
  },
  "dia-a-dia/ensayo-adultos.html": {
-  "v": 1,
-  "fecha": "29/12/2026, 19:22",
-  "huella": "49c0b99b60d9a70f"
+  "v": 2,
+  "fecha": "29/12/2026, 19:32",
+  "huella": "60f8d2fd3d75f4d6"
  },
  "dia-a-dia/ensayo-adolescentes.html": {
-  "v": 1,
-  "fecha": "29/12/2026, 19:22",
-  "huella": "f5ece4dd15659463"
+  "v": 2,
+  "fecha": "29/12/2026, 19:32",
+  "huella": "3329f7da520acb8c"
  },
  "ensayo-essentials.html": {
-  "v": 1,
-  "fecha": "29/12/2026, 19:22",
-  "huella": "6ed8ba6a7991db38"
+  "v": 2,
+  "fecha": "29/12/2026, 19:32",
+  "huella": "1342c2d8dd35ae4c"
  },
  "guia.html": {
-  "v": 3,
-  "fecha": "29/12/2026, 19:29",
-  "huella": "50f89c48d3baf407"
+  "v": 4,
+  "fecha": "29/12/2026, 19:32",
+  "huella": "15e4d57495ec632f"
  },
  "dia-a-dia/guia.html": {
   "v": 3,
@@ -50,9 +50,9 @@
   "huella": "40806e23f7573db8"
  },
  "dia-a-dia/adultos.html": {
-  "v": 2,
-  "fecha": "29/12/2026, 19:29",
-  "huella": "7066df0123b78558"
+  "v": 3,
+  "fecha": "29/12/2026, 19:32",
+  "huella": "2da906b7730629ca"
  },
  "dia-a-dia/ia-dia-a-dia-adultos-2.pptx": {
   "v": 2,
@@ -70,9 +70,9 @@
   "huella": "d6d6fc1a91b4b376"
  },
  "dia-a-dia/adolescentes.html": {
-  "v": 2,
-  "fecha": "29/12/2026, 19:29",
-  "huella": "7b692fcfadb26aeb"
+  "v": 3,
+  "fecha": "29/12/2026, 19:32",
+  "huella": "53991eb291e10e22"
  },
  "dia-a-dia/ia-dia-a-dia-adolescentes-2.pptx": {
   "v": 2,
@@ -90,19 +90,39 @@
   "huella": "59416d73f2832614"
  },
  "essentials.html": {
-  "v": 3,
-  "fecha": "29/12/2026, 19:29",
-  "huella": "d079841ec555ae2d"
+  "v": 4,
+  "fecha": "29/12/2026, 19:32",
+  "huella": "1f00ee26c3f6f969"
  },
  "equipo.html": {
-  "v": 3,
-  "fecha": "29/12/2026, 19:29",
-  "huella": "adf77015ab5f3e3a"
+  "v": 4,
+  "fecha": "29/12/2026, 19:32",
+  "huella": "c312057c95065ae6"
+ },
+ "apuntes-mix.html": {
+  "v": 1,
+  "fecha": "29/12/2026, 19:32",
+  "huella": "b298d15c9a7a7e8c"
+ },
+ "apuntes-adultos.html": {
+  "v": 1,
+  "fecha": "29/12/2026, 19:32",
+  "huella": "0da0dc287159b99b"
+ },
+ "apuntes-adolescentes.html": {
+  "v": 1,
+  "fecha": "29/12/2026, 19:32",
+  "huella": "5e581d590f2a0ee4"
+ },
+ "apuntes-essentials.html": {
+  "v": 1,
+  "fecha": "29/12/2026, 19:32",
+  "huella": "c07674147b6608af"
  },
  "index_teacher.html": {
-  "v": 1,
-  "fecha": "29/12/2026, 19:29",
-  "huella": "eec0a3c3e88f8e5e"
+  "v": 2,
+  "fecha": "29/12/2026, 19:32",
+  "huella": "34b25b6cea63dfe2"
  },
  "index.html": {
   "v": 2,

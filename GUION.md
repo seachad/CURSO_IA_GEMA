@@ -17,7 +17,8 @@ El mix ya incluye los ejercicios de las segundas sesiones de adultos y adolescen
 | --- | --- | --- |
 | **Hoja de ensayo** | Es tu guía de clase: qué abrir y en qué orden, qué decir, horario, qué recortar y soluciones. Hay una por curso | Solo tú |
 | **Presentación** | Lo que proyectas entre práctica y práctica | Todos, en tu pantalla |
-| **Página del curso** | De aquí copian los textos los alumnos | Todos |
+| **Página del curso** | De aquí copian los textos los alumnos. No lleva respuestas ni soluciones | Todos |
+| **Apuntes y soluciones** | Las respuestas y explicaciones, para enviarlas al acabar. Están en tu entrada, dentro de cada curso | Tú y, después de la clase, ellos |
 | **Kahoots** | Votaciones y repaso. [Los tuyos](https://create.kahoot.it/my-library/folder/4f5e7cea-3a53-438d-a359-2b7821555ca2) y [los archivos para crearlos](https://seachad.github.io/CURSO_IA_GEMA/kahoots.html) | Todos, en el móvil |
 | **Esta guía** | Para elegir curso y preparar lo común a todos | Solo tú |
 

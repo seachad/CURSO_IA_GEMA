@@ -13,11 +13,12 @@ COSAS = [
  ('Adultos', [('dia-a-dia/ia-dia-a-dia-adultos.pptx', 'Presentación, sesión 1'), ('dia-a-dia/adultos.html', 'Página, sesión 1'), ('dia-a-dia/ia-dia-a-dia-adultos-2.pptx', 'Presentación, sesión 2'), ('dia-a-dia/adultos-2.html', 'Página, sesión 2')]),
  ('Adolescentes', [('dia-a-dia/ia-dia-a-dia-adolescentes.pptx', 'Presentación, sesión 1'), ('dia-a-dia/adolescentes.html', 'Página, sesión 1'), ('dia-a-dia/ia-dia-a-dia-adolescentes-2.pptx', 'Presentación, sesión 2'), ('dia-a-dia/adolescentes-2.html', 'Página, sesión 2')]),
  ('IA Essentials', [('material/ia-essentials.pptx', 'Presentación'), ('essentials.html', 'Página, sesión 1'), ('equipo.html', 'Página, sesión 2')]),
+ ('Para enviar al acabar', [('apuntes-mix.html', 'Apuntes del mix'), ('apuntes-adultos.html', 'Apuntes de adultos'), ('apuntes-adolescentes.html', 'Apuntes de adolescentes'), ('apuntes-essentials.html', 'Apuntes de IA Essentials')]),
  ('Entradas', [('index_teacher.html', 'Entrada del profesor'), ('index.html', 'Todos los cursos'), ('dia-a-dia/index.html', 'Entrada de adultos y adolescentes')])]
 SELLO = re.compile(r'\n?<!-- version -->.*?<!-- /version -->', re.S)
 # Páginas de alumnos: no pueden enlazar a nada del profesor. Las demás llevan noindex y un enlace a su entrada.
 ALUMNOS = {'mix/index.html', 'index.html', 'dia-a-dia/index.html', 'dia-a-dia/adultos.html', 'dia-a-dia/adultos-2.html', 'dia-a-dia/adolescentes.html', 'dia-a-dia/adolescentes-2.html', 'essentials.html', 'equipo.html'}
-PROHIBIDO = re.compile(r'href="[^"]*(?:index_teacher|guia\.html|GUION|ensayo|kahoots\.html|versiones\.html|\.pptx|/kahoot/|github\.com/seachad)[^"]*"', re.I)
+PROHIBIDO = re.compile(r'href="[^"]*(?:index_teacher|apuntes-|guia\.html|GUION|ensayo|kahoots\.html|versiones\.html|\.pptx|/kahoot/|github\.com/seachad)[^"]*"', re.I)
 NOINDEX = '<meta name="robots" content="noindex,nofollow">'
 FIRMA = 'version-del-curso'
 txt = lambda x: f'Versión {x["v"]} · {x["fecha"]}'
@@ -32,7 +33,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
 
 def sello_html(f, x):
     raiz = '../' * f.count('/')
-    enl = '' if f in ALUMNOS else ''.join(f' · <a href="{raiz}{u}" style="color:#ffd166">{t}</a>' for u, t in (('index_teacher.html', 'Entrada del profesor'), ('versiones.html', 'Ver todas las versiones')) if u != f)
+    enl = '' if f in ALUMNOS or f.startswith('apuntes-') else ''.join(f' · <a href="{raiz}{u}" style="color:#ffd166">{t}</a>' for u, t in (('index_teacher.html', 'Entrada del profesor'), ('versiones.html', 'Ver todas las versiones')) if u != f)
     return f'''
 <!-- version --><div id="ver" data-v="{x['v']}" data-f="{f}" data-raiz="{raiz}" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">{txt(x)} · <span>Comprobando…</span>{enl}</div>
 <div id="ver-aviso" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:auto;background:#ffd166;color:#1c2340;border:3px solid #c2341d;border-radius:8px;padding:14px 18px;font:16px/1.4 Verdana,sans-serif"><b></b> <button type="button" style="min-height:44px;margin-top:8px;padding:8px 18px;border:0;border-radius:6px;background:#1c2340;color:#fff;font:700 16px Verdana,sans-serif;cursor:pointer">Abrir la última</button></div>

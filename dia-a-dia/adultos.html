@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="dia.css">
 </head>
 <body class="mayor">
-<!-- version --><div id="ver" data-v="2" data-f="dia-a-dia/adultos.html" data-raiz="../" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 2 · 29/12/2026, 19:29 · <span>Comprobando…</span></div>
+<!-- version --><div id="ver" data-v="3" data-f="dia-a-dia/adultos.html" data-raiz="../" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 3 · 29/12/2026, 19:32 · <span>Comprobando…</span></div>
 <div id="ver-aviso" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:auto;background:#ffd166;color:#1c2340;border:3px solid #c2341d;border-radius:8px;padding:14px 18px;font:16px/1.4 Verdana,sans-serif"><b></b> <button type="button" style="min-height:44px;margin-top:8px;padding:8px 18px;border:0;border-radius:6px;background:#1c2340;color:#fff;font:700 16px Verdana,sans-serif;cursor:pointer">Abrir la última</button></div>
 <script>(function(){var c=document.getElementById('ver'),e=c.querySelector('span'),a=document.getElementById('ver-aviso'),mia=+c.dataset.v;
 function mira(){fetch(c.dataset.raiz+'versiones.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
@@ -57,13 +57,8 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
 <section class="b" id="ideas">
   <p class="min">Minutos 5 a 12</p>
   <h2>Cinco ideas y ya puedes empezar</h2>
-  <dl>
-    <div><dt>Contexto</dt><dd>Todo lo que la IA tiene delante para responderte: lo que escribes, lo que le subes y lo que ya habéis hablado. <b>Si no se lo cuentas, no lo sabe.</b></dd></div>
-    <div><dt>Proyecto</dt><dd>Un espacio para un solo tema, con sus instrucciones, sus archivos y sus chats. Así no empiezas de cero cada vez. En casa puedes tener uno para los papeles, otro para la compra y otro para los viajes.</dd></div>
-    <div><dt>Encargo</dt><dd>Lo que pides. Di qué quieres conseguir, con qué datos y qué no debe hacer. Puedes pedir trabajos grandes, no solo frases sueltas.</dd></div>
-    <div><dt>Segunda IA</dt><dd>Otro chat que no sabe nada del primero y busca sus fallos. Quien ha hecho un trabajo ve peor sus propios errores.</dd></div>
-    <div><dt>Comprobar</dt><dd>La IA puede sonar muy segura y equivocarse. No hace falta revisarlo todo: <b>revisa tú lo que más te costaría deshacer.</b></dd></div>
-  </dl>
+  <p>Se explican en pantalla. Escucha y completa cada frase con tus palabras:</p>
+  <ul><li><b>Contexto</b> es…</li><li>Un <b>proyecto</b> sirve para…</li><li>En un buen <b>encargo</b> digo…</li><li>Una <b>segunda IA</b> sirve para…</li><li>Lo que <b>compruebo</b> yo siempre es…</li></ul>
 </section>
 
 <section class="b suave" id="elige">
@@ -81,7 +76,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
       <h3>¿No tienes nada preparado? Usa este ejemplo</h3>
       <div class="copia"><pre data-c="ejemplo"></pre></div>
       <button class="btn claro" type="button" id="bajar">Descargar el ejemplo como archivo</button>
-      <p class="nota" style="margin-top:14px">El ejemplo lleva una trampa a propósito. A ver si la IA la encuentra.</p>
+      <p class="nota" style="margin-top:14px">En el ejemplo hay algo que no cuadra. A ver quién lo encuentra.</p>
     </div>
   </div>
 </section>
@@ -141,7 +136,6 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
     </div>
     <div>
       <div class="copia"><pre data-p="deshacer"></pre></div>
-      <details id="trampa"><summary>Ver la trampa del ejemplo</summary><p data-c="trampa"></p></details>
     </div>
   </div>
 </section>
@@ -256,7 +250,6 @@ const CURSO = {
    "accion": "dar de baja o firmar uno de estos contratos",
    "cada": "El día 1 de cada mes, por la mañana, pregúntame qué papeles nuevos han llegado y qué plazos tengo este mes. Ayúdame a ordenarlos por urgencia.",
    "ejemplo": "CONTRATO DE GIMNASIO (inventado)\nCuota: 34,90 € al mes. Matrícula: 45 €.\nPermanencia: 12 meses desde el 1 de febrero de 2027.\nCláusula 4. El contrato se renueva solo por otros 12 meses. Para evitarlo hay que avisar por escrito con 15 días de antelación.\nCláusula 7. Baja anticipada: se paga el 50 % de las cuotas que falten.\nCláusula 9. El aviso para no renovar debe llegar con 30 días de antelación.",
-   "trampa": "La cláusula 4 pide 15 días de aviso y la 9 pide 30. ¿Te ha avisado la IA? Lo prudente es contar con 30 y preguntar al gimnasio por escrito.",
    "n1s": "Explícame este contrato"
   },
   {
@@ -272,7 +265,6 @@ const CURSO = {
    "accion": "hacer la compra con esta lista",
    "cada": "Cada domingo por la mañana, pregúntame qué queda en la nevera y qué días hay prisa. Con eso, prepárame las cenas y la lista de la compra de la semana.",
    "ejemplo": "MI CASA (datos inventados)\nSomos 4: dos adultos y dos niños. Uno de los niños es alérgico a los frutos secos.\nPresupuesto para cenas: 60 € a la semana.\nMartes y jueves llegamos tarde: 20 minutos como máximo.\nEn la nevera: 8 huevos, 2 calabacines, medio paquete de espinacas.\nEn la despensa: pasta, arroz, tomate frito, un bote de pesto, garbanzos.\nPlatos que gustan: tortilla, pasta con pesto, lentejas, pescado al horno.",
-   "trampa": "El pesto suele llevar frutos secos y aparece dos veces en la lista. Si la IA lo ha puesto en el menú, es un fallo serio. En alergias, lee siempre la etiqueta.",
    "n1s": "Dame una idea para cenar hoy"
   },
   {
@@ -288,7 +280,6 @@ const CURSO = {
    "accion": "enviar esta reclamación",
    "cada": "Cada lunes por la mañana, pregúntame si me han contestado a las reclamaciones abiertas. Según lo que te diga, propón el siguiente paso.",
    "ejemplo": "LAVADORA AVERIADA (caso inventado)\nCompra: 3 de marzo de 2026, en una tienda de electrodomésticos de España.\nPrecio según la factura: 389 €.\n10 de noviembre: deja de centrifugar.\n12 de noviembre: llamo. Me dicen que la garantía era de 6 meses y que la reparación cuesta 120 €.\n14 de noviembre: escribo un correo. No contestan.\nLo que pido: que la reparen gratis o me devuelvan los 398 €.",
-   "trampa": "La factura dice 389 € y la petición dice 398 €. Además, conviene comprobar lo de los 6 meses: en España, la garantía legal de un producto nuevo es de 3 años. Búscalo en una web oficial de consumo antes de citarlo.",
    "n1s": "Escríbeme un correo para reclamar"
   },
   {
@@ -304,7 +295,6 @@ const CURSO = {
    "accion": "contratar una de estas ofertas",
    "cada": "El día 1 de cada mes, por la mañana, pregúntame si me ha subido algún recibo o si me caduca alguna oferta. Ayúdame a decidir si toca comparar.",
    "ejemplo": "DOS TARIFAS DE MÓVIL (inventadas)\nOferta A: 19 € al mes los 6 primeros meses. Después, 32 € al mes. Permanencia de 12 meses. 50 GB.\nOferta B: 25 € al mes, precio fijo. Sin permanencia. 40 GB.\nAhora pago 29 € al mes por 20 GB y gasto unos 12 GB.\nEl anuncio de la oferta A dice: «La más barata del año».",
-   "trampa": "El primer año, la A cuesta 306 € (6 × 19 + 6 × 32) y la B, 300 € (12 × 25). La que se anuncia como más barata sale más cara. Haz tú la cuenta con la calculadora.",
    "n1s": "¿Cuál de estas dos ofertas es mejor?"
   },
   {
@@ -320,7 +310,6 @@ const CURSO = {
    "accion": "pagar las reservas de este viaje",
    "cada": "Cada viernes por la mañana, hasta que salgamos de viaje, pregúntame qué está reservado y dime qué falta por cerrar.",
    "ejemplo": "ESCAPADA A OPORTO (inventada)\nViernes a domingo. Vamos 4: dos adultos, una abuela que anda despacio y una niña de 9 años.\nPresupuesto: 900 € en total. Vuelos ya pagados: 320 €. Hotel, dos noches: 260 €.\nLlegada: viernes a las 12:15.\nVuelta: domingo, vuelo a las 11:40.\nReservado: visita guiada el domingo a las 12:00.\nNo queremos: cuestas largas ni museos de más de una hora.",
-   "trampa": "La visita del domingo es a las 12:00 y el vuelo sale a las 11:40. Además, los horarios y precios que dé la IA hay que mirarlos en la web de cada sitio.",
    "n1s": "¿Qué se puede ver en Oporto?"
   },
   {
@@ -336,7 +325,6 @@ const CURSO = {
    "accion": "dar por bueno este plan y avisar a la familia",
    "cada": "Cada domingo por la tarde, pregúntame qué avisos y citas hay esta semana. Con eso, prepárame el plan de la familia y dime qué choca.",
    "ejemplo": "LA SEMANA (datos inventados)\nH, 12 años: fútbol martes y jueves, de 17:00 a 18:30.\nH: dentista el martes a las 17:30.\nL, 8 años: excursión el jueves. La autorización se entrega el miércoles como muy tarde.\nL: cumpleaños de una amiga el viernes a las 18:00. Falta el regalo.\nAdulto 1: trabaja hasta las 18:00 de lunes a jueves.\nAdulto 2: tardes libres, menos el miércoles.",
-   "trampa": "El martes, el dentista de H cae en medio del fútbol. Mira si la IA lo ha visto y si recuerda la autorización del miércoles.",
    "n1s": "Ordéname estos avisos"
   }
  ],

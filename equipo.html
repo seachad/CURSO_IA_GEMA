@@ -19,7 +19,7 @@
 </style>
 </head>
 <body>
-<!-- version --><div id="ver" data-v="3" data-f="equipo.html" data-raiz="" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 3 · 29/12/2026, 19:29 · <span>Comprobando…</span></div>
+<!-- version --><div id="ver" data-v="4" data-f="equipo.html" data-raiz="" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 4 · 29/12/2026, 19:32 · <span>Comprobando…</span></div>
 <div id="ver-aviso" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:auto;background:#ffd166;color:#1c2340;border:3px solid #c2341d;border-radius:8px;padding:14px 18px;font:16px/1.4 Verdana,sans-serif"><b></b> <button type="button" style="min-height:44px;margin-top:8px;padding:8px 18px;border:0;border-radius:6px;background:#1c2340;color:#fff;font:700 16px Verdana,sans-serif;cursor:pointer">Abrir la última</button></div>
 <script>(function(){var c=document.getElementById('ver'),e=c.querySelector('span'),a=document.getElementById('ver-aviso'),mia=+c.dataset.v;
 function mira(){fetch(c.dataset.raiz+'versiones.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
@@ -34,12 +34,11 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
   <p>En los proyectos grandes no lo hace todo una sola IA. Se reparte el trabajo entre <b>subagentes</b>: cada uno tiene un papel, sus propias normas, su propio contexto y el modelo que mejor le va.</p>
   <div class="fila"></div>
   <ol class="equipo">
-    <li><h3>planner</h3><p>Piensa los pasos. No programa.</p><b>plan.md</b></li>
-    <li><h3>planner_critic</h3><p>Busca fallos en el plan antes de gastar tiempo.</p><b>critica.md</b></li>
-    <li><h3>programmer</h3><p>Sigue el plan. Es el único que toca el código.</p><b>juego.html</b></li>
-    <li><h3>tester</h3><p>Comprueba si funciona. No arregla nada.</p><b>pruebas.md</b></li>
+    <li><h3>planner</h3><b>plan.md</b></li>
+    <li><h3>planner_critic</h3><b>critica.md</b></li>
+    <li><h3>programmer</h3><b>juego.html</b></li>
+    <li><h3>tester</h3><b>pruebas.md</b></li>
   </ol>
-  <p>Si el tester encuentra un fallo, vuelve al programmer. Como mucho dos vueltas: después decides tú.</p>
 </header>
 <nav aria-label="Secciones"><a href="index.html">Todos los cursos</a><a href="essentials.html">Sesión 1</a><a href="#plan">Plan</a><a href="#memoria">Memoria</a><a href="#modelos">Modelos</a><a href="#practica">Práctica</a><a href="#codex">Subagentes de verdad</a><a href="#cierre">Cierre</a></nav>
 <main>
@@ -60,15 +59,14 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
 
 <section class="b azul" id="memoria">
   <p class="min">Minutos 4 a 10</p>
-  <h2>Varias IAs, una sola memoria: proyecto.md</h2>
-  <p>Cada chat tiene su propio contexto y no sabe lo que se ha decidido en los demás. La solución es un archivo que guarda lo importante. <b>Todas las IAs lo leen al empezar y proponen cambios al terminar.</b></p>
+  <h2>El archivo proyecto.md</h2>
+  <p>Se explica en pantalla. Después lo creas tú aquí abajo.</p>
   <div class="ida" role="img" aria-label="Cada IA lee proyecto.md, trabaja y propone cambios; tú actualizas el archivo">
     <div><h3>1. Leer</h3><p>Cada IA empieza con la última versión de proyecto.md.</p></div><span aria-hidden="true">→</span>
     <div><h3>2. Trabajar</h3><p>Cada una hace su tarea, distinta de las demás.</p></div><span aria-hidden="true">→</span>
-    <div class="papel"><h3>3. Actualizar</h3><p>Proponen cambios. Tú los apruebas y subes el número de versión.</p></div>
+    <div class="papel"><h3>3. Actualizar</h3><p>Pegas los cambios y subes el número de versión.</p></div>
   </div>
   <div class="dos alto">
-    <div><h3>¿No es lo mismo que relevo.md?</h3><p><b>relevo.md</b> es una nota de despedida: se escribe una vez para pasar de un chat a otro. <b>proyecto.md</b> está vivo: dura todo el proyecto y siempre hay una sola versión buena.</p></div>
     <div><h3>Qué se apunta</h3><p>Objetivo, estado, decisiones con su porqué, lo que ya falló, quién hace cada tarea y dónde está la última versión del código. Nada de contraseñas ni datos personales. Si pasa de una página, resúmelo: también ocupa contexto.</p></div>
   </div>
   <h3>Tu proyecto.md</h3>
@@ -94,7 +92,7 @@ Dámelo en un único bloque de código.</pre></div></li>
       <div class="fila" style="margin-top:12px"><button class="btn" data-papel="une">Copiar para juntar los cambios</button></div></li>
   </ol>
   <details open><summary>¿Y si dos IAs trabajan a la vez?</summary>
-    <ul><li><b>Una tarea para cada una.</b> Apunta en proyecto.md quién hace qué antes de empezar.</li><li><b>Una sola toca el código.</b> Si dos cambian juego.html a la vez, tendrás dos versiones distintas. Mientras una programa, otra puede escribir la página web o buscar fallos.</li><li><b>Mira el número de versión.</b> Si una IA leyó la versión 3 y el archivo ya va por la 4, dale la 4 y pídele que revise sus cambios.</li><li><b>Si se contradicen, decides tú.</b> Apunta la decisión y el porqué, para que no vuelva a salir.</li></ul></details>
+    <ul><li><b>Una tarea para cada una.</b> Apunta en proyecto.md quién hace qué antes de empezar.</li><li><b>Mira el número de versión.</b> Si una IA leyó la versión 3 y el archivo ya va por la 4, dale la 4 y pídele que revise sus cambios.</li></ul></details>
   <details><summary>¿Dónde guardo el archivo?</summary><p>En la carpeta de tu juego. Si usas <b>Proyectos</b> de ChatGPT, puedes subirlo allí para que lo vean todos los chats del proyecto. Cuando lo cambies, borra el antiguo y sube el nuevo. En herramientas como Codex, el archivo está en la carpeta y las IAs lo leen y lo actualizan solas.</p></details>
 </section>
 
@@ -102,15 +100,14 @@ Dámelo en un único bloque de código.</pre></div></li>
   <p class="min">Minutos 10 a 14</p>
   <h2>A cada papel, su modelo</h2>
   <div class="tabla"><table class="stack">
-    <thead><tr><th>Papel</th><th>Qué necesita</th><th>En tu ChatGPT gratuito</th><th>En Codex, con plan de pago</th></tr></thead>
+    <thead><tr><th>Papel</th><th>En tu ChatGPT gratuito</th><th>En Codex, con plan de pago</th></tr></thead>
     <tbody>
-      <tr><td>planner</td><td>Pensar bien el orden</td><td>Con Think activado</td><td>GPT-6.2 Sol, razonamiento alto</td></tr>
-      <tr><td>planner_critic</td><td>Ver lo que otro no vio</td><td>Con Think activado, en otro chat</td><td>GPT-6.3 Astra: el más potente, y distinto del planner</td></tr>
-      <tr><td>programmer</td><td>Escribir mucho código sin salirse del plan</td><td>Normal; Think si falla</td><td>GPT-6.2 Sol, razonamiento medio</td></tr>
-      <tr><td>tester</td><td>Repasar una lista concreta</td><td>Normal</td><td>GPT-6 Luna: rápido y barato</td></tr>
+      <tr><td>planner</td><td>Con Think activado</td><td>GPT-6.2 Sol, razonamiento alto</td></tr>
+      <tr><td>planner_critic</td><td>Con Think activado, en otro chat</td><td>GPT-6.3 Astra</td></tr>
+      <tr><td>programmer</td><td>Normal; Think si falla</td><td>GPT-6.2 Sol, razonamiento medio</td></tr>
+      <tr><td>tester</td><td>Normal</td><td>GPT-6 Luna: rápido y barato</td></tr>
     </tbody></table></div>
   <p><b>En la cuenta gratuita no eliges entre varios modelos.</b> Usas GPT-6 Luna y puedes pulsar Think para que razone más un mensaje. El reparto de la última columna es una propuesta para empezar: lo bueno es probar y comparar.</p>
-  <details><summary>¿Por qué el modelo caro hace de crítico y no de programmer?</summary><p>Porque se paga por tokens. El crítico escribe media página y evita errores grandes. El programmer escribe miles de tokens de código: ahí un modelo intermedio ahorra mucho.</p></details>
 </section>
 
 <section class="b panel" id="practica">
@@ -124,21 +121,21 @@ Dámelo en un único bloque de código.</pre></div></li>
       <label for="codigo" style="margin-top:14px">El código de tu juego</label>
       <textarea id="codigo" spellcheck="false" placeholder="Pega aquí el código completo"></textarea>
       <div class="fila" style="margin-top:12px"><button class="btn claro" id="ejemplo">Usar el juego de ejemplo</button></div></li>
-    <li><h3>planner: pide el plan (4 minutos)</h3><p>Primer chat, con Think activado.</p>
+    <li><h3>planner (4 minutos)</h3><p>Primer chat, con Think activado.</p>
       <div class="fila"><button class="btn" data-papel="planner">Copiar para el planner</button></div>
       <label for="plan-md">plan.md</label><textarea id="plan-md" spellcheck="false" placeholder="Pega aquí el plan"></textarea></li>
-    <li><h3>planner_critic: busca los fallos del plan (4 minutos)</h3><p>Segundo chat, también con Think.</p>
+    <li><h3>planner_critic (4 minutos)</h3><p>Segundo chat, también con Think.</p>
       <div class="fila"><button class="btn" data-papel="planner_critic">Copiar para el planner_critic</button></div>
       <label for="critica-md">critica.md</label><textarea id="critica-md" spellcheck="false" placeholder="Pega aquí la crítica"></textarea>
       <p style="margin-top:12px"><b>¿Dice CORREGIR?</b> Lleva la crítica al chat del planner y cambia arriba el plan por el nuevo. Solo una vez.</p>
       <div class="fila"><button class="btn claro" data-papel="replan">Copiar la crítica para el planner</button></div></li>
     <li><h3>Tú: aprueba el plan</h3><p>Léelo. ¿Es lo que querías? ¿Sobra algo? Cámbialo a mano si hace falta. Desde aquí, el programmer hará lo que ponga.</p></li>
-    <li><h3>programmer: escribe el código (6 minutos)</h3><p>Tercer chat. Recibe el plan aprobado, pero no la discusión.</p>
+    <li><h3>programmer (6 minutos)</h3><p>Tercer chat. Recibe el plan aprobado, pero no la discusión.</p>
       <div class="fila"><button class="btn" data-papel="programmer">Copiar para el programmer</button></div>
       <p>Cuando te responda, <b>guarda una copia del código anterior</b> y pega el nuevo en el cuadro del paso 1. Pruébalo aquí mismo:</p>
       <div class="fila"><button class="btn claro" id="copiaant">Descargar la versión anterior</button><button class="btn" id="probar">Probar el código del paso 1</button></div>
       <iframe id="visor" title="Resultado de tu código" sandbox="allow-scripts allow-modals allow-pointer-lock" hidden></iframe></li>
-    <li><h3>tester: comprueba (5 minutos)</h3><p>Cuarto chat. El tester lee el código, pero en un chat no puede jugar: donde ponga HAY QUE JUGARLO, juega tú y apunta PASA o FALLA.</p>
+    <li><h3>tester (5 minutos)</h3><p>Cuarto chat. El tester lee el código, pero en un chat no puede jugar: donde ponga HAY QUE JUGARLO, juega tú y apunta PASA o FALLA.</p>
       <div class="fila"><button class="btn" data-papel="tester">Copiar para el tester</button></div>
       <label for="pruebas-md">pruebas.md</label><textarea id="pruebas-md" spellcheck="false" placeholder="Pega aquí las pruebas y completa las que has hecho jugando"></textarea>
       <p style="margin-top:12px"><b>¿Dice ARREGLAR?</b> Lleva las pruebas al chat del programmer.</p>
@@ -172,7 +169,6 @@ Dámelo en un único bloque de código.</pre></div></li>
   <p class="min">Minutos 42 a 45</p>
   <h2>¿Ha merecido la pena?</h2>
   <ul><li>¿Qué fallo encontró el planner_critic que tú no habías visto?</li><li>¿Se equivocó algún papel? ¿Cómo lo descubriste?</li><li>¿Lo habría hecho igual de bien una sola IA?</li></ul>
-  <p><b>Quédate con esto:</b> un papel claro para cada IA, una memoria compartida y una persona que decide.</p>
   <h3 style="margin-top:28px">Repaso con Kahoot, si queda tiempo</h3><p><b>Se juega con Kahoot:</b> abre <a href="https://kahoot.it">kahoot.it</a> en el móvil, escribe el PIN que verás en pantalla y ponte un mote. No hace falta cuenta.</p><p>Seis preguntas sobre lo que has hecho hoy.</p>
 </section>
 </main>
