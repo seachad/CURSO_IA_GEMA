@@ -17,3 +17,13 @@ Curso práctico para empezar con la IA usando ChatGPT gratuito.
 2. En **Source**, elige **Deploy from a branch**.
 3. Elige la rama **main** y la carpeta **/ (root)**, y pulsa **Save**.
 4. Espera unos minutos y abre https://seachad.github.io/CURSO_IA_GEMA/
+
+## IA mix: adultos y adolescentes juntos
+
+Taller de 1 hora y 50 minutos por parejas, en la carpeta `mix/`.
+
+- **Web:** [mix/index.html](mix/index.html)
+- **Hoja de ensayo para quien da la clase, con soluciones:** [mix/ensayo.html](mix/ensayo.html)
+- **Presentación:** [mix/ia-mix.pptx](mix/ia-mix.pptx)
+- **Datos inventados:** `mix/datos/`
+- **Para cambiar algo:** edita `mix/fuente/textos.py` o `ensayo.py` y ejecuta `python3 build.py` y `python3 ppt.py` en `mix/fuente/`. La PPT necesita `python-pptx` y `qrcode`; la carpeta de prueba, `python-docx`, `reportlab` y `Pillow`.
