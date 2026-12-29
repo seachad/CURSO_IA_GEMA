@@ -2,7 +2,7 @@
 
 Portada con todos los cursos: https://seachad.github.io/CURSO_IA_GEMA/ (`index.html`)
 
-**Guía para dar los cursos:** [GUION.md](GUION.md)
+**Guía para dar los cursos:** [como página web](https://seachad.github.io/CURSO_IA_GEMA/guia.html), con las presentaciones para abrir o descargar. Su texto está en [GUION.md](GUION.md) y [dia-a-dia/GUION.md](dia-a-dia/GUION.md); después de cambiarlo, ejecuta `python3 mix/fuente/guia.py`.
 
 ## IA Essentials
 
@@ -12,7 +12,7 @@ Curso práctico para empezar con la IA usando ChatGPT gratuito.
 2. **Sesión 2, 45 minutos:** reparte el trabajo entre cuatro IAs: planner, planner_critic, programmer y tester. Todas comparten una memoria, `proyecto.md`.
 
 - **Web del curso:** `essentials.html` (sesión 1) y `equipo.html` (sesión 2)
-- **Presentación:** [material/ia-essentials.pptx](material/ia-essentials.pptx), con lo que hay que decir en las notas de cada diapositiva
+- **Presentación:** [abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fmaterial%2Fia-essentials.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/material/ia-essentials.pptx), con lo que hay que decir en las notas de cada diapositiva
 - **Guion para quien da la clase:** [GUION.md](GUION.md)
 - **Equipo para Codex:** [material/equipo-codex.zip](material/equipo-codex.zip), con sus archivos en `material/equipo-codex/`
 - **Ejemplos:** [juego](ejemplos/juego.html), [web](ejemplos/web.html), [relevo entre chats](ejemplos/relevo.md) y [memoria compartida](ejemplos/proyecto.md)
@@ -27,7 +27,7 @@ Taller de 1 hora y 50 minutos por videollamada, con un equipo de adultos y otro 
 
 - **Web:** [mix/index.html](mix/index.html)
 - **Hoja de ensayo para quien da la clase, con soluciones:** [mix/ensayo.html](mix/ensayo.html)
-- **Presentación:** [mix/ia-mix.pptx](mix/ia-mix.pptx)
+- **Presentación:** [abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fmix%2Fia-mix.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/mix/ia-mix.pptx)
 - **Datos inventados:** `mix/datos/`
 - **Para cambiar algo:** edita `mix/fuente/textos.py` o `ensayo.py` y ejecuta `python3 build.py`, `python3 ppt.py` y `python3 dia2.py` (segundas sesiones de `dia-a-dia/`) en `mix/fuente/`. La PPT necesita `python-pptx` y `qrcode`; la carpeta de prueba, `python-docx`, `reportlab` y `Pillow`.
 

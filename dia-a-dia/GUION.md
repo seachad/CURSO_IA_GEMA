@@ -6,8 +6,8 @@ Dos cursos con la misma estructura. Cambian los problemas, los ejemplos y las no
 
 | | Adultos | Adolescentes |
 | --- | --- | --- |
-| Web | [adultos.html](adultos.html) | [adolescentes.html](adolescentes.html) |
-| Presentación | [ia-dia-a-dia-adultos.pptx](ia-dia-a-dia-adultos.pptx) | [ia-dia-a-dia-adolescentes.pptx](ia-dia-a-dia-adolescentes.pptx) |
+| Web | [adultos.html](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/adultos.html) | [adolescentes.html](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/adolescentes.html) |
+| Presentación | [Abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adultos.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adultos.pptx) | [Abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adolescentes.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adolescentes.pptx) |
 | Herramienta | ChatGPT o Claude, cuenta gratuita | ChatGPT, cuenta gratuita. Claude exige 18 años |
 
 Lo que hay que decir en cada momento está en las notas de cada diapositiva.
@@ -15,7 +15,7 @@ Lo que hay que decir en cada momento está en las notas de cada diapositiva.
 Hay dos partes opcionales:
 
 - **Las IA de hoy (8 minutos):** al empezar, con la diapositiva 2. Con ella, la primera sesión dura 1 h 8 min.
-- **Segunda sesión:** [adultos](adultos-2.html), 1 hora ([PPT](ia-dia-a-dia-adultos-2.pptx)); [adolescentes](adolescentes-2.html), 45 minutos ([PPT](ia-dia-a-dia-adolescentes-2.pptx)).
+- **Segunda sesión:** [adultos](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/adultos-2.html), 1 hora ([abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adultos-2.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adultos-2.pptx)); [adolescentes](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/adolescentes-2.html), 45 minutos ([abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adolescentes-2.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adolescentes-2.pptx)).
 
 ## Antes de la clase (30 minutos)
 
