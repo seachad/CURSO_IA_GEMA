@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="dia.css">
 </head>
 <body class="joven">
-<!-- version --><div id="ver" data-v="2" data-f="dia-a-dia/adolescentes.html" data-raiz="../" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 2 · 29/12/2026, 19:29 · <span>Comprobando…</span></div>
+<!-- version --><div id="ver" data-v="3" data-f="dia-a-dia/adolescentes.html" data-raiz="../" style="background:#1c2340;color:#fff;font:700 15px/1.4 Verdana,sans-serif;padding:7px 16px;text-align:center">Versión 3 · 29/12/2026, 19:32 · <span>Comprobando…</span></div>
 <div id="ver-aviso" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:auto;background:#ffd166;color:#1c2340;border:3px solid #c2341d;border-radius:8px;padding:14px 18px;font:16px/1.4 Verdana,sans-serif"><b></b> <button type="button" style="min-height:44px;margin-top:8px;padding:8px 18px;border:0;border-radius:6px;background:#1c2340;color:#fff;font:700 16px Verdana,sans-serif;cursor:pointer">Abrir la última</button></div>
 <script>(function(){var c=document.getElementById('ver'),e=c.querySelector('span'),a=document.getElementById('ver-aviso'),mia=+c.dataset.v;
 function mira(){fetch(c.dataset.raiz+'versiones.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
@@ -57,13 +57,8 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
 <section class="b" id="ideas">
   <p class="min">Minutos 5 a 12</p>
   <h2>Cinco ideas y ya puedes empezar</h2>
-  <dl>
-    <div><dt>Contexto</dt><dd>Todo lo que la IA tiene delante para responderte: lo que escribes, lo que le subes y lo que ya habéis hablado. <b>Si no se lo cuentas, no lo sabe.</b></dd></div>
-    <div><dt>Proyecto</dt><dd>Un espacio para un solo tema, con sus instrucciones, sus archivos y sus chats. Así no empiezas de cero cada vez. Puedes tener uno para cada asignatura y otro para tus planes.</dd></div>
-    <div><dt>Encargo</dt><dd>Lo que pides. Di qué quieres conseguir, con qué datos y qué no debe hacer. Puedes pedir trabajos grandes, no solo frases sueltas.</dd></div>
-    <div><dt>Segunda IA</dt><dd>Otro chat que no sabe nada del primero y busca sus fallos. Quien ha hecho un trabajo ve peor sus propios errores.</dd></div>
-    <div><dt>Comprobar</dt><dd>La IA puede sonar muy segura y equivocarse. No hace falta revisarlo todo: <b>revisa tú lo que más te costaría deshacer.</b></dd></div>
-  </dl>
+  <p>Se explican en pantalla. Escucha y completa cada frase con tus palabras:</p>
+  <ul><li><b>Contexto</b> es…</li><li>Un <b>proyecto</b> sirve para…</li><li>En un buen <b>encargo</b> digo…</li><li>Una <b>segunda IA</b> sirve para…</li><li>Lo que <b>compruebo</b> yo siempre es…</li></ul>
 </section>
 
 <section class="b suave" id="elige">
@@ -81,7 +76,7 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
       <h3>¿No tienes nada preparado? Usa este ejemplo</h3>
       <div class="copia"><pre data-c="ejemplo"></pre></div>
       <button class="btn claro" type="button" id="bajar">Descargar el ejemplo como archivo</button>
-      <p class="nota" style="margin-top:14px">El ejemplo lleva una trampa a propósito. A ver si la IA la encuentra.</p>
+      <p class="nota" style="margin-top:14px">En el ejemplo hay algo que no cuadra. A ver quién lo encuentra.</p>
     </div>
   </div>
 </section>
@@ -141,7 +136,6 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',func
     </div>
     <div>
       <div class="copia"><pre data-p="deshacer"></pre></div>
-      <details id="trampa"><summary>Ver la trampa del ejemplo</summary><p data-c="trampa"></p></details>
     </div>
   </div>
 </section>
@@ -258,7 +252,6 @@ const CURSO = {
    "accion": "estudiar con este plan y estos resúmenes",
    "cada": "Cada día por la tarde, hasta el examen, hazme cinco preguntas de los temas que te diga y corrígeme cuando conteste.",
    "ejemplo": "APUNTES DE BIOLOGÍA (inventados)\nExamen: jueves. Entra mitosis y meiosis.\nMitosis: una división. Salen 4 células hijas iguales a la madre. Sirve para crecer y reparar tejidos.\nMeiosis: dos divisiones. Salen 4 células con la mitad de cromosomas. Sirve para formar gametos.\nFases de la mitosis: profase, metafase, anafase y telofase.\nLo que peor llevo: qué pasa en cada fase.",
-   "trampa": "En la mitosis salen 2 células hijas, no 4. Si la IA te ha preguntado dando por buenos los apuntes, has estudiado un error. Compruébalo en tu libro.",
    "n1s": "Resúmeme este tema"
   },
   {
@@ -274,7 +267,6 @@ const CURSO = {
    "accion": "seguir este plan toda la semana",
    "cada": "Cada domingo por la tarde, pregúntame qué tengo esta semana y qué no salió bien en la anterior. Con eso, hazme el plan.",
    "ejemplo": "MI SEMANA (inventada)\nClase: de 8:30 a 14:30, de lunes a viernes.\nEntrenamiento: martes y jueves, de 19:00 a 20:30.\nClase particular de mates: jueves a las 19:00.\nExamen de mates: viernes.\nTrabajo de Historia: se entrega el viernes. No he empezado.\nCumpleaños de un amigo: miércoles, de 17:00 a 21:00. No me lo pierdo.",
-   "trampa": "El jueves a las 19:00 coinciden el entrenamiento y la clase de mates. Y el viernes se juntan el examen y el trabajo. ¿Lo ha visto o te ha hecho un plan imposible?",
    "n1s": "Hazme un horario de estudio"
   },
   {
@@ -290,7 +282,6 @@ const CURSO = {
    "accion": "entregar este trabajo",
    "cada": "Cada lunes por la tarde, hasta la entrega, pregúntame qué parte del trabajo llevo hecha y dime cuál es el siguiente paso.",
    "ejemplo": "ENUNCIADO (inventado)\nTema: ¿cómo cambió la vida en tu ciudad con la llegada del tren?\nExtensión: entre 800 y 1.000 palabras.\nFuentes: tres como mínimo, y una debe ser una foto o un periódico de la época.\nEntrega: 22 de enero.\nSe puede usar IA para el esquema y la revisión. Hay que decirlo al final.\nRúbrica: ideas propias, 4 puntos; fuentes, 3; redacción, 2; extensión mínima de 1.200 palabras, 1.",
-   "trampa": "El enunciado pide 1.000 palabras como mucho y la rúbrica pide 1.200 como mínimo. Hay que preguntárselo al profesor. Comprueba también que las fuentes que te dé la IA existen.",
    "n1s": "Dame ideas para el trabajo"
   },
   {
@@ -306,7 +297,6 @@ const CURSO = {
    "accion": "mandar este plan al grupo y reservar",
    "cada": "Cada miércoles por la tarde, pregúntame quién puede quedar el fin de semana y cuánto queremos gastar. Con eso, propón tres planes.",
    "ejemplo": "EL SÁBADO (inventado)\nSomos 6. Máximo 25 € por persona, con todo.\nUna persona es vegetariana. Otra tiene que estar en casa a las 23:00.\nIdea que más gusta: bolera y cena.\nBolera: 9 € por persona. Cena: 14 € por persona.\nAutobús, ida y vuelta: 3,20 € por persona. El último sale a las 22:50 y tarda 25 minutos.",
-   "trampa": "Bolera, cena y autobús suman 26,20 €: se pasa de 25 €. Y con el último autobús se llega a las 23:15, tarde para quien tiene que estar a las 23:00.",
    "n1s": "¿Qué hacemos el sábado?"
   },
   {
@@ -322,7 +312,6 @@ const CURSO = {
    "accion": "seguir este plan de ahorro",
    "cada": "Cada domingo por la tarde, pregúntame cuánto he gastado esta semana y en qué. Dime si voy bien para llegar a mi meta.",
    "ejemplo": "MIS CUENTAS DE UN MES (inventadas)\nEntra: 60 € de paga y 20 € de mi abuela.\nSale: suscripción a un juego, 12 €; salir, 25 €; comer fuera, 18 €; ropa, 15 €.\nYo diría que gasto unos 50 € al mes.\nMeta: unos auriculares de 240 €.\nLos quiero dentro de 6 meses.",
-   "trampa": "Los gastos suman 70 €, no 50 €. Ahorrando 10 € al mes harían falta 24 meses. Para llegar en 6 hay que ahorrar 40 € al mes. Suma tú con la calculadora.",
    "n1s": "¿Cómo ahorro dinero?"
   },
   {
@@ -338,7 +327,6 @@ const CURSO = {
    "accion": "descartar opciones con esta lista",
    "cada": "El día 1 de cada mes, por la tarde, pregúntame qué opción he investigado y con quién he hablado. Ayúdame a decidir el siguiente paso.",
    "ejemplo": "SOBRE MÍ (inventado)\nMe gusta: los videojuegos, dibujar personajes y explicar cosas a la gente.\nSe me da bien: dibujo, inglés y trabajar en grupo.\nNo quiero: nada con muchas matemáticas.\nMi primera idea: una ingeniería para programar videojuegos.\nDuda: no sé si prefiero FP o universidad.\nQuiero un trabajo de verano, pero nunca he hecho un CV.",
-   "trampa": "Una ingeniería lleva bastantes matemáticas y has dicho que no las quieres. Puede que te interese más el arte o el diseño de videojuegos. Los requisitos y las notas de corte, en la web oficial.",
    "n1s": "¿Qué estudio?"
   }
  ],

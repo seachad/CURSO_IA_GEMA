@@ -8,6 +8,7 @@ from ensayo import ENSAYO, JUGAR, TABLAK, CREAR_PDF, BTN_K, MIS_K, TIT_K, ul, nu
 from dia2 import BANCO_JOVEN
 from charlas import CHARLAS
 import banco
+AP = json.loads((RAIZ / 'fuente' / 'apuntes.json').read_text(encoding='utf-8')); TRAMPAS = AP['trampas']
 R = RAIZ.parent; WEB = 'https://seachad.github.io/CURSO_IA_GEMA/'; J = banco.JOVEN
 ver = lambda f: 'https://view.officeapps.live.com/op/view.aspx?src=' + quote(WEB + f, safe='')
 nk = lambda n: TIT_K.get(n, TK[n][0])
@@ -40,6 +41,7 @@ DIA1 = {
 
 def sesion1(c):
     D = DIA1[c]; m = re.search(r'CURSO\s*=\s*(\{.*?\});?\s*</script>', (R / f'dia-a-dia/{c}.html').read_text(encoding='utf-8'), re.S); C = json.loads(m[1]); q = C['casos'][0]
+    for x in C['casos']: x['trampa'] = TRAMPAS[c][x['nombre']]
     p = lambda k: re.sub(r'\{(\w+)\}', lambda x: q[x[1]], C['plantillas'][k]); A = c == 'adultos'
     s = parte('s1', 'Sesión 1: un problema menos (1 hora)', f'Presentación de la sesión 1 y página <a href="{c}.html">{c}.html</a>. Cada uno trabaja con su problema; tú haces el ejemplo «{q["nombre"]}» en pantalla.')
     s += f'<section class="b suave"><h2>Horario y qué recortar</h2>{horario(H1)}<p><b>Opcional, antes de empezar (8 minutos):</b> «Las IA de hoy», con la diapositiva 2. Con esta parte, la sesión dura 1 h 8 min.</p>{lanza("1-inicio", "Si haces esta parte")}<p>Al acabar la partida, comenta la tabla de la diapositiva 2. Si no la haces, salta la 2.</p></section>'
@@ -133,7 +135,7 @@ def hoja(f, curso, r, alumnos, ppts, ks, antes, cuerpo, nav):
     para = tabla(['Qué es', 'Para qué sirve', 'Quién lo ve'], [
      ('<b>Esta hoja</b>', 'Es tu guía: qué hacer en cada minuto, qué decir y las soluciones', 'Solo tú'), ('<b>La presentación</b>', 'Lo que proyectas entre práctica y práctica. En las notas tienes un recordatorio', 'Todos, en tu pantalla'),
      (f'<b>La página del curso:</b> {al}', 'De aquí copian ellos los textos', 'Todos, en su ordenador y en tu pantalla'), ('<b>Los kahoots</b>', 'Votaciones y repaso', 'Todos, en el móvil')])
-    orden = f'''{para}<div class="dos">{"".join(ppt(p, r, t) for p, t in ppts)}</div><p><b>Para enviarla,</b> espera a que acabe la sesión: lleva tus notas. Antes, manda solo {al}.</p>
+    orden = f'''{para}<div class="dos">{"".join(ppt(p, r, t) for p, t in ppts)}</div><p><b>Para enviarla,</b> espera a que acabe la sesión: lleva tus notas. Antes, manda solo {al}. Al acabar puedes mandar también los <a href="{r}apuntes-{f.split("ensayo-")[1]}">apuntes con las respuestas</a>, que no llevan tus notas.</p>
 <div class="dos"><div><h3>Hoy, para ensayar</h3>{nums("Ten abierta esta hoja. No necesitas otra.", "Descarga la presentación y ábrela una vez en tu ordenador.", "Haz las prácticas en orden y marca «Ensayado».", "Guarda una captura de cada resultado, por si en clase falla algo.", 'Crea los <a href="#kahoot">kahoots</a> que falten.')}</div>
 <div><h3>En clase, abre esto en este orden</h3>{nums("Esta hoja, en otra pantalla, en el móvil o impresa. <b>No la proyectes.</b>", "La presentación, ya descargada.", "La página del curso.", "La IA, con la barra lateral cerrada hasta que haga falta.", f'<a href="{MIS_K}" target="_blank" rel="noopener">Tu carpeta de Kahoot</a>, con la sesión iniciada.')}</div></div>
 <h3>En persona o por videollamada</h3>{ul("Todo es para todos: no hay equipos ni parejas. Tú haces cada práctica en pantalla y quien tenga ordenador la hace a la vez.", "Al empezar, proyecta el enlace de la página. Por videollamada, pégalo también en el chat.", "Por videollamada, comparte solo la ventana que toca y silencia los avisos. Agranda la letra con Ctrl y +.", "No hables más de dos minutos seguidos sin preguntar algo.")}'''
@@ -154,5 +156,22 @@ for c in ('adultos', 'adolescentes'):
 hoja('ensayo-essentials.html', 'IA Essentials', '', [('essentials.html', 'sesión 1'), ('equipo.html', 'sesión 2')], [('material/ia-essentials.pptx', 'Presentación de las dos sesiones')], [('6-essentials-1', 'Sesión 1, al acabar', '15'), ('7-essentials-2', 'Sesión 2, al acabar', '24')],
   ul('<b>Los textos no se han probado con una cuenta de alumno.</b> Haz el recorrido completo con una: instrucciones, juego, relevo, skill y web.', 'Mira si aparece <b>Skills</b> dentro de <b>Plugins</b>. Si no, usa el plan B: pegar la receta como primer mensaje.', 'Pide permiso a las familias de los menores de 18 años: lo exigen las condiciones de OpenAI para Europa.', 'Pide que lleguen con la sesión de ChatGPT iniciada, el portátil cargado y el móvil a mano.', 'Ten descargado el juego de ejemplo por si falla la conexión.', 'Para la sesión 2, prueba el equipo en Codex y guarda capturas.'),
   essentials(), ''.join(f'<a href="#a{i}">{t}</a>' for i, t in enumerate(['Arranque', 'Ideas', 'Normas', 'Juego', 'Relevo', 'Skill', 'Web', 'Cierre'], 1)))
+# ---------- Apuntes y soluciones: lo que se quitó de las páginas de alumnos. Se envían al acabar, así que no enlazan a nada del profesor ----------
+from textos import PUEDE, MODELOS, OTROS, FUENTES, MENSAJES
+X = AP['textos']; ap = lambda t, x: (t, x)
+HOY = [ap('Qué puede hacer ya la IA', tabla(['¿Puede?', 'Respuesta'], [(t, r) for t, _, r in PUEDE])), ap('Quién es quién', tabla(['Aplicación', 'Empresa', 'Modelo gratis', 'Modelos más capaces, de pago', 'Destaca en'], [(f'<b>{a}</b>', b, g, x, e.replace(' La usan hoy los adolescentes.', '')) for a, b, g, x, e in MODELOS]) + '<p><b>También los verás por ahí:</b> ' + '; '.join(f'{a} ({b}), {x}' for a, b, x in OTROS) + '.</p><p>Comprobado el 29 de diciembre de 2026. Cambian cada pocas semanas. ' + ' · '.join(f'<a href="{u}">{t}</a>' for t, u in FUENTES) + '</p>')]
+CTX = ap('Contexto', '<p>Es todo lo que la IA tiene delante para responderte. Si no se lo cuentas, no lo sabe.</p>')
+TIMOS = ap('¿Timo o no?', tabla(['Mensaje', 'Respuesta', 'Por qué y qué hacer'], [(a, f'<b>{v}</b>', w) for a, _, v, w in MENSAJES]) + '<div class="ojo"><p><b>La IA no sabe quién envía un mensaje.</b> Ve señales, nada más. Si hay dinero, contraseñas o códigos, llama tú al teléfono de siempre. En España, el <a href="https://www.incibe.es/linea-de-ayuda-en-ciberseguridad">017 de INCIBE</a> ayuda gratis con estas dudas.</p></div>')
+DINERO = ap('Suscripciones y gastos', ENSAYO['r3']['sale']); PAGAS = ap('¿En qué se va la paga?', PAGA['sale'] + '<p><b>Un truco:</b> apunta en el móvil el día en que acaba cada prueba gratis.</p>')
+SALUD = ap('El análisis de sangre', ENSAYO['r4']['sale'] + '<p>Un asterisco no es una enfermedad: indica que el valor está fuera del rango. Un valor normal tampoco descarta nada. Decide el médico.</p>')
+AGENTE = ap('El agente y la carpeta', ENSAYO['r5']['sale'] + '<div class="ojo"><p><b>Tres reglas con cualquier agente:</b> dale una copia y no el original, pídele el plan antes de que toque nada y no le dejes borrar.</p></div>')
+COMP = ap('Comprueba', '<p>La IA puede sonar muy segura y equivocarse. Comprueba en otra fuente lo que más cueste deshacer: pagar, firmar, enviar o entregar.</p>')
+def dia_a_dia(c): return HOY + [ap('Las cinco ideas', X['ideas-' + c]), ap('Lo que no cuadraba en cada ejemplo', tabla(['Ejemplo', 'Qué no cuadra'], list(TRAMPAS[c].items()))), TIMOS] + ([DINERO, SALUD] if c == 'adultos' else [PAGAS]) + [AGENTE]
+APUNTES = {'mix': ('IA mix', HOY + [CTX, TIMOS, DINERO, SALUD, AGENTE, COMP]), 'adultos': ('IA para el día a día, adultos', dia_a_dia('adultos')), 'adolescentes': ('IA para el día a día, adolescentes', dia_a_dia('adolescentes')),
+ 'essentials': ('IA Essentials', [ap('Las ocho palabras', X['conceptos']), ap('El relevo', X['relevo'] + X['api']), ap('Instrucciones y skill', X['skill']), ap('El equipo de IAs', X['roles']), ap('Por qué repartir el trabajo', X['porque']), ap('La memoria compartida, proyecto.md', X['memoria']), ap('Un modelo para cada papel', X['modelos'] + X['cierre'])])}
+for k, (t, bs) in APUNTES.items():
+    x = f'<header class="b suave"><h1>Apuntes y soluciones: {t}</h1><p>Para repasar después de la clase. Los datos de los ejercicios son inventados.</p></header><main>' + ''.join(f'<section class="b{" suave" if i % 2 else ""}"><h2>{a}</h2>{b}</section>' for i, (a, b) in enumerate(bs)) + '</main>'
+    assert 'href="datos/' not in x and 'href="#' not in x, k
+    (R / f'apuntes-{k}.html').write_text(pagina(f'Apuntes y soluciones: {t}', 'Para repasar después de la clase.', x), encoding='utf-8')
 print('hojas hecho')
 if __name__ == '__main__': import version; version.sellar()
