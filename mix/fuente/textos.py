@@ -6,7 +6,7 @@ import banco, carpeta
 RAIZ = Path(__file__).parent.parent
 URL = 'https://seachad.github.io/CURSO_IA_GEMA/mix/'
 
-PLAN = [(4, 'Bienvenida', 'arranque'), (7, '¿Puede o no puede?', 'puede'), (7, 'Quién es quién', 'quien'), (9, 'Reto 1: el regalo', 'r1'), (11, 'Reto 2: ¿timo o no?', 'r2'),
+PLAN = [(4, 'Hola', 'arranque'), (7, '¿Puede o no puede?', 'puede'), (7, 'Quién es quién', 'quien'), (9, 'Reto 1: el regalo', 'r1'), (11, 'Reto 2: ¿timo o no?', 'r2'),
         (20, 'Reto 3: el banco', 'r3'), (5, 'Pausa', 'pausa'), (15, 'Reto 4: el análisis', 'r4'), (15, 'Reto 5: el agente', 'r5'),
         (15, 'Reto 6: lo tuyo', 'r6'), (6, 'Cierre', 'cierre')]
 def minutos(i):
