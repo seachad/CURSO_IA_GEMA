@@ -15,8 +15,13 @@ def doc(t, *l):
     d = Document(); d.add_heading(t, 1); [d.add_paragraph(x) for x in l]
     d.core_properties.created = d.core_properties.modified = datetime(2026, 12, 20); d.core_properties.author = 'Ejemplo'
     b = io.BytesIO(); d.save(b); return b.getvalue()
+def fuente():
+    for f in ('/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf', 'cour.ttf', 'Courier New.ttf'):
+        try: return ImageFont.truetype(f, 32)
+        except OSError: pass
+    return ImageFont.load_default(32)
 def img(*l):
-    im = Image.new('RGB', (900, 90 + 56 * len(l)), 'white'); g = ImageDraw.Draw(im); f = ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf', 32)
+    im = Image.new('RGB', (900, 90 + 56 * len(l)), 'white'); g = ImageDraw.Draw(im); f = fuente()
     for i, x in enumerate(l): g.text((50, 45 + 56 * i), x, fill='black', font=f)
     b = io.BytesIO(); im.save(b, 'PNG'); return b.getvalue()
 txt = lambda *l: ('\ufeff' + '\r\n'.join(l) + '\r\n').encode()
