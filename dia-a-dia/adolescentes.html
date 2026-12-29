@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IA para el día a día: adolescentes</title>
+<meta name="description" content="Curso práctico de una hora para usar ChatGPT gratuito con exámenes, trabajos, planes, dinero y futuro.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2321134a'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%23c9f25c' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dia.css">
+</head>
+<body class="joven">
+<header class="b" id="arranque">
+  <div class="dos">
+    <div>
+      <h1>IA para el día a día: que te ayude de verdad, no que te haga los deberes</h1>
+      <p>Exámenes, trabajos, planes, dinero o qué hacer después. Elige un problema tuyo y sal de aquí con una IA que ya conoce tu caso.</p>
+      <div class="fila"><a class="btn" href="#ideas">Empezar</a><a class="btn claro" href="ia-dia-a-dia-adolescentes.pptx" download>Descargar la presentación</a></div>
+      <p class="nota">Necesitas un portátil y tu cuenta gratuita de ChatGPT. Si eres menor de 18 años, también el permiso de tus padres.</p>
+    </div>
+    <div class="demo">
+      <h2 style="font-size:26px">Marca lo que le cuentas y mira la respuesta</h2>
+      <label><input type="checkbox"><span>El examen es el jueves y hoy es lunes.</span></label><label><input type="checkbox"><span>Entra mitosis y meiosis.</span></label><label><input type="checkbox"><span>Confundo las fases y el martes entreno.</span></label>
+      <p class="yo">Tú: ¿Cómo estudio para el examen?</p>
+      <output id="respuesta" aria-live="polite"></output>
+      <p class="nota" style="margin:12px 0 0">Las respuestas son ejemplos escritos para esta página.</p>
+    </div>
+  </div>
+</header>
+<nav aria-label="Secciones"><a href="#plan">Plan</a><a href="#ideas">Cinco ideas</a><a href="#elige">Elige</a><a href="#proyecto">Tu proyecto</a><a href="#encargo">El encargo</a><a href="#critica">Segunda IA</a><a href="#comprueba">Comprueba</a><a href="#aprende">Que aprenda</a><a href="#cierre">Cierre</a><a href="#despues">Después</a></nav>
+<main>
+<section class="b suave" id="plan">
+  <h2>La hora, de un vistazo</h2>
+  <p>Si te pierdes, vuelve aquí y mira qué toca. Los números son minutos.</p>
+  <ol class="plan" id="tiempos"></ol>
+</section>
+
+<section class="b" id="ideas">
+  <p class="min">Minutos 5 a 12</p>
+  <h2>Cinco ideas y ya puedes empezar</h2>
+  <dl>
+    <div><dt>Contexto</dt><dd>Todo lo que la IA tiene delante para responderte: lo que escribes, lo que le subes y lo que ya habéis hablado. <b>Si no se lo cuentas, no lo sabe.</b></dd></div>
+    <div><dt>Proyecto</dt><dd>Un espacio para un solo tema, con sus instrucciones, sus archivos y sus chats. Así no empiezas de cero cada vez. Puedes tener uno para cada asignatura y otro para tus planes.</dd></div>
+    <div><dt>Encargo</dt><dd>Lo que pides. Di qué quieres conseguir, con qué datos y qué no debe hacer. Puedes pedir trabajos grandes, no solo frases sueltas.</dd></div>
+    <div><dt>Segunda IA</dt><dd>Otro chat que no sabe nada del primero y busca sus fallos. Quien ha hecho un trabajo ve peor sus propios errores.</dd></div>
+    <div><dt>Comprobar</dt><dd>La IA puede sonar muy segura y equivocarse. No hace falta revisarlo todo: <b>revisa tú lo que más te costaría deshacer.</b></dd></div>
+  </dl>
+</section>
+
+<section class="b suave" id="elige">
+  <p class="min">Minutos 12 a 16</p>
+  <h2>Elige un problema tuyo</h2>
+  <p>Al elegirlo, todos los textos de esta página se adaptan a tu caso.</p>
+  <fieldset class="casos" id="casos"><legend>¿Qué te vendría mejor resolver esta semana?</legend></fieldset>
+  <div class="dos">
+    <div>
+      <h3>Qué necesitas tener a mano</h3>
+      <p data-c="prepara"></p>
+      <div class="ojo"><p><b>No subas datos privados:</b> ni tu dirección, ni tu instituto, ni contraseñas. Tampoco fotos ni conversaciones de otras personas.</p></div>
+    </div>
+    <div>
+      <h3>¿No tienes nada preparado? Usa este ejemplo</h3>
+      <div class="copia"><pre data-c="ejemplo"></pre></div>
+      <button class="btn claro" type="button" id="bajar">Descargar el ejemplo como archivo</button>
+      <p class="nota" style="margin-top:14px">El ejemplo lleva una trampa a propósito. A ver si la IA la encuentra.</p>
+    </div>
+  </div>
+</section>
+
+<section class="b" id="proyecto">
+  <p class="min">Minutos 16 a 25</p>
+  <h2>Monta tu proyecto</h2>
+  
+  <ol class="pasos">
+    <li><h3>Crea el proyecto</h3><p>Entra en <a href="https://chatgpt.com">ChatGPT</a>. En la barra lateral, pulsa <b>Nuevo proyecto</b> y ponle el nombre <b data-c="nombre"></b>. Si te deja elegir la memoria, marca <b>solo del proyecto</b>.</p></li>
+    <li><h3>Escribe las instrucciones</h3><p>En el proyecto, abre el menú de los tres puntos y entra en la configuración. Pega este texto en <b>Instrucciones</b> y completa el hueco de «Sobre mí».</p><div class="copia"><pre data-p="instrucciones"></pre></div></li>
+    <li><h3>Dale tus datos</h3><p>Dentro del proyecto, pulsa para <b>añadir archivos</b> y sube tu archivo, o descarga el ejemplo de arriba y sube ese. La cuenta gratuita permite unas 3 subidas al día y 5 archivos por proyecto: sube solo uno.</p></li>
+  </ol>
+  <details><summary>No encuentro el botón</summary><p>Los menús cambian a menudo y en el móvil están en otro sitio. Pregúntaselo a la propia IA: «¿Dónde creo un proyecto en esta aplicación?».</p></details>
+  <details><summary>No me deja subir el archivo</summary><p>Abre el archivo, copia el texto y pégalo en el primer mensaje del chat. Funciona igual para esta clase.</p></details>
+</section>
+
+<section class="b suave" id="encargo">
+  <p class="min">Minutos 25 a 35</p>
+  <h2>Pide en grande y deja que te entreviste</h2>
+  <p>Casi todos pedimos cosas pequeñas. Coge lo último que pedirías y súbelo de nivel dos veces. Este es tu caso, <span class="caso" data-c="nombre"></span>:</p>
+  <ol class="escalera">
+    <li style="background:var(--fondo)"><b>Lo de siempre</b><span data-c="n1"></span></li>
+    <li style="background:var(--fondo)"><b>Un nivel más</b><span data-c="n2"></span></li>
+    <li><b>El encargo grande</b><span data-c="n3"></span></li>
+  </ol>
+  <ol class="pasos">
+    <li><h3>Abre un chat dentro del proyecto y pega el encargo</h3><p>Antes de trabajar, la IA te dirá qué no has pensado y te hará preguntas. Así decides tú, y no ella por su cuenta.</p><div class="copia"><pre data-p="encargo"></pre></div></li>
+    <li><h3>Contesta a sus preguntas</h3><p>Basta con la letra o el número. Si ninguna opción te sirve, escribe la tuya. Si no lo sabes, coge la recomendada.</p></li>
+    <li><h3>Lee el resultado una vez</h3><p>Todavía no lo corrijas. Primero lo va a mirar otra IA.</p></li>
+  </ol>
+</section>
+
+<section class="b oscuro" id="critica">
+  <p class="min">Minutos 35 a 43</p>
+  <h2>Que otra IA le busque los fallos</h2>
+  <p>En tu caso, la segunda IA actuará como <b data-c="critico"></b>.</p>
+  <ol class="pasos">
+    <li><h3>Abre un chat que no sepa nada</h3><p>Abre un <b>chat temporal</b>: es el botón de arriba a la derecha cuando empiezas un chat nuevo fuera del proyecto. Así la segunda IA no sabe nada de lo anterior.</p></li>
+    <li><h3>Pega este mensaje con el trabajo y los datos</h3><p>Sustituye los dos huecos: la respuesta de la primera IA y tus datos.</p><div class="copia"><pre data-p="critico"></pre></div></li>
+    <li><h3>Devuelve la revisión al primer chat</h3><div class="copia"><pre data-p="vuelta"></pre></div></li>
+  </ol>
+  <p>Con una vuelta basta. La segunda IA también se equivoca, así que la última palabra es tuya.</p>
+</section>
+
+<section class="b" id="comprueba">
+  <p class="min">Minutos 43 a 48</p>
+  <h2>Comprueba tú lo que más duele</h2>
+  <div class="dos">
+    <div>
+      <p>Una errata se arregla en segundos. Otros errores salen caros. Pregúntale cuál sería el peor y ve tú a mirarlo.</p>
+      <ol class="pasos">
+        <li><h3>Pega esto en el chat del proyecto</h3></li>
+        <li><h3>Abre tus datos y busca esa frase</h3><p>Léela con tus ojos. Si hay cuentas, hazlas con la calculadora. Si hay precios, horarios o leyes, míralos en la web oficial.</p></li>
+        <li><h3>Decide tú</h3><p>La IA propone. Firmar, pagar, enviar o entregar es cosa tuya.</p></li>
+      </ol>
+    </div>
+    <div>
+      <div class="copia"><pre data-p="deshacer"></pre></div>
+      <details id="trampa"><summary>Ver la trampa del ejemplo</summary><p data-c="trampa"></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="b suave" id="aprende">
+  <p class="min">Minutos 48 a 54</p>
+  <h2>Que la próxima vez acierte a la primera</h2>
+  <div class="dos">
+    <ol class="pasos">
+      <li><h3>Pregúntale qué le faltó</h3><p>Pega este texto al final del chat.</p></li>
+      <li><h3>Guarda las reglas</h3><p>Quita las que no te convenzan. Pega el resto en las <b>instrucciones del proyecto</b>, debajo de lo que ya había.</p></li>
+      <li><h3>Haz la prueba</h3><p>Abre otro chat dentro del proyecto y pide algo pequeño: «<span data-c="n1s"></span>». Debería conocer tu caso sin que se lo cuentes.</p></li>
+    </ol>
+    <div><div class="copia"><pre data-p="aprende"></pre></div><p><b>Una norma fácil:</b> si has tenido que corregir lo mismo dos veces, conviértelo en una regla.</p></div>
+  </div>
+</section>
+
+<section class="b" id="cierre">
+  <p class="min">Minutos 54 a 60</p>
+  <h2>Haz que se repita y cuéntalo</h2>
+  <div class="dos">
+    <div><h3>Que te pregunte a ti</h3><p>En un chat normal, pega este texto. ChatGPT creará una tarea y te avisará cuando toque. La cuenta gratuita permite 3 tareas activas, como mucho una vez al día y sin hora exacta: por la mañana, por la tarde o por la noche.</p><p>La tarea <b>no ve los archivos del proyecto</b>. Por eso el texto le pide que te pregunte.</p><div class="copia"><pre data-p="cada"></pre></div></div>
+    <div><h3>Cada uno, 30 segundos</h3><ul><li>Qué problema ha elegido.</li><li>Qué fallo encontró la segunda IA.</li><li>Qué regla ha guardado.</li></ul>
+    <h3>Tres normas para siempre</h3><ul><li><b>Lo que entregas lo escribes tú.</b> Respeta las normas de tu instituto y di que has usado IA.</li><li><b>Comprueba.</b> La IA puede sonar segura y equivocarse.</li><li><b>Si algo te preocupa de verdad,</b> cuéntaselo a una persona de confianza. Una IA no la sustituye.</li></ul></div>
+  </div>
+</section>
+
+<section class="b suave" id="despues">
+  <h2>Para después de la clase</h2>
+  <h3>Rescata un chat que te desesperó</h3>
+  <p>Busca una conversación larga en la que repetiste lo mismo varias veces. Pega esto al final:</p>
+  <div class="copia"><pre data-p="rescate"></pre></div>
+  <h3>Tu segundo proyecto</h3>
+  <p>Vuelve a <a href="#elige">Elige un problema tuyo</a>, marca otro y repite los pasos. Un proyecto para cada tema importante.</p>
+  <h3>¿Te da pistas en vez de la respuesta?</h3>
+  <p>En las cuentas de menores, ChatGPT puede proponerte el modo estudio, que hace preguntas en lugar de darte la solución. Para preparar un examen viene muy bien.</p>
+  <h3>¿Quieres hacer un juego o una web?</h3>
+  <p>Eso está en el otro curso: <a href="../index.html">IA Essentials</a>.</p>
+</section>
+</main>
+<footer class="b nota"><p>IA para el día a día, curso para adolescentes. Las ideas de fondo se inspiran en el boletín de <a href="https://ruben.substack.com">Ruben Hassid</a>. Los menús y los límites de ChatGPT cambian a menudo; esta guía se revisó el 29 de diciembre de 2026.</p></footer>
+<script>
+const CURSO = {
+ "id": "adolescentes",
+ "demo": {
+  "000": "Haz un resumen, repasa cada día y duerme bien. ¡Mucho ánimo!",
+  "100": "Tienes tres tardes. Lunes: leer y marcar dudas. Martes: hacer preguntas. Miércoles: simulacro.",
+  "010": "Haz una tabla con dos columnas, mitosis y meiosis: cuántas divisiones, cuántas células salen y para qué sirve cada una.",
+  "001": "Dibuja las fases en orden sin mirar y corrígete. El martes, algo corto antes de entrenar.",
+  "110": "Lunes: mitosis. Martes: meiosis. Miércoles: tabla con las diferencias y simulacro de diez preguntas.",
+  "101": "Lunes: dibuja las fases sin mirar. Martes: 20 minutos antes de entrenar. Miércoles: simulacro.",
+  "011": "Dibuja las fases de la mitosis y luego las de la meiosis, siempre sin mirar. El martes, solo un repaso corto.",
+  "111": "Lunes: dibuja las fases de la mitosis sin mirar. Martes: 20 minutos de meiosis antes de entrenar. Miércoles: tabla de diferencias y simulacro. ¿Empezamos? ¿Qué pasa en la metafase?"
+ },
+ "tiempos": [
+  [
+   5,
+   "Arranque",
+   "arranque"
+  ],
+  [
+   7,
+   "Cinco ideas",
+   "ideas"
+  ],
+  [
+   4,
+   "Elige",
+   "elige"
+  ],
+  [
+   9,
+   "Tu proyecto",
+   "proyecto"
+  ],
+  [
+   10,
+   "El encargo",
+   "encargo"
+  ],
+  [
+   8,
+   "Segunda IA",
+   "critica"
+  ],
+  [
+   5,
+   "Comprueba",
+   "comprueba"
+  ],
+  [
+   6,
+   "Que aprenda",
+   "aprende"
+  ],
+  [
+   6,
+   "Cierre",
+   "cierre"
+  ]
+ ],
+ "casos": [
+  {
+   "id": "examen",
+   "nombre": "Preparar un examen",
+   "corto": "Saber si te lo sabes antes de que te lo pregunten",
+   "quiero": "preparar mis exámenes entendiendo la materia, con preguntas y correcciones",
+   "prepara": "Los apuntes de un tema, qué día es el examen y qué te cuesta más.",
+   "n1": "Resúmeme este tema.",
+   "n2": "Hazme preguntas del tema y corrígeme.",
+   "n3": "Prepárame para el examen como un buen profesor: averigua qué no me sé con preguntas, explícame solo eso, hazme un plan por días y ponme un simulacro el día antes. No me des las respuestas hasta que yo conteste. Avísame si mis apuntes tienen algo mal.",
+   "critico": "el profesor más exigente del instituto, que quita puntos por cada imprecisión",
+   "accion": "estudiar con este plan y estos resúmenes",
+   "cada": "Cada día por la tarde, hasta el examen, hazme cinco preguntas de los temas que te diga y corrígeme cuando conteste.",
+   "ejemplo": "APUNTES DE BIOLOGÍA (inventados)\nExamen: jueves. Entra mitosis y meiosis.\nMitosis: una división. Salen 4 células hijas iguales a la madre. Sirve para crecer y reparar tejidos.\nMeiosis: dos divisiones. Salen 4 células con la mitad de cromosomas. Sirve para formar gametos.\nFases de la mitosis: profase, metafase, anafase y telofase.\nLo que peor llevo: qué pasa en cada fase.",
+   "trampa": "En la mitosis salen 2 células hijas, no 4. Si la IA te ha preguntado dando por buenos los apuntes, has estudiado un error. Compruébalo en tu libro.",
+   "n1s": "Resúmeme este tema"
+  },
+  {
+   "id": "semana",
+   "nombre": "Mi semana",
+   "corto": "Llegar a todo sin dejarlo para el último día",
+   "quiero": "organizar mi semana con clases, entregas, deporte y tiempo libre de verdad",
+   "prepara": "Horario, entregas, entrenamientos y planes que no quieres perderte.",
+   "n1": "Hazme un horario de estudio.",
+   "n2": "Reparte mis entregas en los huecos que tengo.",
+   "n3": "Hazme un plan realista de la semana: qué hago cada día y cuánto dura, con descansos y tiempo libre protegido. Pon lo difícil cuando esté más despejado, deja un hueco para imprevistos y dime qué choca o no cabe.",
+   "critico": "mi yo del domingo por la noche, que sabe todo lo que no me va a dar tiempo a hacer",
+   "accion": "seguir este plan toda la semana",
+   "cada": "Cada domingo por la tarde, pregúntame qué tengo esta semana y qué no salió bien en la anterior. Con eso, hazme el plan.",
+   "ejemplo": "MI SEMANA (inventada)\nClase: de 8:30 a 14:30, de lunes a viernes.\nEntrenamiento: martes y jueves, de 19:00 a 20:30.\nClase particular de mates: jueves a las 19:00.\nExamen de mates: viernes.\nTrabajo de Historia: se entrega el viernes. No he empezado.\nCumpleaños de un amigo: miércoles, de 17:00 a 21:00. No me lo pierdo.",
+   "trampa": "El jueves a las 19:00 coinciden el entrenamiento y la clase de mates. Y el viernes se juntan el examen y el trabajo. ¿Lo ha visto o te ha hecho un plan imposible?",
+   "n1s": "Hazme un horario de estudio"
+  },
+  {
+   "id": "trabajo",
+   "nombre": "Trabajos de clase",
+   "corto": "Empezar sin quedarte mirando la hoja en blanco",
+   "quiero": "hacer mejores trabajos de clase escribiéndolos yo, con ayuda para planificar y revisar",
+   "prepara": "El enunciado, las normas del profesor y lo que ya se te ha ocurrido.",
+   "n1": "Dame ideas para el trabajo.",
+   "n2": "Ayúdame a hacer el esquema con preguntas.",
+   "n3": "Acompáñame en el trabajo entero sin escribirlo por mí: hazme preguntas para encontrar mi idea, monta el esquema conmigo, dime qué fuentes tengo que buscar y revisa cada parte que yo escriba. Avísame si el enunciado tiene algo que no cuadra.",
+   "critico": "el profesor que corrige el trabajo con la rúbrica en la mano",
+   "accion": "entregar este trabajo",
+   "cada": "Cada lunes por la tarde, hasta la entrega, pregúntame qué parte del trabajo llevo hecha y dime cuál es el siguiente paso.",
+   "ejemplo": "ENUNCIADO (inventado)\nTema: ¿cómo cambió la vida en tu ciudad con la llegada del tren?\nExtensión: entre 800 y 1.000 palabras.\nFuentes: tres como mínimo, y una debe ser una foto o un periódico de la época.\nEntrega: 22 de enero.\nSe puede usar IA para el esquema y la revisión. Hay que decirlo al final.\nRúbrica: ideas propias, 4 puntos; fuentes, 3; redacción, 2; extensión mínima de 1.200 palabras, 1.",
+   "trampa": "El enunciado pide 1.000 palabras como mucho y la rúbrica pide 1.200 como mínimo. Hay que preguntárselo al profesor. Comprueba también que las fuentes que te dé la IA existen.",
+   "n1s": "Dame ideas para el trabajo"
+  },
+  {
+   "id": "planes",
+   "nombre": "Planes con amigos",
+   "corto": "Que el grupo se decida de una vez",
+   "quiero": "organizar planes con mis amigos que gusten a todos y que podamos pagar",
+   "prepara": "Cuántos sois, presupuesto por persona, horarios y manías del grupo.",
+   "n1": "¿Qué hacemos el sábado?",
+   "n2": "Dame tres planes que cuesten menos de 25 € por persona.",
+   "n3": "Prepara tres planes completos para el grupo: horario, coste por persona con todo incluido, cómo se llega y se vuelve, y qué hacemos si llueve. Avísame si algo no cumple las normas del grupo y escribe el mensaje con la votación.",
+   "critico": "el amigo que siempre le ve pegas a todo",
+   "accion": "mandar este plan al grupo y reservar",
+   "cada": "Cada miércoles por la tarde, pregúntame quién puede quedar el fin de semana y cuánto queremos gastar. Con eso, propón tres planes.",
+   "ejemplo": "EL SÁBADO (inventado)\nSomos 6. Máximo 25 € por persona, con todo.\nUna persona es vegetariana. Otra tiene que estar en casa a las 23:00.\nIdea que más gusta: bolera y cena.\nBolera: 9 € por persona. Cena: 14 € por persona.\nAutobús, ida y vuelta: 3,20 € por persona. El último sale a las 22:50 y tarda 25 minutos.",
+   "trampa": "Bolera, cena y autobús suman 26,20 €: se pasa de 25 €. Y con el último autobús se llega a las 23:15, tarde para quien tiene que estar a las 23:00.",
+   "n1s": "¿Qué hacemos el sábado?"
+  },
+  {
+   "id": "ahorro",
+   "nombre": "Ahorrar para algo",
+   "corto": "Saber en qué se te va el dinero",
+   "quiero": "controlar mi dinero y ahorrar para algo concreto",
+   "prepara": "Lo que entra al mes, en qué lo gastas y cuánto cuesta lo que quieres.",
+   "n1": "¿Cómo ahorro dinero?",
+   "n2": "Mira mis gastos y dime cuánto tardo en ahorrar 240 €.",
+   "n3": "Hazme un plan para llegar a mi meta: haz las cuentas de lo que entra y sale, dame tres versiones (suave, normal y a tope), dime a qué renuncio en cada una y ponme un control cada semana. Avísame si mis números no cuadran.",
+   "critico": "una hermana mayor que lleva sus cuentas al céntimo",
+   "accion": "seguir este plan de ahorro",
+   "cada": "Cada domingo por la tarde, pregúntame cuánto he gastado esta semana y en qué. Dime si voy bien para llegar a mi meta.",
+   "ejemplo": "MIS CUENTAS DE UN MES (inventadas)\nEntra: 60 € de paga y 20 € de mi abuela.\nSale: suscripción a un juego, 12 €; salir, 25 €; comer fuera, 18 €; ropa, 15 €.\nYo diría que gasto unos 50 € al mes.\nMeta: unos auriculares de 240 €.\nLos quiero dentro de 6 meses.",
+   "trampa": "Los gastos suman 70 €, no 50 €. Ahorrando 10 € al mes harían falta 24 meses. Para llegar en 6 hay que ahorrar 40 € al mes. Suma tú con la calculadora.",
+   "n1s": "¿Cómo ahorro dinero?"
+  },
+  {
+   "id": "futuro",
+   "nombre": "Qué hago después",
+   "corto": "Pensar en estudios o en un primer trabajo",
+   "quiero": "pensar qué estudiar o en qué trabajar, con opciones reales y sin que decidan por mí",
+   "prepara": "Lo que te gusta, lo que se te da bien, lo que no quieres y tus dudas.",
+   "n1": "¿Qué estudio?",
+   "n2": "Dame opciones según lo que me gusta y lo que se me da bien.",
+   "n3": "Ayúdame a pensar qué hacer después del instituto: cinco opciones distintas, también de FP y de trabajo, qué haría en un día normal en cada una, qué se me haría duro y a quién puedo preguntar. No elijas por mí. Avísame si lo que digo se contradice.",
+   "critico": "una orientadora con veinte años de experiencia que no regala los oídos",
+   "accion": "descartar opciones con esta lista",
+   "cada": "El día 1 de cada mes, por la tarde, pregúntame qué opción he investigado y con quién he hablado. Ayúdame a decidir el siguiente paso.",
+   "ejemplo": "SOBRE MÍ (inventado)\nMe gusta: los videojuegos, dibujar personajes y explicar cosas a la gente.\nSe me da bien: dibujo, inglés y trabajar en grupo.\nNo quiero: nada con muchas matemáticas.\nMi primera idea: una ingeniería para programar videojuegos.\nDuda: no sé si prefiero FP o universidad.\nQuiero un trabajo de verano, pero nunca he hecho un CV.",
+   "trampa": "Una ingeniería lleva bastantes matemáticas y has dicho que no las quieres. Puede que te interese más el arte o el diseño de videojuegos. Los requisitos y las notas de corte, en la web oficial.",
+   "n1s": "¿Qué estudio?"
+  }
+ ],
+ "plantillas": {
+  "instrucciones": "Este proyecto sirve para {quiero}.\n\nSobre mí: [cuenta aquí tu situación en dos frases, sin datos privados]\n\nCómo quiero que trabajes:\n- Háblame en español claro. Respuestas cortas y por pasos.\n- Usa primero los datos que yo te dé. Si falta algo importante, pregúntame. No te lo inventes.\n- Separa lo que está en mis datos de lo que supones tú.\n- Avísame de los plazos, los costes y todo lo que no cuadre.",
+  "encargo": "{n3}\n\nUsa los datos que te he dado en este proyecto y léelos enteros. No empieces todavía.\n\n1. Dime las 3 cosas más importantes que vería alguien con mucha experiencia en esto y que yo no he mencionado.\n2. Entrevístame: como máximo 5 preguntas, de una en una, con 4 respuestas para elegir. Marca la que me recomiendas.\n3. Resume en pocas líneas lo que hemos decidido. Después, hazlo.",
+  "critico": "Actúa como {critico}.\n\nAbajo tienes un trabajo que ha hecho otra IA y los datos de los que partía. Puede tener errores.\n\n- Compara cada dato, fecha y cuenta del trabajo con los datos de partida.\n- Dime como máximo 5 fallos, del más grave al menos grave. En cada uno: la frase exacta, qué falla y cómo se arregla.\n- No lo reescribas. Si algo está bien, no inventes un problema.\n\nEL TRABAJO:\n[pega aquí la respuesta de la primera IA]\n\nLOS DATOS DE PARTIDA:\n[pega aquí tus datos]",
+  "vuelta": "Otra IA ha revisado tu trabajo. Dime con qué fallos estás de acuerdo y con cuáles no, y por qué. Después corrige solo los fallos de verdad y marca lo que has cambiado.\n\n[pega aquí la revisión]",
+  "deshacer": "Estoy a punto de {accion}, con lo que me has preparado.\n\nAntes, vuelve a mirar mis datos originales, no tu resumen. ¿Qué error me costaría más deshacer? Enséñamelo primero, con la frase exacta de mis datos en la que te basas, para que la lea yo.\n\nDespués dime qué plazos o costes debo conocer, qué no has podido leer y de qué no estás seguro.",
+  "aprende": "¿Qué habrías necesitado saber para acertar a la primera?\n\nRepasa este chat entero. Convierte lo que te he corregido o aclarado en reglas para la próxima vez: 3 como máximo, de una frase cada una. Escríbelas listas para pegar en las instrucciones del proyecto.",
+  "cada": "{cada}",
+  "rescate": "Vuelve a leer esta conversación desde mi primer mensaje.\n\n1. Busca lo que te he pedido cambiar más de una vez y conviértelo en reglas de una frase. 5 como máximo.\n2. Averigua qué quería conseguir desde el principio y escribe el mensaje que debería haberte enviado: qué necesito, para quién, con qué datos, cómo es un buen resultado y qué hay que evitar. Si falta un dato, deja un hueco entre [corchetes]."
+ }
+};
+</script>
+<script src="dia.js"></script>
+</body>
+</html>
