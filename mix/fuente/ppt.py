@@ -59,19 +59,19 @@ def reserva(titulo, notas):
     s = dia(titulo, 'DIAPOSITIVA DE RESERVA, oculta. Úsala solo si Kahoot falla: se vota a mano alzada. ' + notas); s._element.set('show', '0'); return s
 mn = lambda k: 'MINUTO {} A {}. '.format(*minutos(k))
 
-s = dia('IA mix: adultos y adolescentes, seis retos', 'ANTES DE EMPEZAR. Pega el enlace en el chat de la videollamada: ' + URL + '\nForma dos equipos, adultos y adolescentes. Pide que pongan A (adultos) o J (jóvenes) delante de su nombre. Comprueba que se les oye: «¿Desde dónde os conectáis?». Que tengan el móvil a mano para Kahoot.', TINTA, BL)
+s = dia('IA mix: adultos y adolescentes, seis retos', 'ANTES DE EMPEZAR. Pega el enlace en el chat de la videollamada: ' + URL + '\nForma dos equipos, adultos y adolescentes. Pide que pongan A (adultos) o J (jóvenes) delante de su nombre. Comprueba que se les oye: «¿Desde dónde os conectáis?». Que tengan el móvil a mano para Kahoot.\n\nMINUTO 0 A 4. PARA ABRIR LA CHARLA, sin cambiar de diapositiva.\n' + '\n'.join(t.upper() + '\n' + '\n'.join('- ' + x for x in xs) for t, xs in CHARLA), TINTA, BL)
 s.shapes.title.left, s.shapes.title.top, s.shapes.title.height, s.shapes.title.width = I(.6), I(.8), I(1.6), I(11.9); s.shapes.title.text_frame.paragraphs[0].runs[0].font.size = Pt(48)
 libre(s, .7, 2.75, 11.5, .7, 'Abre esta página:', 26, BL)
 caja(s, .7, 3.4, 11.5, 1, 'seachad.github.io/CURSO_IA_GEMA/mix', BL, 36, neg=True, medio=True).click_action.hyperlink.address = URL
 caja(s, .7, 5.3, 3.4, .9, 'Adultos', AM, 26, neg=True, medio=True); caja(s, 4.1, 5.3, 3.4, .9, 'Adolescentes', VE, 26, neg=True, medio=True)
 q = qrcode.QRCode(border=2, box_size=12); q.add_data(URL); b = io.BytesIO(); q.make_image().convert('RGB').save(b, 'PNG'); b.seek(0); pic = s.shapes.add_picture(b, I(9.7), I(4.65), I(2.5), I(2.5)); pic._element.nvPicPr.cNvPr.set('descr', 'Código QR de la página del curso')
 
-s = dia('Un equipo manda, el otro vigila', 'MINUTO 0. Los papeles cambian en cada reto. Se vota con Kahoot y lo demás se dice de viva voz. Quien tenga ordenador hace los retos a la vez; quien no, los sigue en pantalla. Lleva el marcador.\nAHORA: deja la presentación, comparte la ventana de Kahoot y lanza el KAHOOT 1. Juega las 6 primeras preguntas y vuelve a la diapositiva 4.')
+s = dia('Un equipo manda, el otro vigila', 'MINUTO 4. Los papeles cambian en cada reto. Se vota con Kahoot y lo demás se dice de viva voz. Quien tenga ordenador hace los retos a la vez; quien no, los sigue en pantalla. Lleva el marcador.\nAHORA: deja la presentación, comparte la ventana de Kahoot y lanza el KAHOOT 1. Juega las 6 primeras preguntas y vuelve a la diapositiva 4.')
 libre(s, .7, 6.3, 11.9, .7, 'Para votar, ten el móvil a mano: **kahoot.it** y el PIN que saldrá en pantalla. Sin cuenta.', 22)
 caja(s, .7, 1.6, 5.8, 1.6, ['**Manda**', 'Decide qué escribimos.'], AM, 24); caja(s, 6.8, 1.6, 5.8, 1.6, ['**Vigila**', 'Busca fallos y avisa.'], VE, 24)
 x = .7
 for n, t, k in PLAN:
-    w = 11.9 * n / 110; caja(s, x, 3.8, w - .05, .95, str(minutos(k)[0]), AM if k[0] == 'r' else SU, 18, neg=True, medio=True).text_frame.margin_left = I(.05); s.shapes[-1].text_frame.margin_right = 0; x += w
+    w = 11.9 * n / 114; caja(s, x, 3.8, w - .05, .95, str(minutos(k)[0]), AM if k[0] == 'r' else SU, 18, neg=True, medio=True).text_frame.margin_left = I(.05); s.shapes[-1].text_frame.margin_right = 0; x += w
 libre(s, .7, 4.95, 11.9, 1.6, ['Minuto en que empieza cada parte. En amarillo, los retos: **regalo, timos, banco, análisis, agente y lo tuyo.**', 'Puedes hacerlos a la vez en tu ordenador o seguirlos en pantalla.'], 22)
 
 s = dia('¿Puede o no puede?', mn('puede') + 'Comparte la ventana de Kahoot y lanza el KAHOOT 1. Juega las 6 primeras preguntas, deja Kahoot abierto en la clasificación y vuelve a la diapositiva 4. Si Kahoot falla, usa la diapositiva 20.')
@@ -145,7 +145,7 @@ s = dia('Reto 6: ahora, lo tuyo', mn('r6') + 'Quien tenga ordenador hace el suyo
 for i, c in enumerate(CASOS): caja(s, .7 + (i % 3) * 2.05, 2.4 + (i // 3) * 1.3, 1.95, 1.15, c['nombre'], SU, 17, neg=True, medio=True)
 nums(s, ['**Haz el encargo.** Que pregunte antes de trabajar.', '**Busca el error que más duele** y léelo tú en los datos.', '**Llévate tu ficha** para el próximo chat.'], 2.5, 7.1, 5.5, 1.3, 22)
 
-s = dia('La final: Kahoot', 'Usa unos 5 minutos de tu margen. Si vas tarde, sáltala. Comparte la ventana de Kahoot y lanza el KAHOOT 3 (PIN nuevo). Son 8 preguntas sobre lo que habéis visto. Si Kahoot falla, haz tres de las preguntas a mano alzada. Están en la hoja de ensayo.', TINTA, BL)
+s = dia('La final: Kahoot', 'Usa unos 5 minutos de los 6 que tienes de margen. Si vas tarde, sáltala. Comparte la ventana de Kahoot y lanza el KAHOOT 3 (PIN nuevo). Son 8 preguntas sobre lo que habéis visto. Si Kahoot falla, haz tres de las preguntas a mano alzada. Están en la hoja de ensayo.', TINTA, BL)
 caja(s, .7, 1.9, 11.9, 1.5, 'kahoot.it', BL, 60, neg=True, medio=True, al=PP_ALIGN.CENTER)
 caja(s, .7, 3.9, 5.95, 1.5, 'Adultos', AM, 34, neg=True, medio=True, al=PP_ALIGN.CENTER); caja(s, 6.65, 3.9, 5.95, 1.5, 'Adolescentes', VE, 34, neg=True, medio=True, al=PP_ALIGN.CENTER)
 libre(s, .7, 5.9, 11.9, .8, 'Ocho preguntas sobre lo que habéis visto hoy. El PIN saldrá en pantalla.', 26, BL)

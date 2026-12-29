@@ -4,7 +4,7 @@ Hay cuatro cursos. Todos están en la [página de entrada](https://seachad.githu
 
 | Curso | Para quién | Duración | Presentación | Cómo darlo |
 | --- | --- | --- | --- | --- |
-| **Mix** | Adultos y adolescentes juntos, por videollamada | 1 h 50 min, con pausa | [Abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fmix%2Fia-mix.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/mix/ia-mix.pptx) | [Más abajo](#mix-adultos-y-adolescentes-juntos) y [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html) |
+| **Mix** | Adultos y adolescentes juntos, por videollamada | 1 h 54 min, con pausa | [Abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fmix%2Fia-mix.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/mix/ia-mix.pptx) | [Más abajo](#mix-adultos-y-adolescentes-juntos) y [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html) |
 | **Adultos** | Solo adultos | 1 h y, si quieres, otra de 1 h | Sesión 1: [abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adultos.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adultos.pptx)<br>Sesión 2: [abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adultos-2.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adultos-2.pptx) | [Guía del día a día](dia-a-dia/GUION.md) |
 | **Adolescentes** | Solo adolescentes | 1 h y, si quieres, otra de 45 min | Sesión 1: [abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adolescentes.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adolescentes.pptx)<br>Sesión 2: [abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fdia-a-dia%2Fia-dia-a-dia-adolescentes-2.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/dia-a-dia/ia-dia-a-dia-adolescentes-2.pptx) | [Guía del día a día](dia-a-dia/GUION.md) |
 | **IA Essentials** | Quien quiere hacer juegos y webs | 1 h y otra de 45 min | [Abrir](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fseachad.github.io%2FCURSO_IA_GEMA%2Fmaterial%2Fia-essentials.pptx) o [descargar](https://seachad.github.io/CURSO_IA_GEMA/material/ia-essentials.pptx) | [Más abajo](#ia-essentials) |
@@ -42,22 +42,58 @@ La [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html) es 
 - [ ] Descarga la [carpeta de prueba](https://seachad.github.io/CURSO_IA_GEMA/mix/datos/carpeta-desordenada.zip), extráela y ensaya el reto. Vuelve a extraerla antes de la clase.
 - [ ] Guarda una captura de cada resultado bueno, por si algo falla.
 
+### Para abrir la charla
+
+Minutos 0 a 4, con la diapositiva 1 en pantalla y antes del kahoot 1.
+
+**Por qué este curso**
+
+- Mi hijo me dijo que ibais a estar tanto amigos como alguna persona adulta. Así que he hecho un curso «rarete», con problemas a resolver por varios perfiles.
+
+**La IA da para mucho más**
+
+- Todo el mundo usa ya la IA, pero de forma muy básica: «compárame estos precios», «¿dónde hay un restaurante cerca?», «búscame un parking de 2 metros de alto cerca de un cine».
+- ¡La IA actual está preparada para mucho más!
+
+**Cómo es el curso**
+
+- Es genérico, con conceptos avanzados aunque parezcan simples. Esa es la magia de la IA: que todo parezca simple. Y eso es lo engañoso.
+- Todo el curso está hecho con IA: presentaciones, contenidos, datos, ejemplos y kahoots.
+
+**Para qué os sirve**
+
+- Saber manejar la IA os hace más productivos: todo en menos tiempo y mejor.
+- También os puede dar un trabajo. En mi caso, he montado una compañía que solo hace cosas con IA y aconseja a grandes compañías cómo usarla.
+- Y podéis hacer videojuegos muy rápido.
+
+**Qué espero que os llevéis**
+
+- Conceptos, trucos y posibilidades.
+- Al menos una cosa útil que podáis poner en práctica mañana mismo.
+
+**Para terminar**
+
+- No juzguéis a la IA por sus versiones gratuitas. Una suscripción de unos 20 € al mes os da acceso a los últimos modelos y a la IA agéntica. Ya veremos qué es.
+
+### Horario
+
 | Minuto | Qué se hace | Diapositivas | Si vas tarde |
 | --- | --- | --- | --- |
-| 0 a 7 | ¿Puede o no puede?, con el kahoot 1 | 1 a 4 | Solo cuatro frases |
-| 7 a 14 | Quién es quién: aplicaciones y modelos. Acaba el kahoot 1 | 5 y 6 | Quita el juego de los nombres |
-| 14 a 23 | Reto 1: el regalo, con y sin contexto | 7 | Hazlo solo tú, sin esperar a los demás |
-| 23 a 34 | Reto 2: ¿timo o no?, con el kahoot 2 | 8 y 9 | Votad solo los mensajes 1, 3, 5 y 6 |
-| 34 a 54 | Reto 3: suscripciones y gastos del banco | 10 y 11 | Haz la segunda parte solo tú |
-| 54 a 59 | Pausa. Deja listo el agente | 12 | No la quites |
-| 59 a 74 | Reto 4: entender un análisis médico | 13 y 14 | Hazlo solo tú y abre una sola fuente |
-| 74 a 89 | Reto 5: el agente que ordena la carpeta | 15 y 16 | Quita la prueba con el chat normal |
-| 89 a 104 | Reto 6: un problema de cada uno, o el más votado en pantalla | 17 | No lo recortes |
-| 104 a 110 | Una frase cada uno. Antes, si hay tiempo, el kahoot 3 (5 minutos del margen) | 18 y 19 | Que hablen solo tres personas |
+| 0 a 4 | Bienvenida: [tus notas para abrir la charla](#para-abrir-la-charla) | 1 | Quédate con «La IA da para mucho más» y «Qué espero que os llevéis» |
+| 4 a 11 | ¿Puede o no puede?, con el kahoot 1 | 2 a 4 | Solo cuatro frases |
+| 11 a 18 | Quién es quién: aplicaciones y modelos. Acaba el kahoot 1 | 5 y 6 | Quita el juego de los nombres |
+| 18 a 27 | Reto 1: el regalo, con y sin contexto | 7 | Hazlo solo tú, sin esperar a los demás |
+| 27 a 38 | Reto 2: ¿timo o no?, con el kahoot 2 | 8 y 9 | Votad solo los mensajes 1, 3, 5 y 6 |
+| 38 a 58 | Reto 3: suscripciones y gastos del banco | 10 y 11 | Haz la segunda parte solo tú |
+| 58 a 63 | Pausa. Deja listo el agente | 12 | No la quites |
+| 63 a 78 | Reto 4: entender un análisis médico | 13 y 14 | Hazlo solo tú y abre una sola fuente |
+| 78 a 93 | Reto 5: el agente que ordena la carpeta | 15 y 16 | Quita la prueba con el chat normal |
+| 93 a 108 | Reto 6: un problema de cada uno, o el más votado en pantalla | 17 | No lo recortes |
+| 108 a 114 | Una frase cada uno. Antes, si hay tiempo, el kahoot 3 (5 minutos del margen) | 18 y 19 | Que hablen solo tres personas |
 
 Vale igual si los asistentes hacen los retos a la vez o si solo miran: tú haces cada uno en pantalla con lo que decidan.
 
-Quedan 10 minutos de margen hasta las dos horas. Si sobra tiempo, la página tiene dos retos extra: el sábado imposible y el que sabe corrige a la IA.
+Quedan 6 minutos de margen hasta las dos horas, y el kahoot 3 usa 5. Si vas tarde, quítalo. Si sobra tiempo, la página tiene dos retos extra: el sábado imposible y el que sabe corrige a la IA.
 
 En el reto 4, repite al empezar y al acabar que la IA no sustituye al médico.
 

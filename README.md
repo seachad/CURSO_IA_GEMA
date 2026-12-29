@@ -23,7 +23,7 @@ Cursos para adultos y para adolescentes, con dos sesiones cada uno, en `dia-a-di
 
 ## IA mix: adultos y adolescentes juntos
 
-Taller de 1 hora y 50 minutos por videollamada, con un equipo de adultos y otro de adolescentes, en la carpeta `mix/`.
+Taller de 1 hora y 54 minutos por videollamada, con un equipo de adultos y otro de adolescentes, en la carpeta `mix/`.
 
 - **Web:** [mix/index.html](mix/index.html)
 - **Hoja de ensayo para quien da la clase, con soluciones:** [mix/ensayo.html](mix/ensayo.html)
