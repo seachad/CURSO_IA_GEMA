@@ -24,10 +24,10 @@ def genera():
     D = Path(__file__).resolve().parent.parent / 'kahoot'; D.mkdir(exist_ok=True)
     for nombre, titulo, ps in KAHOOTS:
         wb = Workbook(); w = wb.active; w.title = 'Sheet1'
-        for f, t in [(2, 'Quiz template'), (3, 'Add questions, at least two answer alternatives, time limit and choose correct answers (at least one). Have fun creating your awesome quiz!'),
+        for f, t in [(2, 'Quiz template (download the file to use it)'), (3, 'Add questions, at least two answer alternatives, time limit and choose correct answers (at least one). Have fun creating your awesome quiz!'),
           (4, 'Remember: questions have a limit of 120 characters and answers can have 75 characters max. Text will turn red in Excel or Google Docs if you exceed this limit. If several answers are correct, separate them with a comma.'),
           (5, "See an example question below (don't forget to overwrite this with your first question!)"), (6, "And remember,  if you're not using Excel you need to export to .xlsx format before you upload to Kahoot!")]: w.cell(f, 2, t)
-        cab = ['Question - max 120 characters'] + [f'Answer {i} - max 75 characters' for i in range(1, 5)] + ['Time limit (sec) – 5, 10, 20, 30, 60, 90, 120, or 240 secs', 'Correct answer(s) - choose at least one']
+        cab = ['Question - 120 max length'] + [f'Answer {i} - 75 max length' for i in range(1, 5)] + ['Time limit', 'Correct answer(s)']
         for j, c in enumerate(cab, 2):
             x = w.cell(8, j, c); x.font = Font(bold=True); x.fill = PatternFill('solid', fgColor='DFE3F5'); x.alignment = Alignment(wrap_text=True)
         for i, (q, rs, ok, s) in enumerate(ps, 1):
