@@ -61,7 +61,8 @@ caja(s, .7, 3.4, 11.5, 1, 'seachad.github.io/CURSO_IA_GEMA/mix', BL, 36, neg=Tru
 caja(s, .7, 5.3, 3.4, .9, 'Adultos', AM, 26, neg=True, medio=True); caja(s, 4.1, 5.3, 3.4, .9, 'Adolescentes', VE, 26, neg=True, medio=True)
 q = qrcode.QRCode(border=2, box_size=12); q.add_data(URL); b = io.BytesIO(); q.make_image().convert('RGB').save(b, 'PNG'); b.seek(0); pic = s.shapes.add_picture(b, I(9.7), I(4.65), I(2.5), I(2.5)); pic._element.nvPicPr.cNvPr.set('descr', 'Código QR de la página del curso')
 
-s = dia('Un equipo manda, el otro vigila', 'MINUTO 0. Los papeles cambian en cada reto. Todos participan por el chat de la llamada. Quien tenga ordenador hace los retos a la vez; quien no, los sigue en pantalla. Lleva el marcador: un punto por acierto.')
+s = dia('Un equipo manda, el otro vigila', 'MINUTO 0. Los papeles cambian en cada reto. Todos participan por el chat de la llamada. Quien tenga ordenador hace los retos a la vez; quien no, los sigue en pantalla. Lleva el marcador.\nAHORA: deja la presentación, comparte la ventana de Kahoot y lanza el KAHOOT 1. Juega las 6 primeras preguntas y vuelve a la diapositiva 4.')
+libre(s, .7, 6.3, 11.9, .7, 'Para votar, ten el móvil a mano: **kahoot.it** y el PIN que saldrá en pantalla. Sin cuenta.', 22)
 caja(s, .7, 1.6, 5.8, 1.6, ['**Manda**', 'Decide por el chat qué escribimos.'], AM, 24); caja(s, 6.8, 1.6, 5.8, 1.6, ['**Vigila**', 'Busca fallos y avisa por el chat.'], VE, 24)
 x = .7
 for n, t, k in PLAN:
@@ -69,15 +70,15 @@ for n, t, k in PLAN:
 libre(s, .7, 4.95, 11.9, 1.6, ['Minuto en que empieza cada parte. En amarillo, los retos: **regalo, timos, banco, análisis, agente y lo tuyo.**', 'Puedes hacerlos a la vez en tu ordenador o seguirlos en pantalla.'], 22)
 
 for resp in (False, True):
-    s = dia('Ya puede… y todavía no puede' if resp else '¿Puede o no puede?', mn('puede') + ('Repasa rápido y quédate en la nevera: solo sabe lo que le cuentas. Enlaza con el reto 1.\n' if resp else 'Lee una frase cada vez. Todos escriben SÍ o NO en el chat y envían cuando digas «ya».\n') + '\n'.join(f'- {t}: {r}' for t, _, r in PUEDE))
+    s = dia('Ya puede… y todavía no puede' if resp else '¿Puede o no puede?', mn('puede') + ('Repasa rápido y quédate en la nevera: solo sabe lo que le cuentas. Enlaza con el reto 1.\n' if resp else 'PLAN B, solo si Kahoot falla. Con Kahoot, salta esta diapositiva. Lee una frase cada vez. Todos escriben SÍ o NO en el chat y envían cuando digas «ya».\n') + '\n'.join(f'- {t}: {r}' for t, _, r in PUEDE))
     for i, (t, si, r) in enumerate(PUEDE):
         caja(s, .7 + (i % 2) * 6.05, 1.65 + (i // 2) * 1.8, 5.85, 1.6, (['**' + ('Sí. ' if si else 'No. ') + '**' + t] if resp else t), (VE if si else AM) if resp else SU, 24, medio=True)
 
-s = dia('La aplicación es donde escribes; el modelo, quien contesta', mn('quien') + 'LLM quiere decir «gran modelo de lenguaje». Cada empresa tiene modelos rápidos y modelos más capaces, casi siempre de pago. No hace falta memorizar: los nombres cambian cada pocas semanas. Comprobado el 29/12/2026.')
+s = dia('La aplicación es donde escribes; el modelo, quien contesta', mn('quien') + 'LLM quiere decir «gran modelo de lenguaje». Cada empresa tiene modelos rápidos y modelos más capaces, casi siempre de pago. No hace falta memorizar: los nombres cambian cada pocas semanas. Comprobado el 29/12/2026.\nDESPUÉS: vuelve a Kahoot para las 6 preguntas de los modelos y sigue en la diapositiva 7.')
 tabla(s, .7, 1.65, 11.9, [2, 2, 3.5, 4.4], [['Aplicación', 'Empresa', 'Modelo gratis', 'Más capaces, de pago']] + [[f'**{a}**', b, c, d] for a, b, c, d, _ in MODELOS], 20, .7)
 for i, (a, b, c) in enumerate(OTROS): caja(s, .7 + i * 2.4, 4.9, 2.3, 1.75, [f'**{a}**', b, 'Modelos de varias empresas' if a == 'Copilot' else c.replace('modelos ', '').replace('modelo ', '')], SU, 17)
 
-s = dia('¿De quién es este nombre?', mn('quien') + 'Punto para el equipo del primero que lo escriba en el chat. Respuestas: ' + ', '.join(f'{a}: {b}' for a, b in QUIZ) + '. En la web se destapan pulsando.')
+s = dia('¿De quién es este nombre?', mn('quien') + 'PLAN B, solo si Kahoot falla. Con Kahoot, salta esta diapositiva. Punto para el equipo del primero que lo escriba en el chat. Respuestas: ' + ', '.join(f'{a}: {b}' for a, b in QUIZ) + '. En la web se destapan pulsando.')
 for i, (a, _) in enumerate(QUIZ): caja(s, .7 + (i % 3) * 4.05, 1.8 + (i // 3) * 2.3, 3.8, 2, a, (AM, VE)[i % 2], 38, neg=True, medio=True, al=PP_ALIGN.CENTER)
 
 s = dia('Reto 1: el regalo que sí acierta', mn('r1') + 'Elige un adolescente voluntario: el regalo es para esa persona. Comparte el navegador. Primero sin contexto y nota del 0 al 10. Después, chat nuevo con los datos y nota otra vez. Lo que ha mejorado es lo que le hemos contado.'); roles(s, 'r1')
@@ -85,7 +86,7 @@ caja(s, .7, 2.4, 5.8, 2.9, ['**Sin contexto**', 'Edad y nada más.', 'Los adoles
 libre(s, .7, 5.75, 11.9, .8, 'Contexto: todo lo que la IA tiene delante. **Si no se lo cuentas, no lo sabe.**', 24)
 
 for resp in (False, True):
-    s = dia('Las señales de cada mensaje' if resp else 'Reto 2: ¿timo o no?', mn('r2') + ('Un punto por cada acierto antes de usar la IA. Recuerda el 017 de INCIBE, gratuito.\n' + '\n'.join(f'{i}. {m[2]}: {m[3]}' for i, m in enumerate(MENSAJES, 1)) if resp else 'Lee cada mensaje. Escriben T, F o D en el chat y envían cuando digas «ya». Después comparte ChatGPT, pega el texto de la web y comparad.'))
+    s = dia('Las señales de cada mensaje' if resp else 'Reto 2: ¿timo o no?', mn('r2') + ('Un punto por cada acierto antes de usar la IA. Recuerda el 017 de INCIBE, gratuito.\n' + '\n'.join(f'{i}. {m[2]}: {m[3]}' for i, m in enumerate(MENSAJES, 1)) if resp else 'Comparte la ventana de Kahoot y lanza el KAHOOT 2 (PIN nuevo). Después de cada mensaje, di la señal que lo delata. PLAN B, si Kahoot falla: lee cada mensaje. Escriben T, F o D en el chat y envían cuando digas «ya». Después comparte ChatGPT, pega el texto de la web y comparad.'))
     if not resp: roles(s, 'r2')
     corto = ['«Mamá, este es mi número nuevo. ¿Me haces un bizum de 480 €?»', '«Paquete retenido. Paga 1,79 € antes de 24 h.»', '«Código 482913 para tu compra. No lo compartas.»', '«120 € al día por dar “me gusta”. Alta: 25 €.»', '«Le recordamos su cita con el dentista mañana.»', 'Un amigo: «Te va a llegar un código, ¿me lo pasas?»']
     sen = ['Número nuevo, prisa y dinero', 'El cebo es el importe pequeño', '¿Estabas comprando? Si no, llama al banco', 'Nadie serio te cobra por trabajar', 'Sin enlace, sin datos y sin dinero', 'Le han robado la cuenta']
@@ -127,6 +128,11 @@ for i, l in enumerate(['Dale una copia, no el original.', 'Pídele el plan antes
 s = dia('Reto 6: ahora, lo tuyo', mn('r6') + 'Quien tenga ordenador hace el suyo. Quien solo mira vota en el chat qué problema resuelves tú en pantalla. Anima a usar un problema real. Quien se quede en blanco, usa un ejemplo de la web: cada uno lleva una trampa. Avisa cuando queden 4 minutos para pedir la ficha.'); roles(s, 'r6')
 for i, c in enumerate(CASOS): caja(s, .7 + (i % 3) * 2.05, 2.4 + (i // 3) * 1.3, 1.95, 1.15, c['nombre'], SU, 17, neg=True, medio=True)
 nums(s, ['**Haz el encargo.** Que pregunte antes de trabajar.', '**Busca el error que más duele** y léelo tú en los datos.', '**Llévate tu ficha** para el próximo chat.'], 2.5, 7.1, 5.5, 1.3, 22)
+
+s = dia('La final: Kahoot', 'Usa unos 5 minutos de tu margen. Si vas tarde, sáltala. Comparte la ventana de Kahoot y lanza el KAHOOT 3 (PIN nuevo). Son 8 preguntas sobre lo que habéis visto. PLAN B, si Kahoot falla: haz tres de las preguntas por el chat. Están en la hoja de ensayo.', TINTA, BL)
+caja(s, .7, 1.9, 11.9, 1.5, 'kahoot.it', BL, 60, neg=True, medio=True, al=PP_ALIGN.CENTER)
+caja(s, .7, 3.9, 5.95, 1.5, 'Adultos', AM, 34, neg=True, medio=True, al=PP_ALIGN.CENTER); caja(s, 6.65, 3.9, 5.95, 1.5, 'Adolescentes', VE, 34, neg=True, medio=True, al=PP_ALIGN.CENTER)
+libre(s, .7, 5.9, 11.9, .8, 'Ocho preguntas sobre lo que habéis visto hoy. El PIN saldrá en pantalla.', 26, BL)
 
 s = dia('Una frase cada uno, en el chat', mn('cierre') + 'Todos escriben una respuesta en el chat. Da la palabra a tres personas. Di el marcador final. Recuerda que los textos para llevar están al final de la web, junto con dos retos extra.', TINTA, BL)
 libre(s, .7, 1.7, 5.7, 4, ['¿Qué os ha sorprendido?', '¿Qué error le pillasteis?', '¿Qué vais a usar esta semana?'], 30, BL, True)
