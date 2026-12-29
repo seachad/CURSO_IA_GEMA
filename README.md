@@ -2,6 +2,8 @@
 
 Portada con todos los cursos: https://seachad.github.io/CURSO_IA_GEMA/ (`index.html`)
 
+**Guía para dar los cursos:** [GUION.md](GUION.md)
+
 ## IA Essentials
 
 Curso práctico para empezar con la IA usando ChatGPT gratuito.

@@ -1,6 +1,8 @@
-# Guion para quien da la clase
+# Guía para dar los cursos de adultos y de adolescentes
 
-Dos cursos de una hora con la misma estructura. Cambian los problemas, los ejemplos y las normas.
+Dos cursos con la misma estructura. Cambian los problemas, los ejemplos y las normas. Cada uno tiene una primera sesión de 1 hora y una segunda opcional.
+
+**¿Vienen adultos y adolescentes juntos?** Usa el curso mix. Está en la [guía de todos los cursos](../GUION.md#mix-adultos-y-adolescentes-juntos), con su horario y su hoja de ensayo.
 
 | | Adultos | Adolescentes |
 | --- | --- | --- |
@@ -10,7 +12,7 @@ Dos cursos de una hora con la misma estructura. Cambian los problemas, los ejemp
 
 Lo que hay que decir en cada momento está en las notas de cada diapositiva.
 
-Cada curso tiene ahora dos añadidos opcionales. La hora original no cambia.
+Hay dos partes opcionales:
 
 - **Las IA de hoy (8 minutos):** al empezar, con la diapositiva 2. Con ella, la primera sesión dura 1 h 8 min.
 - **Segunda sesión:** [adultos](adultos-2.html), 1 hora ([PPT](ia-dia-a-dia-adultos-2.pptx)); [adolescentes](adolescentes-2.html), 45 minutos ([PPT](ia-dia-a-dia-adolescentes-2.pptx)).
@@ -23,7 +25,7 @@ Cada curso tiene ahora dos añadidos opcionales. La hora original no cambia.
 - [ ] Avisa a todos: que lleguen con la sesión iniciada y, si quieren, con un problema suyo y los datos privados tachados.
 - [ ] Ten los ejemplos descargados por si falla la wifi.
 
-## La hora
+## Primera sesión (1 hora)
 
 | Minuto | Qué se hace | Diapositivas | Si vas tarde |
 | --- | --- | --- | --- |
@@ -59,16 +61,28 @@ Cada ejemplo lleva un dato que no cuadra, para practicar la comprobación. No lo
 - Ahorro: los gastos suman 70 €, no 50 €.
 - Futuro: una ingeniería para alguien que no quiere matemáticas.
 
-## Segunda sesión
+## Segunda sesión (adultos, 1 hora; adolescentes, 45 minutos)
 
-Las soluciones de timos, banco, análisis y agente, con qué hacer si algo falla, están en la [hoja de ensayo del curso mix](../mix/ensayo.html).
+Las soluciones de timos, banco, análisis y agente, con qué hacer si algo falla, están en la [hoja de ensayo del curso mix](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html).
 
-| Adultos | Adolescentes |
-| --- | --- |
-| 0 a 11: timos | 0 a 12: timos |
-| 11 a 30: suscripciones y gastos de dos bancos | 12 a 27: en qué se va la paga |
-| 30 a 45: entender un análisis de sangre | No lleva análisis: es un tema para ver con la familia |
-| 45 a 60: un agente ordena una carpeta | 27 a 45: un agente ordena una carpeta |
+**Adultos**
+
+| Minuto | Qué se hace | Diapositivas | Si vas tarde |
+| --- | --- | --- | --- |
+| 0 a 11 | ¿Timo o no? | 1 a 3 | Votad solo los mensajes 1, 3, 5 y 6 |
+| 11 a 30 | Suscripciones y gastos de dos bancos | 4 y 5 | Haz la segunda parte tú en el proyector |
+| 30 a 45 | Entender un análisis de sangre | 6 | Hazlo tú y abrid una sola fuente |
+| 45 a 60 | Un agente ordena una carpeta | 7 | Quita la prueba con el chat normal |
+
+**Adolescentes**
+
+| Minuto | Qué se hace | Diapositivas | Si vas tarde |
+| --- | --- | --- | --- |
+| 0 a 12 | ¿Timo o no? | 1 a 3 | Votad solo los mensajes 1, 3, 5 y 6 |
+| 12 a 27 | En qué se va la paga | 4 y 5 | Quita la parte de sus propias suscripciones |
+| 27 a 45 | Un agente ordena una carpeta | 6 | Quita la prueba con el chat normal |
+
+El curso de adolescentes no lleva el análisis médico: es un tema para ver con la familia.
 
 **Solución de la paga (adolescentes).** La IA debe leer 21 movimientos de la tarjeta y 6 del monedero.
 

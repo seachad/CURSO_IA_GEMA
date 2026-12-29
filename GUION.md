@@ -1,8 +1,57 @@
-# Guion para quien da la clase
+# Guía para dar los cursos
 
-Son dos sesiones: la primera de 1 hora y la segunda de 45 minutos.
+Hay cuatro cursos. Todos están en la [página de entrada](https://seachad.github.io/CURSO_IA_GEMA/).
 
-## Antes de la primera sesión (20 minutos)
+| Curso | Para quién | Duración | Presentación | Cómo darlo |
+| --- | --- | --- | --- | --- |
+| **Mix** | Adultos y adolescentes juntos | 1 h 50 min, con pausa | [PPT](mix/ia-mix.pptx) | [Más abajo](#mix-adultos-y-adolescentes-juntos) y [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html) |
+| **Adultos** | Solo adultos | 1 h y, si quieres, otra de 1 h | [Sesión 1](dia-a-dia/ia-dia-a-dia-adultos.pptx) y [sesión 2](dia-a-dia/ia-dia-a-dia-adultos-2.pptx) | [Guía del día a día](dia-a-dia/GUION.md) |
+| **Adolescentes** | Solo adolescentes | 1 h y, si quieres, otra de 45 min | [Sesión 1](dia-a-dia/ia-dia-a-dia-adolescentes.pptx) y [sesión 2](dia-a-dia/ia-dia-a-dia-adolescentes-2.pptx) | [Guía del día a día](dia-a-dia/GUION.md) |
+| **IA Essentials** | Quien quiere hacer juegos y webs | 1 h y otra de 45 min | [PPT](material/ia-essentials.pptx) | [Más abajo](#ia-essentials) |
+
+El mix ya incluye los ejercicios de las segundas sesiones de adultos y adolescentes. Quien haya hecho el mix no necesita repetirlos: puede seguir con la primera sesión de su curso.
+
+## Antes de cualquier curso
+
+- [ ] Haz todos los ejercicios con una cuenta gratuita, como la de los alumnos. Los textos no se han probado con cuentas gratuitas reales.
+- [ ] Con menores, usad ChatGPT y pide permiso a las familias. Claude exige 18 años.
+- [ ] Pide que lleguen con la sesión iniciada y el dispositivo cargado.
+- [ ] Prueba la wifi y ten descargados la presentación y los ejemplos.
+- [ ] En clase, solo datos inventados. Los reales, en casa y sin datos personales.
+
+## Mix: adultos y adolescentes juntos
+
+La [hoja de ensayo](https://seachad.github.io/CURSO_IA_GEMA/mix/ensayo.html) es tu guía completa: los textos para copiar, lo que debería salir, cómo enseñarlo y qué hacer si falla. Contiene las soluciones, así que no la proyectes. Los alumnos usan la [página del mix](https://seachad.github.io/CURSO_IA_GEMA/mix/).
+
+**Prepara además**
+
+- [ ] Forma parejas de un adulto y un adolescente, o tríos con al menos uno de cada. Un dispositivo por equipo. Uno teclea, el otro vigila, y se turnan.
+- [ ] Instala el agente del reto 5 en tu ordenador: Claude para Windows con plan de pago, o ChatGPT para Windows, que con cuenta gratuita tiene un uso limitado.
+- [ ] Descarga la [carpeta de prueba](mix/datos/carpeta-desordenada.zip), extráela y ensaya el reto. Vuelve a extraerla antes de la clase.
+- [ ] Guarda una captura de cada resultado bueno, por si algo falla.
+
+| Minuto | Qué se hace | Diapositivas | Si vas tarde |
+| --- | --- | --- | --- |
+| 0 a 7 | ¿Puede o no puede?: de pie o sentados | 1 a 4 | Solo cuatro frases |
+| 7 a 14 | Quién es quién: aplicaciones y modelos | 5 y 6 | Quita el juego de los nombres |
+| 14 a 23 | Reto 1: el regalo, con y sin contexto | 7 | Hazlo tú en el proyector |
+| 23 a 34 | Reto 2: ¿timo o no? | 8 y 9 | Votad solo los mensajes 1, 3, 5 y 6 |
+| 34 a 54 | Reto 3: suscripciones y gastos del banco | 10 y 11 | Haz la segunda parte tú en el proyector |
+| 54 a 59 | Pausa. Deja listo el agente | 12 | No la quites |
+| 59 a 74 | Reto 4: entender un análisis médico | 13 y 14 | Hazlo tú y abrid una sola fuente |
+| 74 a 89 | Reto 5: el agente que ordena la carpeta | 15 y 16 | Quita la prueba con el chat normal |
+| 89 a 104 | Reto 6: un problema de cada equipo | 17 | No lo recortes |
+| 104 a 110 | Una frase por equipo | 18 | Que hablen solo tres equipos |
+
+Quedan 10 minutos de margen hasta las dos horas. Si sobra tiempo, la página tiene dos retos extra: el sábado imposible y el que sabe corrige a la IA.
+
+En el reto 4, repite al empezar y al acabar que la IA no sustituye al médico.
+
+## IA Essentials
+
+Son dos sesiones: la primera de 1 hora, con [essentials.html](essentials.html), y la segunda de 45 minutos, con [equipo.html](equipo.html).
+
+### Antes de la primera sesión (20 minutos)
 
 - [ ] Abre la web del curso en un portátil como los de los alumnos.
 - [ ] Haz el recorrido completo con una cuenta gratuita de ChatGPT, mejor si es la de un alumno: instrucciones, juego, relevo, skill y web.
@@ -11,7 +60,7 @@ Son dos sesiones: la primera de 1 hora y la segunda de 45 minutos.
 - [ ] Las condiciones de OpenAI para Europa piden permiso de los padres a los menores de 18 años. Confírmalo con las familias.
 - [ ] Prueba la wifi y ten el juego de ejemplo descargado por si falla.
 
-## Sesión 1: tu primer juego (1 hora)
+### Sesión 1: tu primer juego (1 hora)
 
 | Minuto | Qué se hace | Diapositivas | Si vas tarde |
 | --- | --- | --- | --- |
@@ -24,7 +73,7 @@ Son dos sesiones: la primera de 1 hora y la segunda de 45 minutos.
 | 49 a 57 | Práctica 5: la web | 13 | Que lo hagan en casa |
 | 57 a 60 | Cada uno enseña su juego | 14 | Que lo enseñen por parejas |
 
-## Sesión 2: tu equipo de IAs (45 minutos)
+### Sesión 2: tu equipo de IAs (45 minutos)
 
 Se da con [equipo.html](equipo.html) y las diapositivas 15 a 22.
 
@@ -48,7 +97,7 @@ Se da con [equipo.html](equipo.html) y las diapositivas 15 a 22.
 - [ ] Ten a mano una grabación o capturas por si Codex tarda más de 6 minutos.
 - [ ] Haz grupos de cuatro, o de dos con dos papeles cada uno.
 
-## Problemas habituales
+### Problemas habituales
 
 - **El 3D no sale:** al segundo intento fallido, que pidan la versión plana, vista desde arriba. Las mejoras y el resto de la clase son iguales.
 - **ChatGPT va lento o se acaban los mensajes:** que trabajen por parejas, o que carguen el juego de ejemplo en el Probador y cambien los números del principio.
@@ -58,7 +107,7 @@ Se da con [equipo.html](equipo.html) y las diapositivas 15 a 22.
 - **Dos IAs dan versiones distintas de proyecto.md:** ninguna de las dos manda. Que junten los cambios con el botón de la web, decidan las contradicciones y suban el número de versión.
 - **El botón «Jugar» no abre nada:** `index.html` y `juego.html` tienen que estar en la misma carpeta y llamarse exactamente así.
 
-## Comprobado el 27 de diciembre de 2026
+### Comprobado el 27 de diciembre de 2026
 
 - [Precios de la API de OpenAI](https://developers.openai.com/api/docs/pricing)
 - [Planes de ChatGPT](https://chatgpt.com/pricing/): la cuenta gratuita incluye Skills y 27.000 tokens de contexto en el modo Instant
