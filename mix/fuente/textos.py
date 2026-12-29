@@ -6,7 +6,7 @@ import banco, carpeta
 RAIZ = Path(__file__).parent.parent
 URL = 'https://seachad.github.io/CURSO_IA_GEMA/mix/'
 
-PLAN = [(7, '¿Puede o no puede?', 'puede'), (7, 'Quién es quién', 'quien'), (9, 'Reto 1: el regalo', 'r1'), (11, 'Reto 2: ¿timo o no?', 'r2'),
+PLAN = [(4, 'Bienvenida', 'arranque'), (7, '¿Puede o no puede?', 'puede'), (7, 'Quién es quién', 'quien'), (9, 'Reto 1: el regalo', 'r1'), (11, 'Reto 2: ¿timo o no?', 'r2'),
         (20, 'Reto 3: el banco', 'r3'), (5, 'Pausa', 'pausa'), (15, 'Reto 4: el análisis', 'r4'), (15, 'Reto 5: el agente', 'r5'),
         (15, 'Reto 6: lo tuyo', 'r6'), (6, 'Cierre', 'cierre')]
 def minutos(i):
@@ -14,6 +14,16 @@ def minutos(i):
     for n, _, k in PLAN:
         if k == i: return m, m + n
         m += n
+
+# Notas de Fernando para abrir la charla. La web es pública: sin nombres de asistentes
+CHARLA = [
+ ('Por qué este curso', ['Mi hijo me dijo que ibais a estar tanto amigos como alguna persona adulta. Así que he hecho un curso «rarete», con problemas a resolver por varios perfiles.']),
+ ('La IA da para mucho más', ['Todo el mundo usa ya la IA, pero de forma muy básica: «compárame estos precios», «¿dónde hay un restaurante cerca?», «búscame un parking de 2 metros de alto cerca de un cine».', '¡La IA actual está preparada para mucho más!']),
+ ('Cómo es el curso', ['Es genérico, con conceptos avanzados aunque parezcan simples. Esa es la magia de la IA: que todo parezca simple. Y eso es lo engañoso.', 'Todo el curso está hecho con IA: presentaciones, contenidos, datos, ejemplos y kahoots.']),
+ ('Para qué os sirve', ['Saber manejar la IA os hace más productivos: todo en menos tiempo y mejor.', 'También os puede dar un trabajo. En mi caso, he montado una compañía que solo hace cosas con IA y aconseja a grandes compañías cómo usarla.', 'Y podéis hacer videojuegos muy rápido.']),
+ ('Qué espero que os llevéis', ['Conceptos, trucos y posibilidades.', 'Al menos una cosa útil que podáis poner en práctica mañana mismo.']),
+ ('Para terminar', ['No juzguéis a la IA por sus versiones gratuitas. Una suscripción de unos 20 € al mes os da acceso a los últimos modelos y a la IA agéntica. Ya veremos qué es.']),
+]
 
 PUEDE = [
  ('Crear un vídeo con sonido a partir de una descripción', True, 'Sí. Muse Video 2, de Meta, o Veo, de Google, lo hacen. Por eso un vídeo ya no demuestra que algo haya pasado.'),
