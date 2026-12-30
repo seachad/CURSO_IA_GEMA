@@ -70,7 +70,7 @@ def sesion1(c):
 
 # ---------- Adultos y adolescentes, sesión 2: reutiliza los retos del mix ----------
 def arregla(x, reserva):
-    for a, b in ((' la <a href="#kahoot">kahoot 2</a>', ''), ('con el <a href="#kahoot">kahoot 2</a>', 'con el <a href="#kahoot">kahoot</a>'), ('diapositiva de reserva 22', f'diapositiva de reserva {reserva}, oculta al final,'), ('href="datos/', 'href="../mix/datos/'), ('repites la demostración mañana', 'repites la demostración en clase'), ('Si tarda, sigue con el reto 6 y vuelve al final para ver el resultado.', 'Si tarda, haz el kahoot final mientras tanto y vuelve después para ver el resultado.')): x = x.replace(a, b)
+    for a, b in ((' la <a href="#kahoot">kahoot 2</a>', ''), ('con el <a href="#kahoot">kahoot 2</a>', 'con el <a href="#kahoot">kahoot</a>'), ('diapositiva de reserva 29', f'diapositiva de reserva {reserva}, oculta al final,'), ('href="datos/', 'href="../mix/datos/'), ('repites la demostración mañana', 'repites la demostración en clase'), ('Si tarda, sigue con el reto 6 y vuelve al final para ver el resultado.', 'Si tarda, haz el kahoot final mientras tanto y vuelve después para ver el resultado.')): x = x.replace(a, b)
     assert 'reto 6' not in x and '«mañana»' not in x, x
     return x
 S2 = {
@@ -160,14 +160,15 @@ hoja('ensayo-essentials.html', 'IA Essentials', '', [('essentials.html', 'sesió
 from textos import PUEDE, MODELOS, OTROS, FUENTES, MENSAJES
 X = AP['textos']; ap = lambda t, x: (t, x)
 HOY = [ap('Qué puede hacer ya la IA', tabla(['¿Puede?', 'Respuesta'], [(t, r) for t, _, r in PUEDE])), ap('Quién es quién', tabla(['Aplicación', 'Empresa', 'Modelo gratis', 'Modelos más capaces, de pago', 'Destaca en'], [(f'<b>{a}</b>', b, g, x, e.replace(' La usan hoy los adolescentes.', '')) for a, b, g, x, e in MODELOS]) + '<p><b>También los verás por ahí:</b> ' + '; '.join(f'{a} ({b}), {x}' for a, b, x in OTROS) + '.</p><p>Comprobado el 29 de diciembre de 2026. Cambian cada pocas semanas. ' + ' · '.join(f'<a href="{u}">{t}</a>' for t, u in FUENTES) + '</p>')]
-CTX = ap('Contexto', '<p>Es todo lo que la IA tiene delante para responderte. Si no se lo cuentas, no lo sabe.</p>')
+from build import CONCEPTO_WEB
+CON = {k: ap(t, x + ('<p><b>Los tres ejemplos de clase:</b> «Háblame sin rodeos» es una instrucción. «Hazme la lista de la compra» es un prompt. «Cada vez que te pase una factura, haz esta tabla» es una skill.</p>' if k == 'instrucciones' else '')) for k, (t, x, _) in CONCEPTO_WEB.items()}
 TIMOS = ap('¿Timo o no?', tabla(['Mensaje', 'Respuesta', 'Por qué y qué hacer'], [(a, f'<b>{v}</b>', w) for a, _, v, w in MENSAJES]) + '<div class="ojo"><p><b>La IA no sabe quién envía un mensaje.</b> Ve señales, nada más. Si hay dinero, contraseñas o códigos, llama tú al teléfono de siempre. En España, el <a href="https://www.incibe.es/linea-de-ayuda-en-ciberseguridad">017 de INCIBE</a> ayuda gratis con estas dudas.</p></div>')
 DINERO = ap('Suscripciones y gastos', ENSAYO['r3']['sale']); PAGAS = ap('¿En qué se va la paga?', PAGA['sale'] + '<p><b>Un truco:</b> apunta en el móvil el día en que acaba cada prueba gratis.</p>')
 SALUD = ap('El análisis de sangre', ENSAYO['r4']['sale'] + '<p>Un asterisco no es una enfermedad: indica que el valor está fuera del rango. Un valor normal tampoco descarta nada. Decide el médico.</p>')
 AGENTE = ap('El agente y la carpeta', ENSAYO['r5']['sale'] + '<div class="ojo"><p><b>Tres reglas con cualquier agente:</b> dale una copia y no el original, pídele el plan antes de que toque nada y no le dejes borrar.</p></div>')
 COMP = ap('Comprueba', '<p>La IA puede sonar muy segura y equivocarse. Comprueba en otra fuente lo que más cueste deshacer: pagar, firmar, enviar o entregar.</p>')
 def dia_a_dia(c): return HOY + [ap('Las cinco ideas', X['ideas-' + c]), ap('Lo que no cuadraba en cada ejemplo', tabla(['Ejemplo', 'Qué no cuadra'], list(TRAMPAS[c].items()))), TIMOS] + ([DINERO, SALUD] if c == 'adultos' else [PAGAS]) + [AGENTE]
-APUNTES = {'mix': ('IA mix', HOY + [CTX, TIMOS, DINERO, SALUD, AGENTE, COMP]), 'adultos': ('IA para el día a día, adultos', dia_a_dia('adultos')), 'adolescentes': ('IA para el día a día, adolescentes', dia_a_dia('adolescentes')),
+APUNTES = {'mix': ('IA mix', HOY + [CON['tokens'], CON['contexto'], TIMOS, DINERO, CON['costes'], SALUD, CON['instrucciones'], AGENTE, CON['agente'], CON['palabras'], COMP]), 'adultos': ('IA para el día a día, adultos', dia_a_dia('adultos')), 'adolescentes': ('IA para el día a día, adolescentes', dia_a_dia('adolescentes')),
  'essentials': ('IA Essentials', [ap('Las ocho palabras', X['conceptos']), ap('El relevo', X['relevo'] + X['api']), ap('Instrucciones y skill', X['skill']), ap('El equipo de IAs', X['roles']), ap('Por qué repartir el trabajo', X['porque']), ap('La memoria compartida, proyecto.md', X['memoria']), ap('Un modelo para cada papel', X['modelos'] + X['cierre'])])}
 for k, (t, bs) in APUNTES.items():
     x = f'<header class="b suave"><h1>Apuntes y soluciones: {t}</h1><p>Para repasar después de la clase. Los datos de los ejercicios son inventados.</p></header><main>' + ''.join(f'<section class="b{" suave" if i % 2 else ""}"><h2>{a}</h2>{b}</section>' for i, (a, b) in enumerate(bs)) + '</main>'

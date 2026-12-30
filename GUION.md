@@ -98,15 +98,17 @@ Minutos 0 a 4, con la diapositiva 1 en pantalla y antes del kahoot 1.
 | --- | --- | --- | --- |
 | 0 a 4 | Bienvenida: [tus notas para abrir la charla](#para-abrir-la-charla) | 1 | Quédate con «La IA da para mucho más» y «Qué espero que os llevéis» |
 | 4 a 11 | ¿Puede o no puede?, con el kahoot 1 | 2 a 4 | Solo cuatro frases |
-| 11 a 18 | Quién es quién: aplicaciones y modelos. Acaba el kahoot 1 | 5 y 6 | Quita el juego de los nombres |
-| 18 a 27 | Reto 1: el regalo, con y sin contexto | 7 | Hazlo solo tú, sin esperar a los demás |
-| 27 a 38 | Reto 2: ¿timo o no?, con el kahoot 2 | 8 y 9 | Votad solo los mensajes 1, 3, 5 y 6 |
-| 38 a 58 | Reto 3: suscripciones y gastos del banco | 10 y 11 | Haz la segunda parte solo tú |
-| 58 a 63 | Pausa. Deja listo el agente | 12 | No la quites |
-| 63 a 78 | Reto 4: entender un análisis médico | 13 y 14 | Hazlo solo tú y abre una sola fuente |
-| 78 a 93 | Reto 5: el agente que ordena la carpeta | 15 y 16 | Quita la prueba con el chat normal |
-| 93 a 108 | Reto 6: un problema de cada uno, o el más votado en pantalla | 17 | No lo recortes |
-| 108 a 114 | Una frase cada uno. Antes, si hay tiempo, el kahoot 3 (5 minutos del margen) | 18 y 19 | Que hablen solo tres personas |
+| 11 a 21 | Quién es quién: aplicaciones y modelos. Acaba el kahoot 1. **Concepto: tokens** | 5 a 7 | Quita el juego de los nombres, no los tokens |
+| 21 a 32 | Reto 1: el regalo. **Concepto: contexto y chats muy largos** | 8 y 9 | Hazlo solo tú, sin esperar a los demás |
+| 32 a 42 | Reto 2: ¿timo o no?, con el kahoot 2 | 10 y 11 | Votad solo los mensajes 1, 3, 5 y 6 |
+| 42 a 57 | Reto 3: las suscripciones de dos bancos. **Concepto: costes, suscripción y API** | 12 a 14 | Quita la cuenta con la calculadora |
+| 57 a 62 | Pausa. Deja listo el agente | 15 | No la quites |
+| 62 a 80 | Reto 4: entender un análisis médico. **Conceptos: prompt, instrucciones y skill** | 16 a 19 | Hazlo solo tú y abre una sola fuente |
+| 80 a 97 | Reto 5: el agente que ordena la carpeta. **Concepto: qué es un agente por dentro** | 20 a 22 | Enseña tus capturas en vez de esperar al agente |
+| 97 a 107 | Reto 6: el problema más votado, en pantalla | 23 | Hazlo solo tú y que pidan la ficha en casa |
+| 107 a 114 | Las ocho palabras de hoy y una frase cada uno. Antes, si hay tiempo, el kahoot 3 (5 minutos del margen) | 24 a 26 | Quita el kahoot final y que hablen solo tres personas |
+
+Cada concepto dura unos 3 minutos y se explica justo después de verlo en un reto. Lo que hay que decir está en la hoja de ensayo y en las notas de la presentación. Clasificar los gastos del reto 3 y la prueba con el chat normal del reto 5 quedan para casa.
 
 Vale igual si los asistentes hacen los retos a la vez o si solo miran: tú haces cada uno en pantalla con lo que decidan.
 

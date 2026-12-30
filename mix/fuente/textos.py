@@ -6,9 +6,50 @@ import banco, carpeta
 RAIZ = Path(__file__).parent.parent
 URL = 'https://seachad.github.io/CURSO_IA_GEMA/mix/'
 
-PLAN = [(4, 'Hola', 'arranque'), (7, '¿Puede o no puede?', 'puede'), (7, 'Quién es quién', 'quien'), (9, 'Reto 1: el regalo', 'r1'), (11, 'Reto 2: ¿timo o no?', 'r2'),
-        (20, 'Reto 3: el banco', 'r3'), (5, 'Pausa', 'pausa'), (15, 'Reto 4: el análisis', 'r4'), (15, 'Reto 5: el agente', 'r5'),
-        (15, 'Reto 6: lo tuyo', 'r6'), (6, 'Cierre', 'cierre')]
+PLAN = [(4, 'Hola', 'arranque'), (7, '¿Puede o no puede?', 'puede'), (10, 'Quién es quién', 'quien'), (11, 'Reto 1: el regalo', 'r1'), (10, 'Reto 2: ¿timo o no?', 'r2'),
+        (15, 'Reto 3: el banco', 'r3'), (5, 'Pausa', 'pausa'), (18, 'Reto 4: el análisis', 'r4'), (17, 'Reto 5: el agente', 'r5'),
+        (10, 'Reto 6: lo tuyo', 'r6'), (7, 'Cierre', 'cierre')]
+# Conceptos (pedidos por Fernando el 30 dic): cada uno va dentro del reto donde se ve. id: (después de, minuto dentro del reto, duración, título, notas para decir)
+CONCEPTOS = {
+ 'tokens': ('quien', 7, 3, 'Tokens: así escribe un modelo', ['Di: «Mañana desayuno café con…». Que alguien termine la frase. Pregunta por qué ha dicho eso y no «café con cemento».', 'Un modelo hace lo mismo: calcula qué trocito de texto es más probable que venga después, lo escribe y vuelve a empezar. Cada trocito es un token.', 'Un token puede ser una palabra corta o parte de una larga. Para hacerse una idea, unas 4 letras.', 'Consecuencia: escribe lo que suena probable, que no siempre es lo cierto. Por eso puede inventar con total seguridad.', 'Quédate con la unidad: el contexto se mide en tokens y la API se paga por tokens. Saldrán las dos cosas.']),
+ 'contexto': ('r1', 8, 3, 'Contexto: todo lo que la IA tiene delante', ['Di: «En el reto 1 no hemos cambiado de IA. Hemos cambiado el contexto».', 'El contexto es todo lo que el modelo tiene delante al contestar: instrucciones, conversación, archivos y tu pregunta. No recuerda lo que no esté ahí.', 'Tiene un límite y se mide en tokens. En ChatGPT gratis, unos 27.000 en el modo rápido; en Plus, el doble.', 'En un chat muy largo ese espacio se llena: lo antiguo se queda fuera o pesa menos, y la IA se contradice u olvida lo que le dijiste.', 'Pregunta: «¿A quién se le ha vuelto tonto un chat largo?». Solución: pedirle un resumen con lo decidido y pegarlo en un chat nuevo. Un tema, un chat.']),
+ 'costes': ('r3', 12, 3, 'Qué cuesta: gratis, suscripción o API', ['Di: «El texto del banco tenía casi 4.500 caracteres: más de 1.000 tokens. ¿Cuánto creéis que cuesta esa pregunta?». Deja que apuesten.', 'La cuenta: unos 1.100 tokens de entrada y 1.000 de respuesta. Con GPT-6 Luna, 0,0006 dólares. Con GPT-6.3 Astra, unos 0,05. Es una estimación: los números suelen gastar más tokens y razonar también gasta.', 'Gratis: pagas con límites. Suscripción: cuota fija de unos 20 € al mes, con mejores modelos y más uso. API: es la puerta para que un programa use el modelo, y se paga por tokens, como un taxímetro.', 'Una empresa que mete IA en su aplicación usa la API. La suscripción de ChatGPT o de Claude no incluye la API: se paga aparte.', 'Por eso importa elegir modelo: no hace falta el más caro para ordenar una lista.']),
+ 'instrucciones': ('r4', 12, 3, 'Prompt, instrucciones y skill', ['Di: «El texto del análisis es largo. ¿Lo vais a copiar entero cada vez?». Hay tres formas de pedirle algo.', 'Prompt: lo que pides ahora. Vale para este mensaje.', 'Instrucciones: normas fijas que se aplican siempre, en todos tus chats o en los de un proyecto. En ChatGPT: Configuración, Personalización.', 'Skill: una receta con nombre para una tarea concreta. La IA la carga solo cuando toca, así que no ocupa contexto el resto del tiempo.', 'Pregunta con tres ejemplos. «Háblame claro y sin rodeos»: instrucción. «Hazme la lista de la compra»: prompt. «Cada vez que te pase un análisis, sigue estos pasos»: skill.']),
+ 'skill': ('r4', 15, 3, 'Así es una skill por dentro', ['Enseña las tres partes: nombre, cuándo se usa y pasos. La línea «cuándo se usa» es la que más importa: con ella la IA decide si la carga.', 'No es programar: es texto. Lo mismo que habéis pegado en el reto, pero guardado y con nombre.', 'Se comparte: una persona de la familia o de la empresa la escribe bien una vez y la usan todos.', 'En ChatGPT se crean en Plugins, pestaña Skills. Claude también las tiene, incluso con cuenta gratuita. Si a alguien no le aparece, que guarde el texto en una nota.', 'No la crees en directo si no lo has ensayado.']),
+ 'agente': ('r5', 7, 3, 'Agente: un modelo con herramientas', ['Explícalo mientras el agente trabaja: así aprovechas la espera.', 'Un chat contesta y se para. Un agente recibe un objetivo, decide el paso siguiente, usa una herramienta, mira qué ha pasado y repite hasta acabar.', 'Las herramientas pueden ser tus archivos, el navegador, el correo o un programa. Lo que pueda tocar depende del permiso que le des.', 'Junta todo lo de hoy: usa un modelo, gasta tokens en cada vuelta, llena contexto, sigue tus instrucciones y puede cargar skills.', 'Más vueltas son más tokens. Por eso los agentes suelen pedir un plan de pago o tener un uso limitado.']),
+}
+DIAPO = dict(modelos=5, tokens=7, contexto=9, costes=14, instrucciones=18, skill=19, agente=21, palabras=25)  # ppt.py comprueba que cuadra
+PALABRAS = [('Modelo', 'La IA que contesta por dentro. ChatGPT es la aplicación.'), ('Token', 'El trocito de texto con el que trabaja. Unas 4 letras.'), ('Contexto', 'Todo lo que tiene delante al contestar. Tiene un límite.'), ('Prompt', 'Lo que pides ahora.'),
+ ('Instrucciones', 'Tus normas fijas. Se aplican siempre.'), ('Skill', 'Una receta con nombre. Se usa solo cuando toca.'), ('API', 'La puerta para que un programa use el modelo. Se paga por tokens.'), ('Agente', 'Un modelo con un objetivo, herramientas y permiso.')]
+SKILL_EJ = """nombre: entender-un-analisis
+cuándo se usa: cuando te pase un análisis de sangre
+
+1. Resúmelo en 5 líneas, en español sencillo.
+2. Haz una tabla con lo que está fuera de rango.
+3. Di qué valores conviene mirar juntos.
+4. Pon la fuente y la frase de cada conclusión.
+5. Prepara 5 preguntas para mi médico.
+
+No diagnostiques ni recomiendes medicinas."""
+RELEVO = '''Este chat ya es muy largo. Prepárame un resumen para seguir en un chat nuevo:
+- Qué queremos conseguir.
+- Qué hemos decidido y por qué.
+- Qué está hecho y qué falta.
+- Datos que no se pueden perder.
+
+Máximo 25 líneas. No inventes nada. Si algo no está claro, dilo.'''
+INSTR = '''Respóndeme en español claro y sin rodeos.
+Si te falta un dato importante, pregúntame antes de empezar.
+Si no estás seguro de algo, dilo.
+Cuando des un dato que se pueda comprobar, dime dónde.'''
+SKILL_P = '''nombre: [dos o tres palabras con guiones]
+cuándo se usa: cuando [la tarea que se repite]
+
+1. [primer paso]
+2. [segundo paso]
+3. [cómo quiero el resultado]
+
+No hagas: [lo que no quieres que haga nunca]'''
 def minutos(i):
     m = 0
     for n, _, k in PLAN:
@@ -247,4 +288,4 @@ Acaba la ficha con esta frase: «Si te falta un dato importante, pregúntame ant
 
 LLEVAR = [('¿Es un timo?', TIMO_B), ('Mis suscripciones y mis gastos', BANCO_CASA), ('Entender un análisis médico', SALUD_CASA), ('Que un agente ordene una carpeta', AGENTE_CASA), ('Que me entreviste antes de hacer algo', R6A.replace('{n3}', '[Escribe aquí qué necesitas y para quién]').replace('{datos}', '[pega aquí tus datos, sin nombres ni datos privados]')),
           ('Que me busque los fallos', SAB_B.split('EL PLAN:')[0].replace('Eres el familiar más protestón y le ves pegas a todo. Otra IA ha preparado este plan.', 'Eres una persona muy exigente y con experiencia en este tema. Otra IA ha preparado este trabajo.').strip() + '\n\nEL TRABAJO:\n[pega aquí el trabajo]\n\nLOS DATOS:\n[pega aquí los datos]'),
-          ('Que me lo explique y me pregunte', PROF_A.replace('{tema}', '[tema]').replace('{edad}', '[edad]')), ('Mi ficha', R6C)]
+          ('Que me lo explique y me pregunte', PROF_A.replace('{tema}', '[tema]').replace('{edad}', '[edad]')), ('Mi ficha', R6C), ('Pasar a un chat nuevo', RELEVO), ('Instrucciones para todos tus chats', INSTR), ('Plantilla para tu propia skill', SKILL_P)]
